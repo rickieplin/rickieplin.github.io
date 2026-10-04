@@ -1,0 +1,20 @@
+---
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaperCard from '../../components/PaperCard.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Work" description="Selected projects and experiments by Rickie Lin: OpenYak and DoXmind.">
+  <main id="main" class="index-page">
+    <header class="page-intro">
+      <span class="eyebrow">Selected work</span>
+      <h1>Ideas, put into practice.</h1>
+      <p>Tools for thinking, making, and working together. A closer look at what I’m building and the questions behind it.</p>
+    </header>
+    <div class="project-grid">
+      {projects.map((entry) => <PaperCard entry={entry} kind="project" />)}
+    </div>
+    <aside class="end-note"><p>There’s usually a question behind a project.</p><a class="text-link" href="/notes/">Explore my notes <Icon name="arrow-right" /></a></aside>
+  </main>
+</BaseLayout>

@@ -1,0 +1,12 @@
+# Asset provenance
+
+- `docs/design/selected-homepage.png`: option 1 selected by Rickie in this chat. Generated visual reference; illustrative product copy and UI in that concept are not project evidence.
+- `public/images/desk.webp`: generated decorative desk background, derived from the selected reference. UI, words and cards are rendered in HTML above it.
+- `public/images/freedom.webp`, `privacy.webp`, `growth.webp`: generated editorial illustrations with a photographic treatment, matched to the selected reference. Not represented as Rickie's photographs.
+- `public/images/openyak.webp`: resized/compressed from the public OpenYak repository's `docs/images/workbench-dark.png`, a product demo screenshot. The sample company/project and metrics in it are demonstration content, not Rickie's results. Source: https://github.com/openyak/openyak.
+- `public/images/doxmind.webp`: resized/compressed from the doXmind repository's `docs/readme/doxmind-overview.png`, a product demonstration document. Source: https://github.com/doXmind/doXmind.
+- `public/images/social-preview.jpg`: production homepage browser capture, resized for link previews.
+- `public/favicon.png`: Phosphor's `note-pencil` icon from `@iconify-json/ph`, with the site's warm paper and terracotta colors. Phosphor license: MIT, https://github.com/phosphor-icons/core.
+- Libre Caslon Display, DM Sans and Caveat are self-hosted through Fontsource packages under their included open font licenses. No runtime requests to a font service.
+
+Image generation prompts and private editorial source mapping are kept outside the public source tree. No private conversation or private repository links are included in the published site.

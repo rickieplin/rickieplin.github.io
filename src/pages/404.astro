@@ -1,0 +1,13 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found" noindex>
+  <main id="main" class="not-found">
+    <span class="eyebrow">404 / A loose end</span>
+    <h1>This page wandered off.</h1>
+    <p>The link may be old, or the page may have moved. There’s still plenty to explore.</p>
+    <a class="button-primary" href="/">Back to the desk <Icon name="arrow-right" /></a>
+    <div class="social-links"><a href="/work/">Browse work</a><a href="/notes/">Read notes</a></div>
+  </main>
+</BaseLayout>

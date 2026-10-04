@@ -1,0 +1,28 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+<BaseLayout title="About" description={profile.intro}>
+  <main id="main" class="about-page">
+    <header class="page-intro">
+      <span class="eyebrow">A little about me</span>
+      <h1>Hi, I’m Rickie.</h1>
+      <p>{profile.intro}</p>
+    </header>
+    <div class="about-layout">
+      <article class="prose about-copy">{profile.about.map((paragraph) => <p>{paragraph}</p>)}</article>
+      <aside class="about-slip">
+        <span class="eyebrow">Currently curious about</span>
+        <ul>{profile.interests.map((interest) => <li>{interest}</li>)}</ul>
+        {profile.location && <p class="location-label">Based in {profile.location}</p>}
+      </aside>
+    </div>
+    <section class="about-contact" aria-labelledby="contact-heading">
+      <span class="eyebrow">Keep the conversation going</span>
+      <h2 id="contact-heading">Good things start<br />with a conversation.</h2>
+      <a class="text-link email-link" href={`mailto:${profile.email}`}>{profile.email} <Icon name="arrow-right" /></a>
+      <div class="social-links"><a href={profile.github}>GitHub <Icon name="arrow-right" /></a>{profile.linkedin && <a href={profile.linkedin}>LinkedIn <Icon name="arrow-right" /></a>}</div>
+    </section>
+  </main>
+</BaseLayout>

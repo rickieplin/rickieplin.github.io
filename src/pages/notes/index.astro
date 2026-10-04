@@ -1,0 +1,20 @@
+---
+import Icon from '../../components/Icon.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaperCard from '../../components/PaperCard.astro';
+const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Notes" description="Notes on technology, growth, and collaboration in the age of AI, by Rickie Lin.">
+  <main id="main" class="index-page">
+    <header class="page-intro">
+      <span class="eyebrow">Notes & questions</span>
+      <h1>A few things on my mind.</h1>
+      <p>Thoughts on how technology changes our lives, how we grow with it, and what it means to work well together.</p>
+    </header>
+    <div class="note-grid">
+      {notes.map((entry) => <PaperCard entry={entry} kind="note" />)}
+    </div>
+    <aside class="end-note"><p>These questions also find their way into what I make.</p><a class="text-link" href="/work/">Explore my work <Icon name="arrow-right" /></a></aside>
+  </main>
+</BaseLayout>

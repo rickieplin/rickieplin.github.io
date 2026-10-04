@@ -1,0 +1,52 @@
+---
+import '@fontsource/libre-caslon-display/400.css';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/caveat/400.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  home?: boolean;
+  image?: string;
+  noindex?: boolean;
+}
+const {
+  title,
+  description = 'Exploring technology, growth, and collaboration in the age of AI. Projects and notes by Rickie Lin.',
+  home = false,
+  noindex = false,
+} = Astro.props;
+const pageTitle = title ? `${title} — Rickie Lin` : 'Rickie Lin — Things I build. Questions I follow.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3eee4" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/social-preview.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body class:list={[home ? 'home-page' : 'inner-page']}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+      <SiteHeader />
+      <slot />
+      <SiteFooter home={home} />
+    </div>
+  </body>
+</html>

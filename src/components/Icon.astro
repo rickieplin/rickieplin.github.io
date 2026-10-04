@@ -1,0 +1,7 @@
+---
+import { icons } from '@iconify-json/ph';
+interface Props { name: 'arrow-right' | 'arrow-left' | 'arrow-up-right' | 'dots-six'; }
+const { name } = Astro.props;
+const icon = icons.icons[name];
+---
+<svg class="icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox={`0 0 ${icon.width || icons.width || 256} ${icon.height || icons.height || 256}`} aria-hidden="true" focusable="false"><Fragment set:html={icon.body} /></svg>

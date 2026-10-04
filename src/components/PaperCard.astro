@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+interface Props {
+  entry: CollectionEntry<'projects'> | CollectionEntry<'notes'>;
+  kind: 'project' | 'note';
+  desk?: boolean;
+  index?: number;
+}
+const { entry, kind, desk = false, index = 0 } = Astro.props;
+const href = `/${kind === 'project' ? 'work' : 'notes'}/${entry.id}/`;
+const deskSummaries: Record<string, string> = {
+  'openyak': 'A desktop workspace for working with AI agents.',
+  'doxmind': 'A local Markdown editor. Your files, in your hands.',
+  'freedom-to-keep-building': 'On open tools and the freedom to keep going.',
+  'where-your-data-goes': 'On privacy, trust, and what we share with AI.',
+  'the-things-we-cant-price': 'On life choices and the things numbers leave out.',
+};
+---
+<article class:list={['paper-card', `${kind}-card`, `card-${entry.id}`, { 'desk-card': desk }]} data-desk-card={desk ? entry.id : undefined} style={desk ? `--card-order: ${index}` : undefined}>
+  {desk && <button type="button" class="drag-handle" aria-label={`Move ${entry.data.title} card`} aria-describedby="desk-instructions" title="Drag to rearrange, or use arrow keys" tabindex="-1" data-drag-handle><Icon name="dots-six" /></button>}
+  <a class="card-link" href={href}>
+    <div class="card-copy">
+      <span class="eyebrow">{kind}</span>
+      <h2>{entry.data.title}</h2>
+      <p>{desk ? (deskSummaries[entry.id] || entry.data.summary) : entry.data.summary}</p>
+    </div>
+    <img class="card-image" src={entry.data.image} alt={entry.data.imageAlt} width="720" height="450" loading={desk ? 'eager' : 'lazy'} decoding="async" />
+    {!desk && <span class="card-read">{kind === 'project' ? 'Explore project' : 'Read note'} <Icon name="arrow-right" /></span>}
+  </a>
+</article>

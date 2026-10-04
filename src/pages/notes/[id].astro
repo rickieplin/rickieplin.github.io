@@ -1,0 +1,32 @@
+---
+import Icon from '../../components/Icon.astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+const relatedNotes = (await getCollection('notes')).filter((entry) => entry.id !== note.id).sort((a, b) => a.data.order - b.data.order);
+const readingMinutes = Math.max(1, Math.ceil((note.body || '').split(/\s+/).length / 200));
+---
+<BaseLayout title={note.data.title} description={note.data.summary} image={note.data.image}>
+  <main id="main" class="note-detail reading-page">
+    <a class="back-link" href="/notes/"><Icon name="arrow-left" /> All notes</a>
+    <header class="detail-heading">
+      <span class="eyebrow">A note by Rickie Lin <span class="meta-separator">/</span> {readingMinutes} min read</span>
+      <h1>{note.data.title}</h1>
+      <p class="detail-summary">{note.data.summary}</p>
+      <p class="topic-list">{note.data.topics.join(' / ')}</p>
+    </header>
+    <figure class="note-hero"><img src={note.data.image} alt={note.data.imageAlt} width="1400" height="800" decoding="async" /></figure>
+    <article class="prose"><Content /></article>
+    <aside class="related-content" aria-labelledby="related-heading">
+      <h2 id="related-heading">Another thought.</h2>
+      <div class="related-grid">
+        {relatedNotes.map((entry) => <a href={`/notes/${entry.id}/`}><span class="eyebrow">Note</span><h3>{entry.data.title}</h3><p>{entry.data.summary}</p><span class="text-link">Read note <Icon name="arrow-right" /></span></a>)}
+      </div>
+    </aside>
+  </main>
+</BaseLayout>
