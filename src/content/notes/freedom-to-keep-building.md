@@ -3,6 +3,8 @@ title: "The Freedom to Keep Building"
 summary: "A useful alternative gives us more than another model. It gives us somewhere to go."
 topics: ["Technology", "AI", "Open ecosystems"]
 image: "/images/freedom.webp"
+imageWidth: 720
+imageHeight: 400
 imageAlt: "Mountain ridges above clouds beneath a pale peach and blue sky."
 order: 1
 ---

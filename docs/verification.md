@@ -1,6 +1,8 @@
 # Local website verification — 2026-10-03
 
-**Local engineering verification passed. User Product Acceptance and publication are pending.**
+**Local responsive repair verified in the stated Chrome test scope. User Product Acceptance and publication are pending.**
+
+The earlier matrix checked overflow, headings and image loading at four widths. It did not establish correct proportions or absence of overlap at other widths. Fresh 2311px and 1280px checks disproved that broader conclusion; the historical checks below remain valid only for their stated scope. The repair now passes a nine-route, 21-width geometry matrix (189 cases), six additional homepage landscape cases and fresh screenshot review. The final homepage matrix was rerun after the independent reviewer found and we fixed an initial drag-bound direction defect. See `docs/responsive-repair.md` for the current result.
 
 The candidate implements the selected paper-desk design with nine English routes, two repository-grounded project cases, three adaptations of Rickie's approved manuscripts, About, a custom 404, real email contact, and four legacy URL redirects. `/index.html` remains a working static homepage alias with canonical `/`.
 
@@ -27,7 +29,7 @@ A separate verifier who did not implement the site independently checked public 
 
 The verifier reran the output crawler and used a separate live HTTP/HTML parser against the production preview for all nine routes, image/link targets, one main/h1, the four redirects, index alias and custom 404. It independently operated Chrome at desktop and 390px: pointer drag, bounds, Arrow/Home, reset of all five cards, mobile doXmind-to-essay navigation, refresh, lower article/footer reading and contact target all passed. The warning/error log was empty. The verifier's temporary browser tab was closed and its viewport override removed.
 
-The independent verdict is **pass for the reviewed local candidate, with no remaining P0/P1/P2 findings**. This does not grant Product Acceptance or deployment.
+The original independent verdict applied to its stated sample. In the new review, a separate verifier reproduced the wide gutters, confirmed the 1280px footer repair, and found an intermediate keyboard-direction defect at 1181/1280px. After rotation clearance was fixed, Arrow/Home/reset and pointer drag passed. Fresh 2311px wide, 601px hero, 851px lower notes and 320px lower/footer views were inspected; no remaining P1/P2 was found within that recheck. The verifier closed its temporary tab and reset the viewport. This does not grant Product Acceptance or deployment.
 
 ## Content boundaries
 

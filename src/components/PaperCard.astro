@@ -25,7 +25,7 @@ const deskSummaries: Record<string, string> = {
       <h2>{entry.data.title}</h2>
       <p>{desk ? (deskSummaries[entry.id] || entry.data.summary) : entry.data.summary}</p>
     </div>
-    <img class="card-image" src={entry.data.image} alt={entry.data.imageAlt} width="720" height="450" loading={desk ? 'eager' : 'lazy'} decoding="async" />
+    <img class="card-image" src={entry.data.image} alt={entry.data.imageAlt} width={entry.data.imageWidth} height={entry.data.imageHeight} loading={desk ? 'eager' : 'lazy'} decoding="async" />
     {!desk && <span class="card-read">{kind === 'project' ? 'Explore project' : 'Read note'} <Icon name="arrow-right" /></span>}
   </a>
 </article>

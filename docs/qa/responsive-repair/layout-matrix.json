@@ -1,0 +1,7352 @@
+[
+  {
+    "cardOverlaps": [],
+    "footerGap": 50.586669921875,
+    "heading": "Things I build.Questions I follow.",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          206,
+          117
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          206,
+          117
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          264,
+          147
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          264,
+          147
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          264,
+          147
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2635,
+    "pageWidth": 320,
+    "route": "/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 208.661376953125,
+    "heading": "Ideas, put into practice.",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          218,
+          124
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          218,
+          124
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1704,
+    "pageWidth": 320,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          248,
+          165
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 6474,
+    "pageWidth": 320,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          248,
+          155
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 6507,
+    "pageWidth": 320,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 211,
+    "heading": "A few things on my mind.",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          270,
+          169
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          270,
+          169
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          270,
+          169
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2467,
+    "pageWidth": 320,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          272,
+          170
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 6910,
+    "pageWidth": 320,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          272,
+          170
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 6538,
+    "pageWidth": 320,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          272,
+          170
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 6116,
+    "pageWidth": 320,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 844,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 2462,
+    "pageWidth": 320,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 320
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 49.6708984375,
+    "heading": "Things I build.Questions I follow.",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          276,
+          157
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          276,
+          157
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          334,
+          186
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          334,
+          186
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          334,
+          186
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2733,
+    "pageWidth": 390,
+    "route": "/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 187.052001953125,
+    "heading": "Ideas, put into practice.",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          288,
+          164
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          288,
+          164
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1689,
+    "pageWidth": 390,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          318,
+          212
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 5584,
+    "pageWidth": 390,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          318,
+          199
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 5494,
+    "pageWidth": 390,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 211,
+    "heading": "A few things on my mind.",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          340,
+          213
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          340,
+          213
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          340,
+          213
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2449,
+    "pageWidth": 390,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          342,
+          214
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 5875,
+    "pageWidth": 390,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          342,
+          214
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 5611,
+    "pageWidth": 390,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 844,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          342,
+          214
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 5299,
+    "pageWidth": 390,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 844,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 2062,
+    "pageWidth": 390,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 390
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 47.01611328125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          480,
+          273
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          480,
+          273
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          538,
+          299
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          538,
+          299
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          538,
+          299
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 3209,
+    "pageWidth": 600,
+    "route": "/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 185.226806640625,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          498,
+          284
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          498,
+          284
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1797,
+    "pageWidth": 600,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          528,
+          352
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4396,
+    "pageWidth": 600,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          528,
+          330
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4365,
+    "pageWidth": 600,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 190,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          550,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          550,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          550,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2553,
+    "pageWidth": 600,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          552,
+          345
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4462,
+    "pageWidth": 600,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          552,
+          345
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4393,
+    "pageWidth": 600,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          552,
+          345
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4270,
+    "pageWidth": 600,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1720,
+    "pageWidth": 600,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 75.6505126953125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          200,
+          114
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          200,
+          114
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          254,
+          141
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          254,
+          141
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          254,
+          141
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1899,
+    "pageWidth": 601,
+    "route": "/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 218.77001953125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          205,
+          117
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          205,
+          117
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1157,
+    "pageWidth": 601,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          495,
+          330
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4645,
+    "pageWidth": 601,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          495,
+          309
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4675,
+    "pageWidth": 601,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 243,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          256,
+          160
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          256,
+          160
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          256,
+          160
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1797,
+    "pageWidth": 601,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          547,
+          243
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4934,
+    "pageWidth": 601,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          547,
+          243
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4679,
+    "pageWidth": 601,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          547,
+          243
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4530,
+    "pageWidth": 601,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1792,
+    "pageWidth": 601,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 74.3270263671875,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          276,
+          157
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          276,
+          157
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          330,
+          183
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          330,
+          183
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          330,
+          183
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1965,
+    "pageWidth": 768,
+    "route": "/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 218.1085205078125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          281,
+          160
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          281,
+          160
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1177,
+    "pageWidth": 768,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          633,
+          422
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4292,
+    "pageWidth": 768,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          633,
+          396
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4280,
+    "pageWidth": 768,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          332,
+          208
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          332,
+          208
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          332,
+          208
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1754,
+    "pageWidth": 768,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          699,
+          311
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4418,
+    "pageWidth": 768,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          699,
+          311
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4178,
+    "pageWidth": 768,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          699,
+          311
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4081,
+    "pageWidth": 768,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1625,
+    "pageWidth": 768,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 768
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 73.6824951171875,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          314,
+          178
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          314,
+          178
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          367,
+          204
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          367,
+          204
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          367,
+          204
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2008,
+    "pageWidth": 850,
+    "route": "/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 217.782958984375,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          319,
+          181
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          319,
+          181
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1176,
+    "pageWidth": 850,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          702,
+          468
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4344,
+    "pageWidth": 850,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          702,
+          438
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4329,
+    "pageWidth": 850,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          370,
+          231
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          370,
+          231
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          370,
+          231
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1765,
+    "pageWidth": 850,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          774,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4452,
+    "pageWidth": 850,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          774,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4186,
+    "pageWidth": 850,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          774,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4114,
+    "pageWidth": 850,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1525,
+    "pageWidth": 850,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 850
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 73.68017578125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          304,
+          173
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          304,
+          173
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          368,
+          204
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          368,
+          204
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          368,
+          204
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2061,
+    "pageWidth": 851,
+    "route": "/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 217.85592651367188,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          289,
+          164
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          289,
+          164
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1242,
+    "pageWidth": 851,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          702,
+          468
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4358,
+    "pageWidth": 851,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          702,
+          439
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4343,
+    "pageWidth": 851,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          243,
+          152
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          243,
+          152
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          243,
+          152
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1224,
+    "pageWidth": 851,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          774,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4446,
+    "pageWidth": 851,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          774,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4180,
+    "pageWidth": 851,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          774,
+          344
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4108,
+    "pageWidth": 851,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1587,
+    "pageWidth": 851,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 851
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 72.5087890625,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          372,
+          212
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          372,
+          212
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          436,
+          242
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          436,
+          242
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          436,
+          242
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2202,
+    "pageWidth": 1000,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 217.2655029296875,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          357,
+          203
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          357,
+          203
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1259,
+    "pageWidth": 1000,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          826,
+          551
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4422,
+    "pageWidth": 1000,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          826,
+          516
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4411,
+    "pageWidth": 1000,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          288,
+          180
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          288,
+          180
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          288,
+          180
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1224,
+    "pageWidth": 1000,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          910,
+          404
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4482,
+    "pageWidth": 1000,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          910,
+          404
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4242,
+    "pageWidth": 1000,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          910,
+          404
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4144,
+    "pageWidth": 1000,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1499,
+    "pageWidth": 1000,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1000
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 75.0982666015625,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          372,
+          212
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          372,
+          212
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          286,
+          159
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          286,
+          159
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          286,
+          159
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1614,
+    "pageWidth": 1001,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 217.26138305664065,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          357,
+          203
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          357,
+          203
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1260,
+    "pageWidth": 1001,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          827,
+          551
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4422,
+    "pageWidth": 1001,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          827,
+          517
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4412,
+    "pageWidth": 1001,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          288,
+          180
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          288,
+          180
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          288,
+          180
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1225,
+    "pageWidth": 1001,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          911,
+          405
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4482,
+    "pageWidth": 1001,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          911,
+          405
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4243,
+    "pageWidth": 1001,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          911,
+          405
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4144,
+    "pageWidth": 1001,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1499,
+    "pageWidth": 1001,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1001
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 74.1602783203125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          454,
+          259
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          454,
+          259
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          340,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          340,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          340,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1695,
+    "pageWidth": 1180,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.5542907714844,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          438,
+          250
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          438,
+          250
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1317,
+    "pageWidth": 1180,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          975,
+          650
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4547,
+    "pageWidth": 1180,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          975,
+          610
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4530,
+    "pageWidth": 1180,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          343,
+          214
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          343,
+          214
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          343,
+          214
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1216,
+    "pageWidth": 1180,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4519,
+    "pageWidth": 1180,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4290,
+    "pageWidth": 1180,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4248,
+    "pageWidth": 1180,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1462,
+    "pageWidth": 1180,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1180
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 60.7833251953125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          205,
+          104
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          205,
+          104
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          283,
+          138
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          283,
+          138
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          283,
+          138
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1009,
+    "pageWidth": 1181,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.5504150390625,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          439,
+          250
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          439,
+          250
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1318,
+    "pageWidth": 1181,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          976,
+          651
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4548,
+    "pageWidth": 1181,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          976,
+          610
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4531,
+    "pageWidth": 1181,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          338,
+          211
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          338,
+          211
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          338,
+          211
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1270,
+    "pageWidth": 1181,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4519,
+    "pageWidth": 1181,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4290,
+    "pageWidth": 1181,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4248,
+    "pageWidth": 1181,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1462,
+    "pageWidth": 1181,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1181
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 59.32958984375,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          228,
+          116
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          228,
+          116
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          308,
+          150
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          308,
+          150
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          308,
+          150
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1048,
+    "pageWidth": 1280,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.15933227539065,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          484,
+          276
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          484,
+          276
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1357,
+    "pageWidth": 1280,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          994,
+          662
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4581,
+    "pageWidth": 1280,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          994,
+          621
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4564,
+    "pageWidth": 1280,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          368,
+          230
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          368,
+          230
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          368,
+          230
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1265,
+    "pageWidth": 1280,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4532,
+    "pageWidth": 1280,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4309,
+    "pageWidth": 1280,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4267,
+    "pageWidth": 1280,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1453,
+    "pageWidth": 1280,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 59.03814697265625,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          233,
+          118
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          233,
+          118
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          313,
+          153
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          313,
+          153
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          313,
+          153
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1056,
+    "pageWidth": 1300,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.080322265625,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          493,
+          281
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          493,
+          281
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1365,
+    "pageWidth": 1300,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          992,
+          661
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4584,
+    "pageWidth": 1300,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          992,
+          620
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4567,
+    "pageWidth": 1300,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          374,
+          234
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          374,
+          234
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          374,
+          234
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1272,
+    "pageWidth": 1300,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4535,
+    "pageWidth": 1300,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4313,
+    "pageWidth": 1300,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4271,
+    "pageWidth": 1300,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1458,
+    "pageWidth": 1300,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1300
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 59.0216064453125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          233,
+          118
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          233,
+          118
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          313,
+          153
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          313,
+          153
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          313,
+          153
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1057,
+    "pageWidth": 1301,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.076171875,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          493,
+          281
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          493,
+          281
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1366,
+    "pageWidth": 1301,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          992,
+          661
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4584,
+    "pageWidth": 1301,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          992,
+          620
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4567,
+    "pageWidth": 1301,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          374,
+          234
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          374,
+          234
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          374,
+          234
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1272,
+    "pageWidth": 1301,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4535,
+    "pageWidth": 1301,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4313,
+    "pageWidth": 1301,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4272,
+    "pageWidth": 1301,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1458,
+    "pageWidth": 1301,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1301
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 57.010009765625,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          265,
+          135
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          265,
+          135
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          348,
+          170
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          348,
+          170
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          348,
+          170
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1119,
+    "pageWidth": 1440,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.0499267578125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1386,
+    "pageWidth": 1440,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          657
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4604,
+    "pageWidth": 1440,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          616
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4587,
+    "pageWidth": 1440,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1292,
+    "pageWidth": 1440,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4634,
+    "pageWidth": 1440,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4338,
+    "pageWidth": 1440,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4297,
+    "pageWidth": 1440,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1483,
+    "pageWidth": 1440,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1440
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 56.333251953125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          276,
+          141
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          276,
+          141
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          359,
+          175
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          359,
+          175
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          359,
+          175
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1142,
+    "pageWidth": 1487,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.0499267578125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1390,
+    "pageWidth": 1487,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          657
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4608,
+    "pageWidth": 1487,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          616
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4591,
+    "pageWidth": 1487,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1296,
+    "pageWidth": 1487,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4638,
+    "pageWidth": 1487,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4342,
+    "pageWidth": 1487,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4301,
+    "pageWidth": 1487,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1487,
+    "pageWidth": 1487,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1487
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 54.6953125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          303,
+          154
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          303,
+          154
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          388,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          388,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          388,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1188,
+    "pageWidth": 1600,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.0499267578125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1397,
+    "pageWidth": 1600,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          657
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4615,
+    "pageWidth": 1600,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          616
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4598,
+    "pageWidth": 1600,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1304,
+    "pageWidth": 1600,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4645,
+    "pageWidth": 1600,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4349,
+    "pageWidth": 1600,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4308,
+    "pageWidth": 1600,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1494,
+    "pageWidth": 1600,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1600
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 54.6787109375,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          303,
+          154
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          303,
+          154
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          388,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          388,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          388,
+          189
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1188,
+    "pageWidth": 1601,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.0499267578125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1397,
+    "pageWidth": 1601,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          657
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4615,
+    "pageWidth": 1601,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          616
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4598,
+    "pageWidth": 1601,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1304,
+    "pageWidth": 1601,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4645,
+    "pageWidth": 1601,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4349,
+    "pageWidth": 1601,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4308,
+    "pageWidth": 1601,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1494,
+    "pageWidth": 1601,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1601
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 50.4434814453125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          378,
+          193
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          378,
+          193
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1239,
+    "pageWidth": 1920,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.0499267578125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1397,
+    "pageWidth": 1920,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          657
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4615,
+    "pageWidth": 1920,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          616
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4598,
+    "pageWidth": 1920,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1304,
+    "pageWidth": 1920,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4645,
+    "pageWidth": 1920,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4349,
+    "pageWidth": 1920,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4308,
+    "pageWidth": 1920,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1494,
+    "pageWidth": 1920,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 50.4434814453125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          396,
+          202
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          396,
+          202
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1248,
+    "pageWidth": 2311,
+    "route": "/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.0499267578125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1397,
+    "pageWidth": 2311,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          657
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4615,
+    "pageWidth": 2311,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          616
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4598,
+    "pageWidth": 2311,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1304,
+    "pageWidth": 2311,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4645,
+    "pageWidth": 2311,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4349,
+    "pageWidth": 2311,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4308,
+    "pageWidth": 2311,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1494,
+    "pageWidth": 2311,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 2311
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 50.4434814453125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          396,
+          202
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          396,
+          202
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1248,
+    "pageWidth": 2560,
+    "route": "/",
+    "textOverflow": [],
+    "width": 2560
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 216.0499267578125,
+    "heading": "Ideas, put into practice.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          497,
+          283
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1397,
+    "pageWidth": 2560,
+    "route": "/work/",
+    "textOverflow": [],
+    "width": 2560
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "OpenYak",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          657
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4615,
+    "pageWidth": 2560,
+    "route": "/work/openyak/",
+    "textOverflow": [],
+    "width": 2560
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "doXmind",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          986,
+          616
+        ],
+        "fit": "fill",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4598,
+    "pageWidth": 2560,
+    "route": "/work/doxmind/",
+    "textOverflow": [],
+    "width": 2560
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 221,
+    "heading": "A few things on my mind.",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          376,
+          235
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "lazy",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1304,
+    "pageWidth": 2560,
+    "route": "/notes/",
+    "textOverflow": [],
+    "width": 2560
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Freedom to Keep Building",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4645,
+    "pageWidth": 2560,
+    "route": "/notes/freedom-to-keep-building/",
+    "textOverflow": [],
+    "width": 2560
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Where Does Your Data Go After You Hit Send?",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4349,
+    "pageWidth": 2560,
+    "route": "/notes/where-your-data-goes/",
+    "textOverflow": [],
+    "width": 2560
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "The Things We Can't Put a Price On",
+    "height": 1000,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          970,
+          431
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "auto",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 4308,
+    "pageWidth": 2560,
+    "route": "/notes/the-things-we-cant-price/",
+    "textOverflow": [],
+    "width": 2560
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": null,
+    "heading": "Hi, I’m Rickie.",
+    "height": 1000,
+    "images": [],
+    "occluded": [],
+    "pageHeight": 1494,
+    "pageWidth": 2560,
+    "route": "/about/",
+    "textOverflow": [],
+    "width": 2560
+  }
+]

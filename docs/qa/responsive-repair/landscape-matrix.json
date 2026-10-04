@@ -1,0 +1,536 @@
+[
+  {
+    "cardOverlaps": [],
+    "footerGap": 75.131591796875,
+    "heading": "Things I build.Questions I follow.",
+    "height": 375,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          231,
+          131
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          231,
+          131
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          284,
+          158
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          284,
+          158
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          284,
+          158
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1915,
+    "pageWidth": 667,
+    "route": "/",
+    "textOverflow": [],
+    "width": 667
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 73.7294921875,
+    "heading": "Things I build.Questions I follow.",
+    "height": 390,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          311,
+          177
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          311,
+          177
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          365,
+          203
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          365,
+          203
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          365,
+          203
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 2002,
+    "pageWidth": 844,
+    "route": "/",
+    "textOverflow": [],
+    "width": 844
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 74.977783203125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 600,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          383,
+          218
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          383,
+          218
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          293,
+          163
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          293,
+          163
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          293,
+          163
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1628,
+    "pageWidth": 1024,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1024
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 59.32958984375,
+    "heading": "Things I build.Questions I follow.",
+    "height": 720,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          228,
+          116
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          228,
+          116
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          308,
+          150
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          308,
+          150
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          308,
+          150
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1048,
+    "pageWidth": 1280,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1280
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 50.4434814453125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1080,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          378,
+          193
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          378,
+          193
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1239,
+    "pageWidth": 1920,
+    "route": "/",
+    "textOverflow": [],
+    "width": 1920
+  },
+  {
+    "cardOverlaps": [],
+    "footerGap": 50.4434814453125,
+    "heading": "Things I build.Questions I follow.",
+    "height": 1135,
+    "images": [
+      {
+        "attributeCorrect": true,
+        "box": [
+          396,
+          202
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1440,
+          960
+        ],
+        "src": "/images/openyak.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          396,
+          202
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          1600,
+          1000
+        ],
+        "src": "/images/doxmind.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/freedom.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/privacy.webp"
+      },
+      {
+        "attributeCorrect": true,
+        "box": [
+          458,
+          223
+        ],
+        "fit": "cover",
+        "loaded": true,
+        "loading": "eager",
+        "natural": [
+          720,
+          400
+        ],
+        "src": "/images/growth.webp"
+      }
+    ],
+    "occluded": [],
+    "pageHeight": 1248,
+    "pageWidth": 2311,
+    "route": "/",
+    "textOverflow": [],
+    "width": 2311
+  }
+]

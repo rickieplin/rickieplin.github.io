@@ -1,10 +1,14 @@
 # Design QA — personal website v2
 
-final result: passed
+final result: passed for the sampled Chrome viewports
 
-The two material problems found in the first desktop pass are resolved: the headline no longer uses an overly condensed serif, and tall cards no longer obscure project previews or the reset control. The five-card desk hierarchy, warm paper surface, photographic decoration, generous left headline, terracotta action, and separate reading pages are implemented as working HTML.
+The original four-width review was insufficient. Rickie reported a boxed composition at 2311px; a new 1280px check also reproduced a note card crossing the footer. Both are fixed by a full-width homepage and content-sized grid rows. The current repair evidence is in `docs/responsive-repair.md` and `docs/qa/responsive-repair/`. Earlier results below are historical, not an all-size pass.
 
-## Visual truth and capture conditions
+Current verification covers all nine routes at 21 sampled widths (320–2560px), six additional homepage landscape sizes, screenshot inspection, and an independent browser recheck. No remaining P1/P2 was found in that scope. The homepage reserves actual card height, so its footer may require a short scroll instead of being forced into one viewport. Reading columns remain bounded. Current same-size source/runtime comparison: `docs/qa/responsive-repair/reference-comparison.jpg`; native wide result: `home-native-wide.jpg` in the same directory.
+
+In the original reference-sized pass, the two material problems found were resolved: the headline no longer uses an overly condensed serif, and tall cards no longer obscure project previews or the reset control. The five-card desk hierarchy, warm paper surface, photographic decoration, generous left headline, terracotta action, and separate reading pages are implemented as working HTML.
+
+## Original visual truth and capture conditions
 
 - Source: `docs/design/selected-homepage.png`, displayed option 1 selected by Rickie; 1487 × 1058 pixels, no browser/device frame.
 - Implementation: `http://127.0.0.1:4321/`, production static preview. Final capture: `docs/qa/home-desktop.jpg`, 1487 × 1058 pixels; CSS viewport 1487 × 1058, devicePixelRatio 1, scroll 0, default card arrangement, no hover/focus state, warm theme.
@@ -26,11 +30,13 @@ The two material problems found in the first desktop pass are resolved: the head
 
 1. **Initial — blocked (P2).** `home-initial.jpg` and `comparison-initial.jpg`: condensed type changed the main headline's proportions; long summaries enlarged project/notes cards, covered the lower doXmind preview, and put reset text on the growth photograph.
 2. **Revision 1 — blocked (P2).** `home-revision-1.jpg`: Libre Caslon Display and shorter summaries improved typography; reset moved to clear footer space. The remaining doXmind/note heights still created overlap and let the growth card cross the footer line.
-3. **Revision 2 — passed.** `home-desktop.jpg`, `comparison-final.jpg`, and focused comparisons: shorter desktop card sections and revised image ratios clear the images/footer while preserving the five-card composition. No actionable P0/P1/P2 design issue remains.
+3. **Revision 2 — passed at the reference size; responsive conclusion later reopened.** `home-desktop.jpg`, `comparison-final.jpg`, and focused comparisons: shorter desktop card sections and revised image ratios clear the images/footer while preserving the five-card composition. The later 2311px/1280px report showed this conclusion did not generalize beyond the sampled layouts.
+
+4. **Responsive repair — passed for the tested scope.** Full-width background, flow rows, consistent tablet image crops and rotation clearance fix the reported problems. `docs/responsive-repair.md` records the fresh scope and remaining limits.
 
 Some intermediate CUA full-page captures repeated their first viewport after developer tools had changed the emulation surface. They were rejected as capture failures, moved outside this repository's final evidence, and were not used to pass QA. Final desktop evidence is an explicit 1:1 clip; responsive evidence uses bounded viewport clips and actual scrolled lower views.
 
-## Responsive and interaction evidence
+## Original responsive and interaction evidence
 
 - `home-360-viewport.jpg`, `home-390-viewport.jpg`, `home-768-viewport.jpg`, `home-1440-viewport.jpg`: readable navigation, hero and cards at the four agreed widths.
 - `mobile-390-lower.jpg`, `mobile-390-bottom.jpg`: actual scroll positions 1688 and 1922; lower note cards and footer are clear and reachable.

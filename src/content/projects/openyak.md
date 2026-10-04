@@ -7,6 +7,8 @@ stack: ["Electron", "React", "TypeScript", "Rust", "SQLite"]
 tags: ["AI tools", "Human–AI collaboration", "Open source"]
 order: 1
 image: "/images/openyak.webp"
+imageWidth: 1440
+imageHeight: 960
 imageAlt: "OpenYak desktop interface with an agent conversation beside a fictional demo release report."
 links:
   - label: "Explore the source"

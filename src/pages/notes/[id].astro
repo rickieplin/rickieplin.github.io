@@ -20,7 +20,7 @@ const readingMinutes = Math.max(1, Math.ceil((note.body || '').split(/\s+/).leng
       <p class="detail-summary">{note.data.summary}</p>
       <p class="topic-list">{note.data.topics.join(' / ')}</p>
     </header>
-    <figure class="note-hero"><img src={note.data.image} alt={note.data.imageAlt} width="1400" height="800" decoding="async" /></figure>
+    <figure class="note-hero"><img src={note.data.image} alt={note.data.imageAlt} width={note.data.imageWidth} height={note.data.imageHeight} decoding="async" /></figure>
     <article class="prose"><Content /></article>
     <aside class="related-content" aria-labelledby="related-heading">
       <h2 id="related-heading">Another thought.</h2>

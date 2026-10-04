@@ -3,6 +3,8 @@ title: "Where Does Your Data Go After You Hit Send?"
 summary: "Sending a file is effortless. Understanding what we have handed over takes a little more attention."
 topics: ["Technology", "Privacy", "Trust"]
 image: "/images/privacy.webp"
+imageWidth: 720
+imageHeight: 400
 imageAlt: "Sunlight and diagonal shadows across intersecting concrete walls beneath an open sky."
 order: 2
 ---

@@ -26,7 +26,7 @@ const relatedNote = (await getCollection('notes')).find((entry) => entry.id === 
       {project.data.links.length > 0 && <div class="project-links">{project.data.links.map((link: {label: string; url: string}) => <a class="text-link" href={link.url}>{link.label} <Icon name="arrow-right" /></a>)}</div>}
     </header>
     <figure class:list={['project-hero', `hero-${project.id}`]}>
-      <img src={project.data.image} alt={project.data.imageAlt} width="1400" height="880" decoding="async" />
+      <img src={project.data.image} alt={project.data.imageAlt} width={project.data.imageWidth} height={project.data.imageHeight} decoding="async" />
       <figcaption>{project.id === 'openyak' ? 'OpenYak interface, shown with fictional demonstration content.' : 'doXmind interface, shown with a demonstration document.'}</figcaption>
     </figure>
     <article class="prose"><Content /></article>

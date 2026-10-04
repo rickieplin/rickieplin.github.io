@@ -7,6 +7,8 @@ stack: ["Next.js", "React", "TypeScript", "Electron", "Markdown"]
 tags: ["Writing tools", "Local files", "Interaction design"]
 order: 2
 image: "/images/doxmind.webp"
+imageWidth: 1600
+imageHeight: 1000
 imageAlt: "doXmind workspace with a file sidebar and a Markdown document open in the block editor."
 links:
   - label: "Visit doXmind"
