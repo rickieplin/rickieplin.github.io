@@ -37,11 +37,13 @@ Keep claims tied to demonstrated source history. Do not add private repository U
 
 The desktop desk supports optional card dragging, a reset control and ordinary links. On touch screens, content follows a normal reading flow. Keyboard navigation and reduced-motion preferences are supported. Every primary page is usable without JavaScript.
 
-## Publication boundary
+## Deployment
 
-This iteration is prepared and verified locally. It has not been pushed or deployed. The existing GitHub Pages site previously served repository-root files; this Astro version produces `dist/`. A separately authorized deployment must configure GitHub Pages to publish the built output through an Actions workflow (or an agreed output branch). Merely pushing these source files is not a deployment procedure.
+GitHub Pages publishes built `dist/` through `.github/workflows/deploy.yml`. A push to `main` or a manual run performs a locked `npm ci`, type/content checks, the production build and the static-site tests before uploading the Pages artifact. Only a successful build on `main` can deploy to the `github-pages` environment. The separate `check.yml` validates pull requests and manual checks without publishing.
 
-The included GitHub workflow runs checks only, on pull requests or manual dispatch. It never publishes a package or deploys the website. Temporary agent branches stay local.
+The repository's Pages source must be **GitHub Actions**, not the legacy `main` root. The user-site URL is https://rickieplin.github.io/; no repository-name base prefix is needed. This follows the [Astro GitHub Pages deployment model](https://docs.astro.build/en/guides/deploy/github/).
+
+Publish only the designated `main` branch after applicable user authorization; temporary agent branches stay local. Consult the deployment run and live site to establish release success rather than treating a push as proof of deployment. To roll back, restore a known-good Astro source revision on `main` while retaining the deployment workflow, then rerun the same checked build/deploy workflow. Restoring the pre-Astro legacy commit alone is not compatible with this pipeline. Do not point Pages at unbuilt source.
 
 ## License
 

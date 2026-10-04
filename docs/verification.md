@@ -42,7 +42,7 @@ The original independent verdict applied to its stated sample. In the new review
 
 Chrome responsive emulation is not a physical touch-device, Safari or full screen-reader audit. The dependency audit reports one unpatched upstream cache advisory represented by two package entries; the reviewed static deployment does not exercise that shared authenticated-cache path. See `docs/dependency-review.md` for the exact finding and applicability analysis.
 
-The local task branch has not been pushed, merged into the delivery branch, opened as a PR, or deployed. GitHub Pages currently needs a separately authorized switch from legacy root-file hosting to publishing built `dist/`. The included CI workflow checks only and does not publish.
+At the original local handoff, the task branch had not been pushed or deployed and CI only checked the website. Rickie subsequently authorized pushing `main` and explicitly approved switching GitHub Pages to Actions and publishing the new site. `.github/workflows/deploy.yml` now builds and validates `dist/` before deployment; the live deployment run is the evidence for publication. The temporary task branch remains local.
 
 ## Preview lifecycle
 

@@ -8,4 +8,4 @@ Content lives in validated Markdown collections. Preserve source-grounded projec
 
 This repository was rewritten from a legacy vanilla site. Do not restore its fake contact form, access-control redirect, preloader, or old news feed. Legacy public URLs have explicit compatibility routes.
 
-Agent task branches stay local. No push, PR, Pages setting change or deployment without the user's applicable authorization. GitHub Pages must publish built `dist/`, not these source files. The current workflow only checks the website.
+Agent task branches stay local. No push, PR, Pages setting change or deployment without the user's applicable authorization. GitHub Pages must publish built `dist/`, not these source files. The deployment workflow checks, builds and publishes `dist/` from `main`; pull-request checks do not publish. Pages uses the GitHub Actions source.

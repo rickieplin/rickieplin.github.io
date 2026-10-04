@@ -28,7 +28,7 @@ Desktop: all five paper cards are clickable; fine-pointer users may drag cards w
 
 ## Delivery boundary
 
-Static site, local task branch/worktree, source, production build, local preview, content maintenance README, verification receipts and reproducible checks. No login, database, CMS, comment service, newsletter, analytics, AI chatbot, sound, external form service or 3D engine. No remote push, PR, repository permission change, Pages setting change or production deployment. Design assets are production inputs; generated decorative imagery must not be labeled as personal photography or actual product screenshots.
+Static site, local task branch/worktree, source, production build, local preview, content maintenance README, verification receipts and reproducible checks. No login, database, CMS, comment service, newsletter, analytics, AI chatbot, sound, external form service or 3D engine. The initial delivery was local only. On 2026-10-03, Rickie explicitly authorized pushing the verified work to `main` and approved switching GitHub Pages to Actions and publishing the new site. This supersedes the initial no-push/no-deployment boundary for this release. Temporary agent branches remain local; no PR or unrelated repository permission change is authorized. Design assets are production inputs; generated decorative imagery must not be labeled as personal photography or actual product screenshots.
 
 ## Team ownership
 
