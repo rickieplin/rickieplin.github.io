@@ -1,8 +1,9 @@
 ---
-import '@fontsource/libre-caslon-display/400.css';
+import '@fontsource/pixelify-sans/latin-700.css';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/caveat/400.css';
 import '../styles/global.css';
+import '../styles/windows.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
@@ -29,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f3eee4" />
+    <meta name="theme-color" content="#123678" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -41,12 +42,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/images/social-preview.jpg', Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      function restoreDeskLight() {
+        try {
+          document.documentElement.classList.toggle('night', sessionStorage.getItem('desk-light') === 'off');
+        } catch { /* Keep the default lighting when storage is unavailable. */ }
+      }
+      restoreDeskLight();
+      window.addEventListener('pageshow', restoreDeskLight);
+    </script>
     <slot name="head" />
   </head>
   <body class:list={[studio ? 'studio-page' : home ? 'home-page' : 'inner-page']}>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class:list={[{ "site-shell": !studio }]}>
-      {!studio && <SiteHeader />}
+      {!studio && <SiteHeader title={title} />}
       <slot />
       {!studio && <SiteFooter home={home} />}
     </div>

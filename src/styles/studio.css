@@ -1,8 +1,5 @@
 .studio {
-  --pixel: 'Pixelify Sans', monospace;
-  --raised: inset 2px 2px white, inset -2px -2px #55575c, inset 3px 3px #eaeaea, inset -3px -3px #999;
-  --chrome: #d7d6d2;
-  background: #22130e;
+  background: #102436;
   position: relative;
   height: 100svh;
   min-height: 21rem;
@@ -13,21 +10,20 @@
 
 /* The screen and the room share the illustration's coordinate system. */
 .room {
-  position: absolute;
-  width: max(100%, 177.7svh);
+  position: relative;
+  width: max(100%, 177.7svh, min(300vw, 70rem));
   aspect-ratio: 1672/941;
-  left: 50%;
   top: 50%;
-  translate: -50% -50%;
+  translate: 0 -50%;
 }
 .scene { width: 100%; height: 100%; }
 .monitor {
   position: absolute;
-  inset: 11.6% 33.65% 46.9% 33.95%;
+  inset: 21.5% 35.65% 40.4% 34.75%;
   container-type: inline-size;
   background: #15324c url('/images/dusk.svg') center / 100% 100%;
   overflow: auto;
-  border-radius: 5% / 6%;
+  border-radius: 9% / 12%;
   display: grid;
   grid-template-rows: 48% 39% 13%;
   text-align: center;
@@ -72,9 +68,8 @@
     :focus-visible { outline: 2px solid navy; outline-offset: 0; }
   }
 }
-.explore, .zoom {
-  position: absolute;
-  background: #150d0ac9;
+.look button, .zoom {
+  background: #101927e8;
   border: 1px solid #fff4;
   border-radius: 4px;
   padding: .7rem;
@@ -84,8 +79,8 @@
   &:hover { background: #150d0a; }
   &:focus-visible { outline-color: white; outline-offset: 2px; }
 }
-.explore { bottom: 1rem; left: 1rem; }
-.zoom { top: 1rem; right: 1rem; }
+.look { position: absolute; bottom: 1rem; left: 1rem; display: flex; gap: .35rem; }
+.zoom { position: absolute; top: 1rem; right: 1rem; }
 .zoom[aria-pressed=true] { color: #ffda87; }
 
 .studio dialog {
@@ -98,12 +93,12 @@
   box-shadow: var(--raised), 6px 8px 0 #06132470;
   overscroll-behavior: contain;
   &::backdrop { background: #10132438; }
-  form { background: linear-gradient(90deg,#123678,#16788e); color: white; display: flex; justify-content: space-between; align-items: center; padding: .25rem .35rem .25rem .65rem; font-size: 1.25rem; }
+  form { background: var(--bar); color: white; display: flex; justify-content: space-between; align-items: center; padding: .25rem .35rem .25rem .65rem; font-size: 1.25rem; }
   button { width: 2rem; height: 2rem; border: none; background: var(--chrome); color: #101427; box-shadow: var(--raised); }
   :focus-visible { outline: 2px dashed navy; outline-offset: -4px; }
 }
 .files {
-  background: #fffcf0;
+  background: var(--sheet);
   margin: 5px;
   padding: .45rem;
   box-shadow: -2px -2px #777, 2px 2px white;
@@ -113,39 +108,78 @@
   a:hover { color: white; background: #163e76; }
   small { display: block; font-weight: 450; font-size: .94em; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .room { transition: width 350ms ease, translate 350ms ease; }
+.pan { position: absolute; inset: 0; overflow: hidden; }
+.pan:not(.ready) .room { left: 50%; translate: -50% -50%; }
+.pan.ready { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.monitor { scroll-snap-align: center; }
+.object {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  span {
+    opacity: 0;
+    background: #101927ee;
+    color: #ffedb4;
+    padding: .5rem .7rem;
+    white-space: nowrap;
+    border: 1px solid #ffe1aa88;
+    border-radius: .3rem;
+    pointer-events: none;
+    box-shadow: 0 3px 0 #10192766;
+  }
+  &:is(:hover,:focus-visible) span { opacity: 1; }
+  &:focus-visible { outline: 2px dashed #fff; outline-offset: -4px; }
+  &:active span { translate: 0 3px; }
 }
-.place { display: none; }
-@media (min-aspect-ratio: 2/1) {
-  .room { translate: -50% -32.3%; }
+.lamp { inset: 32% 78% 50% 11%; }
+.board { inset: 5% 82% 68% 2%; }
+.yak { inset: 49% 70% 24% 14%; }
+.train { inset: 34% 5% 56% 79%; }
+.ship { inset: 54% 7% 28% 76%; }
+.journal { inset: 75% 2% 6% 73%; }
+.mug { inset: 65% 24% 22% 68%; }
+.night .lamp {
+  background: radial-gradient(ellipse 65% 45% at 50% 68%, #122036bd, transparent);
 }
-@media (max-width: 75rem) and (max-height: 41rem) {
-  .room { width: max(100%, min(280vw, 69rem)); translate: -50% -32.3%; }
+.studio .files .play {
+  background: #174b63;
+  color: white;
+  width: 100%;
+  height: auto;
+  padding: .8rem;
+  text-align: left;
+}
+.studio .files .play:hover { background: #163e76; }
+.look button { min-width: 44px; min-height: 44px; justify-content: center; }
+.look button:active, .zoom:active { translate: 0 2px; }
+@media (min-aspect-ratio: 2/1), (max-height: 35rem) {
+  .room { translate: 0 -40.55%; }
 }
 @media (max-aspect-ratio: 7/10), (max-width: 40rem) and (orientation: portrait) {
-  .room { width: min(280vw, 190svh); translate: -50% -45%; }
-  .studio { background: linear-gradient(#502618, #1a100b); }
-  .scene { mask-image: linear-gradient(transparent, black 5%, black 90%, transparent); }
+  .room { width: min(300vw, 185svh); }
+  .scene { mask-image: linear-gradient(transparent, black 5%, black 94%, transparent); }
   .zoom { display: none; }
-  .monitor footer { font-size: .88rem; }
+  .monitor footer { font-size: .85rem; }
   .monitor nav { font-size: .92rem; padding-inline: 3%; }
-}
-@media (max-aspect-ratio: 11/20) {
-  .place { display: block; position: absolute; top: 7svh; width: 100%; text-align: center; color: #ffdda9; }
+  .look { left: 50%; translate: -50%; white-space: nowrap; }
 }
 @media (min-aspect-ratio: 4/1), (max-height: 20rem) {
   .studio { height: max(21rem, 25vw); }
 }
 @media (min-aspect-ratio: 7/10) {
-  .studio:has(.zoom[aria-pressed=true], dialog[open]) .room {
-    width: min(284vw, 365svh);
-    translate: -50% -32.3%;
+  .studio:has(.zoom[aria-pressed=true]) {
+    .pan { overflow: clip; }
+    .room { width: min(300vw, 375svh); left: 50%; translate: -50% -40.55%; }
+    .object, .look { display: none; }
   }
 }
-
-/* Start and Paper desk already provide both shortcuts on compact screens. */
-.studio:has(.zoom[aria-pressed=true]) .explore { display: none; }
-@media (max-height: 28rem), (min-aspect-ratio: 5/2) {
-  .explore { display: none; }
+@media (max-height: 29rem), (min-aspect-ratio: 5/2) {
+  .look { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene { transition: filter .4s; }
+  .object span { transition: opacity .16s; }
 }

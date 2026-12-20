@@ -1,0 +1,78 @@
+<dialog id="rail" aria-label="Harbour Line" closedby="any">
+  <form method="dialog"><strong>Harbour Line</strong><button aria-label="Close" autofocus>×</button></form>
+  <div class="game">
+    <p>Turn the rails to connect the station to the dock.</p>
+    <div class="track-labels"><span>Station →</span><span>→ Dock</span></div>
+    <div class="tracks">
+      {Array.from({length: 15}, () =>
+        <button type="button"><svg preserveAspectRatio="none" viewBox="0 0 60 60" aria-hidden="true">
+          <path stroke-width="14"/><path stroke-width="8"/><path stroke-width="8" stroke-linecap="butt" stroke-dasharray="2 5"/>
+        </svg></button>
+      )}
+    </div>
+    <p role="status"></p>
+    <div class="game-actions"><button type="button" data-reset>Reset</button><button type="button" data-next hidden>Next route →</button></div>
+  </div>
+</dialog>
+<script>
+  import {board, routes, rotate, sides, trace} from '../scripts/rail';
+  const game = document.querySelector<HTMLDialogElement>('#rail')!;
+  const cells = [...game.querySelectorAll<HTMLButtonElement>('.tracks button')];
+  const next = game.querySelector<HTMLButtonElement>('[data-next]')!;
+  const status = game.querySelector('[role=status]')!;
+  let level = 0;
+  let moves = 0;
+  let tracks = board(level);
+
+  function render() {
+    const {connected, delivered} = trace(tracks);
+    cells.forEach((cell, i) => {
+      const track = tracks[i];
+      cell.disabled = !track;
+      cell.classList.toggle('linked', connected.includes(i));
+      cell.classList.toggle('engine', connected.at(-1) === i);
+      const ends = sides.filter((_, n) => track & (1 << n));
+      cell.setAttribute('aria-label', 'Row ' + (Math.floor(i / 5) + 1) + ', column ' + (i % 5 + 1) + ': ' + (ends.join(' to ') || 'sea'));
+      const arms = ['M30 0V30','M60 30H30','M30 60V30','M0 30H30'];
+      const line = arms.filter((_, n) => track & (1 << n)).join(' ');
+      for (const path of cell.querySelectorAll('path')) path.setAttribute('d', line);
+    });
+    status.textContent = 'Route ' + (level + 1) + '/' + routes.length + ' · ' + moves + ' turns · ' +
+      (delivered ? 'Delivered!' : connected.length + ' linked');
+    next.hidden = !delivered;
+    next.textContent = level === routes.length - 1 ? 'Play again' : 'Next route →';
+  }
+  cells.forEach((cell, i) => cell.onclick = () => {
+    if (!next.hidden) return;
+    tracks[i] = rotate(tracks[i]);
+    moves++;
+    render();
+  });
+  function reset() {
+    tracks = board(level);
+    moves = 0;
+    render();
+  }
+  next.onclick = () => {
+    level = (level + 1) % routes.length;
+    reset();
+    cells[5].focus();
+  };
+  game.querySelector<HTMLButtonElement>('[data-reset]')!.onclick = reset;
+  reset();
+</script>
+<style>
+  .game { background: #fffcf0; padding: 1rem; font: 500 1rem/1.4 var(--sans); }
+  .track-labels, .game-actions { display: flex; justify-content: space-between; margin-top: .7rem; font: 700 1rem var(--pixel); }
+  .tracks { display: grid; grid-template-columns: repeat(5,1fr); margin: .35rem 0 .7rem; }
+  .game .tracks button { position: relative; width: 100%; height: auto; aspect-ratio: 1.35; padding: 0; background: #f2d396; }
+  .game .tracks button:disabled { background: repeating-linear-gradient(170deg,#49869a 0 8px,#508da3 8px 10px); cursor: default; box-shadow: none; }
+  .game .tracks button:enabled:hover { background: #ffedbf; }
+  .tracks svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #313c51; stroke-linecap: square; }
+  .tracks path:nth-child(2) { stroke: #dba15c; }
+  .tracks .linked path:nth-child(2) { stroke: #90ffd8; }
+  .game .tracks .linked { background: #9fceb0; }
+  .game .tracks button:focus-visible { outline: 3px dashed navy; outline-offset: -4px; z-index: 1; }
+  .engine::after { content: ''; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; width: 30%; height: 28%; background: #e44520; border: 3px solid #48201a; box-shadow: inset 0 3px #ffbb76; }
+  .game .game-actions button { width: auto; padding-inline: .8rem; }
+</style>

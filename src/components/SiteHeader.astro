@@ -1,12 +1,15 @@
 ---
-const pathname = Astro.url.pathname;
-const links = [{ label: 'Work', href: '/work/' }, { label: 'Notes', href: '/notes/' }, { label: 'About', href: '/about/' }];
+interface Props { title?: string }
+const { title } = Astro.props;
+const links = [['Work','/work/'], ['Notes','/notes/'], ['About','/about/'], ['Paper desk','/desk/']];
 ---
-<header class="site-header">
-  <a class="wordmark" href="/" aria-label="Rickie Lin, home">Rickie Lin<span aria-hidden="true">.</span></a>
-  <nav class="main-nav" aria-label="Main navigation">
-    {links.map(({ label, href }) => (
-      <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined}>{label}</a>
-    ))}
+<header class="window-header">
+  <div class="titlebar">
+    <strong>{title}</strong>
+    <a href="/" aria-label="Close window and return to desktop">×</a>
+  </div>
+  <nav aria-label="Desktop">
+    <a href="/">▦ Start</a>
+    {links.map(([label,href]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
   </nav>
 </header>

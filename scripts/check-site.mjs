@@ -18,6 +18,7 @@ for (const file of files.filter(file => file.endsWith('.html'))) {
   pages.set(url, await readFile(file, 'utf8'));
 }
 for (const route of expected) {
+  if (route !== "/") check(pages.get(route)?.includes('aria-label="Close window and return to desktop"'), `${route}: missing desktop window control`);
   const html = pages.get(route) ?? '';
   check(Boolean(html), `Missing route ${route}`);
   check(/<h1\b/.test(html), `${route}: missing h1`);

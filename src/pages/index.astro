@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
-import '@fontsource/pixelify-sans/latin-700.css';
+import Rail from '../components/Rail.astro';
 import '../styles/studio.css';
 
 const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
@@ -10,9 +10,16 @@ const notes = (await getCollection('notes')).sort((a,b) => a.data.order - b.data
 ---
 <BaseLayout studio>
   <main id="main" class="studio">
-    <span class="place">{profile.location}</span>
+    <div class="pan">
     <div class="room">
       <img class="scene" src="/images/studio.webp" alt="" width="1672" height="941" fetchpriority="high" />
+      <button class="object lamp" hidden aria-pressed="true" aria-label="Desk lamp"><span>Desk lamp</span></button>
+      <a class="object yak" href="/work/openyak/"><span>OpenYak</span></a>
+      <a class="object board" href="/desk/"><span>Paper desk</span></a>
+      <button class="object train" hidden data-window="rail"><span>Play Harbour Line</span></button>
+      <button class="object ship" hidden data-window="rail"><span>Route the cargo</span></button>
+      <a class="object journal" href="/work/doxmind/"><span>doXmind</span></a>
+      <a class="object mug" href="/notes/the-things-we-cant-price/"><span>Coffee break</span></a>
       <div class="monitor">
         <header>
           <h1>{profile.name}</h1>
@@ -57,11 +64,17 @@ const notes = (await getCollection('notes')).sort((a,b) => a.data.order - b.data
         <footer>
           <button hidden data-window="start"><span aria-hidden="true">▦</span> Start</button>
           <a href="/desk/">Paper desk</a>
-          <time>Toronto</time>
+          <time>Local time</time>
         </footer>
       </div>
     </div>
-    <a class="explore" href="/desk/" data-window="start"><span aria-hidden="true">⊞</span> Explore the desk</a>
+    </div>
+    <div class="look" hidden>
+      <button aria-label="Look left">←</button>
+      <button data-window="start">Explore the desk</button>
+      <button aria-label="Look right">→</button>
+    </div>
+    <Rail />
     <button class="zoom" hidden aria-label="Zoom screen" aria-pressed="false">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
     </button>
@@ -85,6 +98,10 @@ const notes = (await getCollection('notes')).sort((a,b) => a.data.order - b.data
               <a href={profile.github}>GitHub ↗</a><a href={profile.linkedin}>LinkedIn ↗</a>
             </>}
             {id === 'start' && <>
+              <button class="play" type="button" data-window="rail">▶ Harbour Line · Play the rail puzzle</button>
+              <a href="/work/openyak/">The yak · OpenYak</a>
+              <a href="/work/doxmind/">The notebook · doXmind</a>
+              <a href="/notes/the-things-we-cant-price/">Coffee break · The Things We Can't Put a Price On</a>
               <a href="/desk/">Paper desk · Rearrange the cards</a>
               <a href="/work/">Work · Projects</a><a href="/notes/">Notes · Essays</a>
               <a href="/about/">About · Bio and contact</a>
@@ -97,16 +114,47 @@ const notes = (await getCollection('notes')).sort((a,b) => a.data.order - b.data
 </BaseLayout>
 <script>
   const clock = document.querySelector('time')!;
-  const toronto = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', hour: 'numeric', minute: '2-digit' });
-  const tick = () => { clock.textContent = toronto.format(new Date()); };
+  const clockFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
+  const tick = () => { clock.textContent = clockFormat.format(new Date()); };
   tick();
   setInterval(tick, 10000);
+
+  const lamp = document.querySelector<HTMLButtonElement>('.lamp')!;
+  lamp.hidden = false;
+  const syncLamp = () => lamp.setAttribute('aria-pressed', String(!document.documentElement.classList.contains('night')));
+  syncLamp();
+  window.addEventListener("pageshow", syncLamp);
+  lamp.onclick = () => {
+    const night = document.documentElement.classList.toggle('night');
+    syncLamp();
+    try { sessionStorage.setItem('desk-light', night ? 'off' : 'on'); } catch { /* Storage is optional. */ }
+  };
+
+  const pan = document.querySelector<HTMLElement>('.pan')!;
+  const look = document.querySelector<HTMLElement>('.look')!;
+  const [left, right] = look.querySelectorAll<HTMLButtonElement>('button[aria-label]');
+  pan.classList.add('ready');
+  function center() {
+    pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2;
+    left.hidden = right.hidden = pan.scrollWidth <= pan.clientWidth;
+  }
+  center();
+  new ResizeObserver(center).observe(pan);
+  const slide = (direction: number) => {
+    const half = (pan.scrollWidth - pan.clientWidth) / 2;
+    const view = Math.round(pan.scrollLeft / half);
+    pan.scrollTo({left: ((view + direction + 3) % 3) * half,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  };
+  left.onclick = () => slide(-1);
+  right.onclick = () => slide(1);
 
   const zoom = document.querySelector<HTMLButtonElement>('.zoom')!;
   zoom.hidden = false;
   zoom.onclick = () => zoom.setAttribute('aria-pressed', String(zoom.getAttribute('aria-pressed') !== 'true'));
 
   if (typeof HTMLDialogElement !== 'undefined') {
+    look.hidden = false;
     for (const trigger of document.querySelectorAll<HTMLElement>('[data-window]')) {
       const panel = document.getElementById(trigger.dataset.window!) as HTMLDialogElement;
       trigger.hidden = false;
