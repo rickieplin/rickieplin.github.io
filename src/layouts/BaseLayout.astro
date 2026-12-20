@@ -10,6 +10,7 @@ interface Props {
   title?: string;
   description?: string;
   home?: boolean;
+  studio?: boolean;
   image?: string;
   noindex?: boolean;
 }
@@ -17,6 +18,7 @@ const {
   title,
   description = 'Exploring technology, growth, and collaboration in the age of AI. Projects and notes by Rickie Lin.',
   home = false,
+  studio = false,
   noindex = false,
 } = Astro.props;
 const pageTitle = title ? `${title} — Rickie Lin` : 'Rickie Lin — Things I build. Questions I follow.';
@@ -41,12 +43,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
-  <body class:list={[home ? 'home-page' : 'inner-page']}>
+  <body class:list={[studio ? 'studio-page' : home ? 'home-page' : 'inner-page']}>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="site-shell">
-      <SiteHeader />
+    <div class:list={[{ "site-shell": !studio }]}>
+      {!studio && <SiteHeader />}
       <slot />
-      <SiteFooter home={home} />
+      {!studio && <SiteFooter home={home} />}
     </div>
   </body>
 </html>

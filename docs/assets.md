@@ -10,3 +10,8 @@
 - Libre Caslon Display, DM Sans and Caveat are self-hosted through Fontsource packages under their included open font licenses. No runtime requests to a font service.
 
 Image generation prompts and private editorial source mapping are kept outside the public source tree. No private conversation or private repository links are included in the published site.
+
+## Studio homepage
+
+- `studio.webp` is an original AI-generated decorative Toronto studio scene, converted to WebP. It does not depict Rickie’s actual workspace.
+- `dusk.svg` and the desktop icons are original vector drawings. Pixelify Sans is bundled locally via Fontsource (OFL).

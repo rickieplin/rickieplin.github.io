@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PaperCard from '../components/PaperCard.astro';
+import Icon from '../components/Icon.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout home title="Paper desk">
+  <main id="main" class="desk" data-desk>
+    <section class="desk-intro" aria-labelledby="home-heading">
+      <h1 id="home-heading"><span>Things I build.</span><span>Questions I follow.</span></h1>
+      <p>Exploring technology, growth, and collaboration<br class="wide-break" /> in the age of AI.</p>
+      <a class="button-primary" href="/work/">Explore my work <Icon name="arrow-right" /></a>
+      <span class="hero-scribble" aria-hidden="true">Ideas for a<br />brighter tomorrow.</span>
+    </section>
+    <p class="desk-aside" aria-hidden="true">Better humans<br />with technology.</p>
+    <section class="desk-projects" aria-label="Selected projects">
+      {projects.map((entry, index) => <PaperCard entry={entry} kind="project" desk index={index} />)}
+    </section>
+    <section class="desk-notes" aria-label="Recent notes">
+      {notes.map((entry, index) => <PaperCard entry={entry} kind="note" desk index={index + projects.length} />)}
+    </section>
+    <div class="desk-controls" data-desk-controls hidden>
+      <span>Make yourself at home.</span>
+      <button type="button" data-reset-desk>Reset arrangement</button>
+    </div>
+    <p class="sr-only" aria-live="polite" data-desk-status></p>
+    <p class="sr-only" id="desk-instructions">Use the arrow keys to move a card. Hold Shift to move farther. Press Home to return it to its original position.</p>
+  </main>
+  <script>
+    import '../scripts/desk';
+  </script>
+</BaseLayout>

@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const root = path.resolve('dist');
 const origin = 'https://rickieplin.github.io';
-const expected = ['/', '/work/', '/work/openyak/', '/work/doxmind/', '/notes/', '/notes/freedom-to-keep-building/', '/notes/where-your-data-goes/', '/notes/the-things-we-cant-price/', '/about/'];
+const expected = ['/', '/desk/', '/work/', '/work/openyak/', '/work/doxmind/', '/notes/', '/notes/freedom-to-keep-building/', '/notes/where-your-data-goes/', '/notes/the-things-we-cant-price/', '/about/'];
 const redirects = { '/about.html':'/about/', '/project.html':'/work/', '/consulting.html':'/notes/', '/contact.html':'/about/' };
 const errors = [];
 const check = (condition, message) => { if (!condition) errors.push(message); };
@@ -69,5 +69,5 @@ check(pages.has('/404.html'), 'Missing static 404 page');
 check(await exists(path.join(root,'robots.txt')), 'Missing robots.txt');
 check(await exists(path.join(root,'sitemap.xml')), 'Missing sitemap.xml');
 if(errors.length) { console.error(errors.join('\n')); process.exit(1); }
-assert.equal(expected.length, 9);
+assert.equal(expected.length, 10);
 console.log(`Passed: ${expected.length} primary routes, ${pages.size} HTML pages, ${refs} local links/assets, redirects and metadata.`);

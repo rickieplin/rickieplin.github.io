@@ -1,6 +1,6 @@
 # Rickie Lin — personal website
 
-A personal desk for software, questions, and writing. English static website built with Astro, TypeScript, local fonts, and Markdown content. Nine main routes: home, Work and two project studies, Notes and three essays, and About.
+A personal desk for software, questions, and writing. English static website built with Astro, TypeScript, local fonts, and Markdown content. Ten main routes: studio home, paper desk, Work and two project studies, Notes and three essays, and About.
 
 ## Run locally
 
@@ -35,7 +35,7 @@ mise exec -- npm run preview -- --port 4321
 
 Keep claims tied to demonstrated source history. Do not add private repository URLs or conversation links to public content. Generated photographs are decorative, never represented as Rickie's photography. Fonts are bundled locally; the site has no analytics, cookies, external form service, or runtime API dependency.
 
-The desktop desk supports optional card dragging, a reset control and ordinary links. On touch screens, content follows a normal reading flow. Keyboard navigation and reduced-motion preferences are supported. Every primary page is usable without JavaScript.
+The studio homepage opens native windows for About, Work, Notes and Contact. Without JavaScript the same icons link directly to their destinations. The paper desk at `/desk/` supports optional card dragging, a reset control and ordinary links. On touch screens, content follows a normal reading flow. Keyboard navigation and reduced-motion preferences are supported. Every primary page is usable without JavaScript.
 
 ## Deployment
 
