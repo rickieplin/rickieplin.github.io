@@ -168,6 +168,19 @@
     text-underline-offset: 0.2em;
   }
 }
+@media (forced-colors: none) {
+  .desk a:focus-visible, .desk-controls button:focus-visible {
+    outline: none;
+    color: #79301f;
+    background: #ffe29e;
+  }
+  .desk-intro nav a:focus-visible, .desk-controls :is(button, a):focus-visible,
+  .postcard a:focus-visible h2 {
+    text-decoration: underline 3px #79301f;
+    text-underline-offset: .16em;
+  }
+  .desk .board-close:focus-visible { background: #79301f; color: #fff6dc; }
+}
 @media (max-width: 940px), (max-aspect-ratio: 1/1) {
   .desk {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -299,6 +299,50 @@
 .journal :is(a, button):is(:hover, :focus-visible) {
   color: var(--rust);
 }
+@media (forced-colors: none) {
+  /* Show a bookmark at the top of the current spread. A page-wide
+     outline would also surround the photo and all the other controls. */
+  .spreads:focus-visible {
+    outline: none;
+    .spread::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 1rem;
+      height: 2rem;
+      background: var(--rust);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      pointer-events: none;
+    }
+  }
+  .leaf:focus-visible, .spreads > article:focus-visible {
+    outline: none;
+    box-shadow: inset 4px 0 var(--rust);
+  }
+  .journal :is(.contents a, .proof button):focus-visible { outline: none; }
+  .contents a:focus-visible strong {
+    text-decoration: underline 3px var(--rust);
+    text-underline-offset: .15em;
+  }
+  .journal .proof button:focus-visible .icon,
+  .journal .ribbons a:focus-visible,
+  .journal :is(.shut-book, .enlargement button, .page-controls button):focus-visible {
+    outline: none;
+    background: #743024;
+    color: #fff6dc;
+  }
+  .journal :is(.shut-book, .enlargement button, .page-controls button):focus-visible {
+    border-radius: 50%;
+  }
+  .journal .words :is(a, button):not(.contents a):focus-visible,
+  .journal .index-tab:focus-visible {
+    outline: none;
+    text-decoration: underline 3px var(--rust);
+    text-underline-offset: .18em;
+    background: #ffe29e;
+  }
+}
 .journal button[aria-disabled='true'] {
   color: #b9ac99;
   cursor: default;

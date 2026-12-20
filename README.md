@@ -23,6 +23,14 @@ mise exec -- npm run preview -- --port 4321
 
 `npm test` checks the built static routes, metadata, image alternatives, local links/assets, compatibility redirects, private-source reference leaks, journal navigation, the five postcards, rail puzzle and camera geometry. Interactive and visual verification receipts are in `design-qa.md` and `docs/verification.md`.
 
+To check focus with mouse, keyboard, touch and forced colors, run the following against the built preview in a separate terminal with Chrome and Playwright CLI installed. The check needs WebGL to exercise the projected controls.
+
+```sh
+playwright-cli --session=studio-focus open http://127.0.0.1:4321/ --browser=chrome
+playwright-cli --session=studio-focus run-code --filename=scripts/check-focus.js
+playwright-cli --session=studio-focus close
+```
+
 ## Maintain content
 
 - `src/content/projects/*.md`: project case studies, summaries, links and source-grounded role descriptions.

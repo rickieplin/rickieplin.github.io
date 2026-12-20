@@ -72,7 +72,14 @@
   .tracks path:nth-child(2) { stroke: #dba15c; }
   .tracks .linked path:nth-child(2) { stroke: #90ffd8; }
   .game .tracks .linked { background: #9fceb0; }
-  .game .tracks button:focus-visible { outline: 3px dashed navy; outline-offset: -4px; z-index: 1; }
+  .game .tracks button:focus-visible { outline-offset: -4px; z-index: 1; }
+  @media (forced-colors: none) {
+    .game .tracks button:enabled:focus-visible {
+      outline: none;
+      background: #ffebaf;
+      box-shadow: inset 0 -5px #943c24, inset 0 5px #943c24;
+    }
+  }
   .engine::after { content: ''; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; width: 30%; height: 28%; background: #e44520; border: 3px solid #48201a; box-shadow: inset 0 3px #ffbb76; }
   .game .game-actions button { width: auto; padding-inline: .8rem; }
 </style>

@@ -7,6 +7,7 @@ const room = document.querySelector<HTMLElement>('#room')!;
 const world = room.querySelector<HTMLElement>('.interactive')!;
 const reader = document.querySelector<HTMLElement>('#reader')!;
 const guide = document.querySelector<HTMLElement>('#guide')!;
+const closeGuide = guide.querySelector<HTMLButtonElement>('button')!;
 const clock = world.querySelector('time')!;
 const format = new Intl.DateTimeFormat('en-US', {hour: 'numeric', minute: '2-digit'});
 function tick() { clock.textContent = format.format(new Date()); }
@@ -30,8 +31,13 @@ const wake = initEquipment(world, camera.lampPoint);
 for (const trigger of guides) trigger.onclick = () => {
   guideTrigger = trigger;
   showGuide(guide.hidden);
+  if (!guide.hidden && trigger.matches(':focus-visible')) closeGuide.focus({ preventScroll: true });
 };
-guide.querySelector('button')!.onclick = () => { showGuide(false); guideTrigger.focus(); };
+function dismissGuide() {
+  showGuide(false);
+  guideTrigger.focus({ preventScroll: true });
+}
+closeGuide.onclick = dismissGuide;
 function syncLamp() {
   for (const lamp of lamps) lamp.setAttribute('aria-pressed', String(!document.documentElement.classList.contains('night')));
 }
@@ -46,7 +52,9 @@ for (const lamp of lamps) lamp.onclick = () => {
 
 for (const play of room.querySelectorAll<HTMLButtonElement>('[data-play]')) {
   play.onclick = () => {
-    showGuide(false);
+    // Let the dialog restore focus to a visible control when it closes.
+    if (guide.contains(play)) dismissGuide();
+    else showGuide(false);
     document.body.classList.add('playing');
     wake();
     game.showModal();
@@ -141,7 +149,7 @@ window.addEventListener('keydown', event => {
   if (document.querySelector('dialog[open]') || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'Escape') {
     if (!reader.inert) void navigate(new URL('/', location.href));
-    else if (!guide.hidden) showGuide(false);
+    else if (!guide.hidden) dismissGuide();
     else camera.center();
   } else if (reader.inert && ['ArrowLeft','ArrowRight'].includes(event.key)) {
     camera.step(event.key === 'ArrowRight' ? 1 : -1);

@@ -53,7 +53,6 @@
     padding-inline: 6%;
     font-size: max(.8rem, 3.25cqi);
     a { padding-block: .45em; }
-    a:is(:hover,:focus-visible) { outline: 1px dashed white; background: #163f8cbf; }
     svg { width: 8cqi; display: block; margin: auto auto .4em; stroke: #161828; stroke-width: 1.5; filter: drop-shadow(2px 3px #0007); }
   }
   footer {
@@ -71,7 +70,6 @@
     a { padding-block: .4em; }
     a:hover { text-decoration: underline; }
     time { margin-left: auto; padding: .12em .5em; box-shadow: inset 1px 1px #777, 1px 1px white; }
-    :focus-visible { outline: 2px solid navy; outline-offset: 0; }
   }
 }
 .spot {
@@ -272,7 +270,10 @@ body.playing .room { pointer-events: none; }
   p { font-size: max(.8rem, 3.2cqi); letter-spacing:.035em; font-weight: 600; margin-top:.45em; }
   nav { font-size: max(.91rem,3.65cqi); }
   nav a { border-radius: .45em; }
-  nav a:is(:hover,:focus-visible) { outline: 1px solid #ffe6a1; background:#3731489c; }
+  nav a:is(:hover,:focus-visible) {
+    color: #ffe29f;
+    svg { filter: drop-shadow(0 0 .28em #ffbc60); }
+  }
   footer {
     color:#ffeac6;
     border-top:1px solid #ffd29975;
@@ -283,7 +284,6 @@ body.playing .room { pointer-events: none; }
     button { padding: .16em 0; }
     button:hover { text-decoration: underline; }
     span { color:#ffc17d; }
-    :focus-visible { outline-color:#ffda99; }
   }
 }
 .room .views, .room .drag-tip, .room #guide {
@@ -295,4 +295,49 @@ body.playing .room { pointer-events: none; }
 .room .drag-tip {
   padding: .32em 1.2em;
   font: 400 clamp(1rem,1.4vw,1.35rem)/1.15 'Caveat',cursive;
+}
+
+/* A projected button is a target for input, not the shape of the object.
+   Keep focus on the object or its label, even when Escape returns to it. */
+@media (forced-colors: none) {
+  .room :is(.spot, .lamp, .power, .hinge, .robot):focus-visible {
+    outline: none;
+  }
+  .room :is(.lamp, .power, .hinge, .robot):focus-visible::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    left: 50%;
+    bottom: calc(100% + 5px);
+    translate: -50%;
+    rotate: 45deg;
+    width: clamp(8px, .55vw, 12px);
+    aspect-ratio: 1;
+    border-radius: 60% 60% 10% 60%;
+    background: #ffda78;
+    border: 2px solid #402337;
+    box-shadow: 0 0 0 1px #fff4ce;
+  }
+  .room .hinge[aria-expanded=true]:focus-visible::before {
+    top: calc(100% + 3px);
+    bottom: auto;
+    rotate: -135deg;
+  }
+  .room .spot:focus-visible span {
+    background: #ffdf93;
+    color: #341f2f;
+    box-shadow: 0 2px 0 2px #341f2f;
+  }
+  .room .monitor :is(a, button):focus-visible {
+    outline: none;
+    text-decoration: underline 3px #ffe397;
+    text-underline-offset: .16em;
+    text-decoration-skip-ink: none;
+  }
+  .room :is(.views, .tools, #guide) :is(a, button):focus-visible {
+    outline: none;
+    color: #321f2c;
+    background: #ffe4a5;
+    box-shadow: 0 0 0 2px #321f2c;
+  }
 }

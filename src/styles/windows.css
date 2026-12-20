@@ -47,3 +47,11 @@ body {
 #rail { border: 5px solid #733b2d; box-shadow:0 16px 34px #0d112b92; }
 #rail form { background:var(--bar); color:white; font: 1.85rem 'Caveat',cursive; }
 #rail form button { color:var(--ink); background:#fff6d7; box-shadow:none; border-radius:50%; }
+@media (forced-colors: none) {
+  #rail :is(form, .game-actions) button:focus-visible {
+    outline: none;
+    color: #fff6dc;
+    background: #743024;
+    box-shadow: 0 0 0 2px #fff6dc;
+  }
+}
