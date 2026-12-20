@@ -61,14 +61,15 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   let drag: {id: number; x: number; active: boolean} | undefined;
   let suppressClick = false;
   world.addEventListener('dragstart', event => event.preventDefault());
-  world.addEventListener('pointerdown', event => {
+  room.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || reading) return;
+    if ((event.target as Element).closest('.views, .tools, #guide')) return;
     suppressClick = false;
     drag = {id: event.pointerId, x: event.clientX, active: false};
     // Capture to the original element so taps still activate links.
     (event.target as Element).setPointerCapture(event.pointerId);
   });
-  world.addEventListener('pointermove', event => {
+  room.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
     const delta = event.clientX - drag.x;
     if (!drag.active && Math.abs(delta) < 5) return;
@@ -83,11 +84,11 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     drag = undefined;
     world.classList.remove('turning');
   }
-  world.addEventListener('pointerup', release);
-  world.addEventListener('pointercancel', release);
-  world.addEventListener('lostpointercapture', release);
-  world.addEventListener('click', event => {
-    if (event.detail && suppressClick) {
+  room.addEventListener('pointerup', release);
+  room.addEventListener('pointercancel', release);
+  room.addEventListener('lostpointercapture', release);
+  room.addEventListener('click', event => {
+    if (event.detail && suppressClick && !(event.target as Element).closest('.views, .tools, #guide')) {
       event.stopImmediatePropagation();
       event.preventDefault();
     }

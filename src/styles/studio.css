@@ -14,7 +14,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100vw, min(231vw, 177.8dvh));
+  width: max(100vw, min(231vw, max(52rem, 177.8dvh)));
   aspect-ratio: 1672/941;
   transform-origin: 50% 50%;
   transform-style: preserve-3d;
@@ -255,4 +255,10 @@ body.playing .room { pointer-events: none; }
 @media (max-width: 44rem) {
   .monitor nav { padding-inline: 2%; }
   .monitor footer button { padding-block: .12em; }
+}
+.room { cursor: grab; }
+.room:has(.turning) { cursor: grabbing; }
+@media (max-height: 32rem) {
+  .drag-tip { display: none; }
+  .views { bottom: .35rem; }
 }
