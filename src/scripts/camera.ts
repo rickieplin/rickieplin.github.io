@@ -15,17 +15,28 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   let focal = 0;
   let zoom = 1;
 
+  const backdrop = room.querySelector<HTMLElement>('.backdrop')!;
+  let render: ReturnType<typeof import('./harbour').createHarbour> | undefined;
   function draw() {
-    // Rotate around the viewer's eye, not the middle of the photograph.
-    // Move slightly forward on turns to keep the far corner inside the frame.
-    const edge = .5;
-    const inset = edge * width * Math.abs(Math.sin(angle)) - focal * (1 - Math.cos(angle));
-    const forward = Math.max(0, inset) + focus * focal * (1 - 1 / zoom);
-    world.style.setProperty('--shift', motion.matches ? '0px' : (-Math.sin(angle) * width * .035) + 'px');
-    world.classList.toggle('distant', !reading && focus < .1 && (angle > .28 || lookingOut));
-    world.style.transform = `translate(-50%, -50%) perspective(${focal}px)
-      translateZ(${focal + forward}px) rotateY(${angle}rad) translateZ(${-focal}px)
-      translateY(${height * .094 * focus}px)`;
+    // Both renderers use the same eye and focal length. The monitor face sits
+    // one fifth of the way from the back wall to the viewer.
+    const unit = width / 1672;
+    const yaw = render ? angle * .7 : angle;
+    const slide = render ? 450 * Math.sin(angle) : 0;
+    const lean = render ? 115 * Math.abs(Math.sin(angle))
+      : 836 * Math.abs(Math.sin(angle)) - 1304.16 * (1 - Math.cos(angle));
+    const scale = render ? .8 : 1;
+    const advance = lean + focus * scale * 1304.16 * (1 - 1 / zoom);
+    const rise = height * .094 * scale * focus;
+    const distant = !reading && focus < .1 && (angle > .28 || lookingOut);
+    const view = `translate(-50%, -50%) perspective(${focal}px)
+      translateZ(${focal + advance * unit}px) rotateY(${yaw}rad)
+      translate3d(${-slide * unit}px,${rise}px,${-focal}px)`;
+    for(const layer of [world, backdrop]) {
+      layer.style.transform = view;
+      layer.classList.toggle('distant', distant);
+    }
+    render?.(focal,yaw,slide,advance,rise / unit);
   }
 
   function tick(time: number) {
@@ -50,6 +61,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     width = world.offsetWidth;
     height = world.offsetHeight;
     focal = width * .78;
+    room.style.setProperty('--unit', width / 1672 + 'px');
     world.style.setProperty('--lens', width * .72 + 'px');
     zoom = Math.max(room.clientWidth * 2.45, room.clientHeight * 4.34) / width;
     draw();
@@ -72,7 +84,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     animate();
   }
   world.addEventListener('pointermove', event => {
-    const windowArea = (event.target as Element).closest('.lighthouse, .train, .scene');
+    const windowArea = event.target === world || (event.target as Element).closest('.lighthouse, .train');
     const rect = world.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
@@ -140,6 +152,25 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   focus = Number(reading);
   measure();
   new ResizeObserver(measure).observe(room);
+  room.addEventListener('lighting', animate);
+  // A failed import or unavailable WebGL must leave the illustrated room usable.
+  import('./harbour').then(({createHarbour}) => {
+    render = createHarbour(room);
+    room.classList.add('spatial');
+    const canvas = room.querySelector('canvas')!;
+    canvas.addEventListener('webglcontextlost', () => {
+      render = undefined;
+      room.classList.remove('spatial');
+      canvas.remove();
+      draw();
+    });
+    draw();
+  }).catch(() => {
+    render = undefined;
+    room.classList.remove('spatial');
+    room.querySelector('canvas')?.remove();
+    draw();
+  });
   return {
     center: () => turn(0),
     step: (direction: number) => turn(bearing + direction * .055),

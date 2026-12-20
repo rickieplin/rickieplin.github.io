@@ -64,6 +64,9 @@ function initLamp(world: HTMLElement) {
     for (const arm of arms) arm.setAttribute('d', `M80 699L${a} ${b} ${x} ${y}`);
     shade.setAttribute('transform', `translate(${x} ${y}) rotate(-24)`);
     const center = x + (705 - y) * .445;
+    const room = world.parentElement!;
+    room.dataset.lampX = String((center - 836) * .7);
+    room.dispatchEvent(new Event('lighting'));
     pool.setAttribute('cx', String(center));
     beam.setAttribute('d', `M${x-44} ${y+101}L${x+106} ${y+37} ${center+245} 730H${center-245}Z`);
     lamp.style.left = x / 16.72 + '%';

@@ -8,11 +8,13 @@ const { studio } = Astro.props;
 const Landmark = studio ? 'main' : 'div';
 ---
 <Landmark class="room" role={studio ? undefined : "main"} id="room" tabindex="-1" inert={!studio}>
-  <div class="world">
+  <div class="world backdrop" aria-hidden="true">
     <div class="side garden" aria-hidden="true"></div>
     <div class="side gallery" aria-hidden="true"><div></div></div>
     <img class="scene" src="/images/studio.webp" alt="" width="1672" height="941" fetchpriority="high" draggable="false" />
     <div class="horizon" aria-hidden="true"></div>
+  </div>
+  <div class="world interactive">
     <Lamp />
     <div class="terminal">
       <img src="/images/terminal.svg" alt="" draggable="false" />

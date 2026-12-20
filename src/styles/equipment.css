@@ -183,3 +183,63 @@
 @media (prefers-reduced-motion: reduce) {
   .world::before, .scene, .fixture, .laptop, .robot, .horizon, .terminal, .glow, .room .train i { transition: none; }
 }
+
+/* The interactive HTML planes use the same origin as the WebGL camera.
+   Compensate their size once at rest, then let perspective do the work. */
+.room > canvas, .backdrop { pointer-events: none; }
+.room > canvas { position: absolute; inset: 0; }
+@media (max-aspect-ratio: 4/5) {
+  .room > canvas { mask-image: linear-gradient(transparent 14%,black 29% 72%,transparent 88%); }
+}
+.backdrop::before, .spatial .interactive::before { display: none; }
+.spatial {
+  .side { display: none; }
+  .scene { clip-path: inset(0 0 46%); }
+  .shelf-items { display: contents; }
+  .terminal { transform: translateZ(calc(260.832 * var(--unit))) scale(.8); }
+  .fixture { transform: translateZ(calc(410 * var(--unit))) scale(.686); }
+  .coffee, .ship {
+    transform-origin: var(--ox) var(--oy);
+    transform: translateZ(calc(var(--z) * var(--unit))) scale(calc(1 - var(--z) / 1304.16));
+  }
+  .laptop {
+    rotate: none;
+    transform-style: preserve-3d;
+    perspective: none;
+    transform: translate3d(calc(165 * var(--unit)),calc(-93 * var(--unit)),calc(445 * var(--unit))) scale3d(.659,.659,.659);
+    transform-origin: center bottom;
+  }
+  .keys { transform: rotateX(90deg); transform-style: preserve-3d; }
+  .keys::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 9%;
+    background: #904826;
+    border: 2px solid #36202a;
+    transform-origin: top;
+    transform: rotateX(-90deg);
+  }
+  .lid { transform: rotateX(7deg); }
+  .folded .lid { transform: rotateX(-89deg); }
+  .folded .hinge { bottom: -10%; transform: translateZ(calc(17 * var(--unit))); }
+  .robot {
+    transform: translate3d(calc(319 * var(--unit)),calc(-189 * var(--unit)),calc(632 * var(--unit))) scale(.52);
+    transform-origin: center 93%;
+  }
+  .ship { --z: 116; --ox: -111%; --oy: -4%; inset: 51% 8% 29% 73%; }
+  .books {
+    inset: 48% auto auto 79.9%;
+    width: 22%;
+    height: 15%;
+    transform: translateZ(calc(226 * var(--unit))) rotateY(-90deg);
+  }
+  .coffee { --z: 393; --ox: -300%; --oy: -100%; inset: 62% 18% 24% 75%; }
+  .notebook {
+    inset: 57.8% auto auto 63.9%;
+    width: 12.8%;
+    height: 18%;
+    transform: translateZ(calc(583 * var(--unit))) rotateY(-10deg) rotateX(90deg);
+    span { transform: rotateX(-90deg); }
+  }
+}

@@ -3,7 +3,7 @@ import { createCamera } from './camera';
 import { initDesk } from './desk';
 
 const room = document.querySelector<HTMLElement>('#room')!;
-const world = room.querySelector<HTMLElement>('.world')!;
+const world = room.querySelector<HTMLElement>('.interactive')!;
 const reader = document.querySelector<HTMLElement>('#reader')!;
 const guide = document.querySelector<HTMLElement>('#guide')!;
 const clock = world.querySelector('time')!;
@@ -38,6 +38,7 @@ window.addEventListener('pageshow', syncLamp);
 for (const lamp of lamps) lamp.onclick = () => {
   const night = document.documentElement.classList.toggle('night');
   syncLamp();
+  room.dispatchEvent(new Event("lighting"));
   try { sessionStorage.setItem('desk-light', night ? 'off' : 'on'); } catch { /* optional */ }
 };
 
