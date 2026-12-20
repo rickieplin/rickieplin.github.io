@@ -6,20 +6,34 @@
   pointer-events: none;
 }
 .horizon {
-  background: url('/images/studio.webp') center / 100% 100%;
   clip-path: polygon(
     24% 24%, 28% 23%, 28% 12%, 31% 12%, 33% 16%, 34% 11%, 39% 11%, 39% 51%,
     41% 51%, 41% 11%, 59% 11%, 59% 51%,
     68% 51%, 68% 11%, 71% 11%, 72% 17%, 77% 17%, 78% 11%,
     94% 11%, 94% 24%, 92% 31%, 92% 38%, 96% 38%, 96% 42%, 88% 48%, 88% 51%, 24% 51%);
+  background: url('/images/studio.webp') center / 100% 100%;
   filter: blur(1.25px);
-  transition: opacity .45s;
 }
-.world.distant .horizon { opacity: 0; }
-.world.distant:not(:has(.terminal :focus-visible, .terminal :hover)) .terminal { filter: blur(.85px); }
+.horizon, .fixture, .laptop, .robot, .terminal, .scene { transition: filter .38s; }
+.world.distant .horizon { filter: none; }
+.world.distant :is(.fixture, .terminal, .laptop, .robot, .scene) { filter: blur(.7px); }
+.world.distant :is(.fixture, .terminal, .laptop, .robot):is(:hover, :focus-within) { filter: none; }
+.world::before {
+  content: '';
+  position: absolute;
+  inset: 60% 0 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 27% 55%, #200d22ab, transparent 64%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.night .world::before { opacity: 1; }
+.night :is(.terminal > img, .keys, .robot svg) { filter: brightness(.82) saturate(.84); }
+.room .tools .light[aria-pressed=true] { background: #ffcc76; color: #38232a; }
 .terminal {
   translate: var(--shift,0px);
-  transition: filter .35s;
+
   img { width: 100%; height: 100%; }
   .monitor { pointer-events: auto; }
 }
@@ -167,5 +181,5 @@
 }
 @keyframes wave { from { rotate: -94deg; } to { rotate: -145deg; } }
 @media (prefers-reduced-motion: reduce) {
-  .horizon, .terminal, .glow, .room .train i { transition: none; }
+  .world::before, .scene, .fixture, .laptop, .robot, .horizon, .terminal, .glow, .room .train i { transition: none; }
 }

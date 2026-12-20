@@ -154,7 +154,6 @@ body.playing .room { pointer-events: none; }
 @media (max-width: 380px) { .views button { padding-inline: .55rem; } }
 @media (prefers-reduced-motion: no-preference) {
 
-  .scene { transition: filter .45s; }
   .monitor svg, .spot span, .monitor > *, .views { transition: opacity .2s, translate .2s; }
 }
 .tools { display: none; }
