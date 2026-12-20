@@ -138,8 +138,10 @@
   padding: 0;
   translate: calc(var(--shift,0px) * 2.6);
   > svg { width: 100%; height: 100%; overflow: visible; }
-  svg svg { overflow: hidden; }
-  .head { transform-origin: 75px 95px; }
+  .head { transform-box: view-box; transform-origin: 50% 62%; }
+  .eyes { color: #b5cc9f; transform-box: fill-box; transform-origin: center; }
+  .happy, &[aria-expanded=true] .eyes ellipse { display: none; }
+  &[aria-expanded=true] .happy { display: inline; }
   &[aria-expanded=true] .head { rotate: 10deg; }
 }
 .room .train {
@@ -164,7 +166,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .lid { transition: transform .55s ease-in-out; }
   .head, .eyes { transition: rotate .25s, translate .15s; }
-  .robot[aria-expanded=true] .eyes { animation: blink .34s; transform-origin: 87px 60px; }
+  .robot[aria-expanded=true] .eyes { animation: blink .34s; }
 }
 @keyframes blink { 50% { scale: 1 .12; } }
 @media (prefers-reduced-motion: reduce) {
@@ -219,7 +221,6 @@
 .shade .bulb { opacity: 0; }
 .night .shade .bulb { opacity: .98; }
 .night .case { filter: brightness(.84); }
-.room .robot .eyes { filter: drop-shadow(0 0 5px #1bf2aa); }
 .laptop .projects {
   border: 0;
   box-shadow: none;

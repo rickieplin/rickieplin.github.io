@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { Box3, Object3D, PerspectiveCamera, Scene, Vector2, Vector3 } from 'three';
 import { peripherals } from '../src/scripts/harbour.ts';
+import { companion } from '../src/scripts/bit.ts';
 import { lampDragPoint, portable } from '../src/scripts/devices.ts';
 import { projectToWindow } from '../src/scripts/interior.ts';
 
@@ -80,3 +81,69 @@ for (const angle of [-0.48, -0.24, 0, 0.24, 0.48]) {
   assert.ok(Math.hypot(result.x - end.x, result.y - end.y) < 1e-6, 'lamp movement diverged from pointer');
 }
 console.log('Passed: keyboard tray, 60 keycaps, legends, feet, 33 hinge positions, lamp and train at 5 angles.');
+
+// Compare the actual silhouette under the room camera to the large seated
+// study in margins.webp. A projected world-axis bounding box is too generous.
+const bit = companion(scene);
+camera.position.set(0, 0, 1304.16);
+camera.rotation.set(0, 0, 0);
+camera.updateMatrixWorld();
+function projected(object) {
+  const box = new Box3();
+  const point = new Vector3();
+  object.traverseVisible((mesh) => {
+    if (!mesh.isMesh) return;
+    const { position } = mesh.geometry.attributes;
+    for (let i = 0; i < position.count; i++) {
+      point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).project(camera);
+      point.x *= camera.aspect;
+      box.expandByPoint(point);
+    }
+  });
+  return box;
+}
+bit.pose(0, 0, 0);
+scene.updateMatrixWorld();
+const silhouette = projected(bit.bot);
+const height = silhouette.max.y - silhouette.min.y;
+function compare(name, mesh, source) {
+  const box = projected(mesh);
+  const coords = [
+    box.min.x - silhouette.min.x,
+    silhouette.max.y - box.max.y,
+    box.max.x - silhouette.min.x,
+    silhouette.max.y - box.min.y,
+  ];
+  // Map to the 402px-high original with its top-left at (104,674).
+  const actual = coords.map((v, i) => Math.round((v * 402) / height) + (i % 2 ? 674 : 104));
+  assert.ok(
+    actual.every((v, i) => Math.abs(v - source[i]) <= 5),
+    name + ' projected ' + actual + ' vs drawing ' + source,
+  );
+}
+compare('Head', bit.head, [104, 674, 451, 936]);
+compare('Face', bit.glass, [215, 746, 426, 910]);
+compare('Left eye', bit.pupils.children[0], [276, 831, 296, 866]);
+compare('Right eye', bit.pupils.children[1], [383, 819, 399, 851]);
+compare('Smile', bit.smile, [332, 860, 359, 871]);
+compare('Chest stud', bit.button, [312, 947, 337, 974]);
+compare('Near foot', bit.feet[0], [221, 991, 305, 1076]);
+compare('Far foot', bit.feet[1], [351, 981, 428, 1062]);
+
+const rest = bit.head.getWorldPosition(new Vector3());
+for (const x of [-1, 0, 1])
+  for (const y of [-1, 0, 1])
+    for (const hello of [0, 0.5, 1]) {
+      bit.pose(x, y, hello);
+      scene.updateMatrixWorld();
+      assert.equal(bit.pupils.visible, !bit.happy.visible, 'both eye expressions visible or both missing');
+      assert.equal(bit.happy.visible, hello >= 0.5);
+      assert.ok(Math.abs(bounds(bit.bot).min.y + 174) < 0.02, 'Bit cuts through desk or floats above it');
+      for (const foot of bit.feet) assert.ok(Math.abs(bounds(foot).min.y + 174) < 0.02, 'floating foot');
+      const head = bit.head.getWorldPosition(new Vector3());
+      assert.ok(head.distanceTo(rest) < 9, 'head drifts away from the neck');
+      for (const ear of bit.ears) {
+        assert.ok(bounds(ear).intersectsBox(bounds(bit.helmet)), 'ear separated from shell');
+      }
+    }
+console.log('Passed: seated Bit matches 8 landmarks on the study, with both feet grounded through 27 poses.');

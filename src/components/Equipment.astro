@@ -15,18 +15,33 @@
   <button class="hinge" hidden aria-label="Fold laptop" aria-expanded="true" title="Fold laptop"></button>
 </div>
 <button class="robot" hidden aria-label="Meet the robot" aria-expanded="false" aria-controls="guide">
-  <svg viewBox="0 0 160 180" aria-hidden="true" stroke="#2a1b22" stroke-width="4" stroke-linejoin="round">
-    <ellipse cx="80" cy="167" rx="74" ry="11" fill="#2b1426" opacity=".56"/>
-    <svg x="12" y="93" width="137" height="80" viewBox="742 345 422 243" preserveAspectRatio="none">
-      <image href="/images/enamel.webp" width="1254" height="1254"/>
-    </svg>
+  <!-- Without WebGL, keep the original inked contours and independently moving expression. -->
+  <svg viewBox="88 660 380 439" aria-hidden="true">
+    <defs>
+      <clipPath id="bit-shell">
+        <path d="M108 806 C112 718 186 675 291 674 Q414 663 436 769 C459 786 453 840 438 855 Q432 906 386 917 Q280 940 201 935 Q150 930 132 899 Q92 876 108 806Z"/>
+      </clipPath>
+      <clipPath id="bit-seat">
+        <path d="M214 930 Q151 1001 179 1028 L205 1039 Q212 1056 229 1055 Q249 1090 294 1066 L305 1052 Q332 1060 356 1052 Q381 1072 411 1051 Q446 1010 412 983 L386 982 Q375 950 346 942 L323 919Z"/>
+      </clipPath>
+      <image id="bit-study" href="/images/margins.webp" width="1254" height="1254"/>
+    </defs>
+    <ellipse cx="259" cy="1054" rx="169" ry="24" fill="#241922" opacity=".55"/>
+    <use href="#bit-study" clip-path="url(#bit-seat)"/>
     <g class="head">
-      <svg x="4" y="0" width="148" height="109" viewBox="720 40 447 318" preserveAspectRatio="none">
-        <image href="/images/enamel.webp" width="1254" height="1254"/>
-      </svg>
-      <g class="eyes" stroke="#7effdc" stroke-width="10" stroke-linecap="round">
-        <path d="M68 56v12m39-15v12"/>
-        <path d="M81 73q7 6 14-1" stroke-width="3" fill="none"/>
+      <use href="#bit-study" clip-path="url(#bit-shell)"/>
+      <g fill="#342d2c">
+        <ellipse cx="286" cy="849" rx="12" ry="19"/>
+        <ellipse cx="391" cy="835" rx="10" ry="18"/>
+        <path d="M331 864q13 12 27-3" stroke="#342d2c" stroke-width="8" fill="none"/>
+      </g>
+      <g class="eyes" fill="#b5cc9f">
+        <ellipse cx="286" cy="849" rx="10" ry="17"/>
+        <ellipse cx="391" cy="835" rx="8" ry="16"/>
+        <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+          <path class="happy" d="M274 849q11-19 24-2 M380 835q10-18 21-2"/>
+          <path d="M333 865q11 10 24-3"/>
+        </g>
       </g>
     </g>
   </svg>

@@ -1,3 +1,4 @@
+import { companion } from './bit.ts';
 import {
   BoxGeometry,
   CanvasTexture,
@@ -490,45 +491,6 @@ function articulatedLamp(parent: Object3D, art: HTMLImageElement) {
   };
 }
 
-function companion(parent: Object3D, art: HTMLImageElement) {
-  const bot = group(parent, -223, -174, 631);
-  bot.rotation.y = 0.32;
-  const porcelain = new MeshStandardMaterial({ color: 0xffdeae, roughness: 0.31 });
-  oval(bot, porcelain, 0, 22, 0, 42, 42, 38);
-  drum(bot, 0x843c18, 0, 38, 0, 16, 5);
-  drum(bot, 0xbc5a23, 0, 35, 0, 15, 3);
-  drum(bot, ink, 0, 25, 18.4, 5.6, 2.4).rotation.x = Math.PI / 2;
-  drum(bot, orange, 0, 25, 20, 4, 1.5).rotation.x = Math.PI / 2;
-  oval(bot, 0xffefa3, -1, 26, 21, 1.8, 1.8, 1);
-  drum(bot, ink, 0, 37, 0, 14, 5);
-  drum(bot, brass, 0, 36, 0, 15, 2);
-  const neck = group(bot, 0, 38, 0);
-  const head = group(neck, 0, 22, 0);
-  const helmet = block(head, porcelain, 0, 0, 0, 66, 50, 51, 21);
-  paintedFront(helmet, 66, 50, paint(art, 808, 60, 277, 280, '#edba80'));
-  const glass = block(head, ink, 0, -1, 19, 54, 35, 20, 10);
-  paintedFront(glass, 54, 35, paint(art, 881, 149, 173, 137, '#261825'));
-  const eyes = group(head, 0, 0, 29.2);
-  const mint = new MeshBasicMaterial({ color: 0x7affd9 });
-  for (const sign of [-1, 1]) {
-    part(bot, new TorusGeometry(9.5, 1, 8, 32), 0xb3612b, sign * 13, 12, 27.5);
-    oval(bot, brass, sign * 24, 19, 7, 16.5, 4, 19.5);
-    drum(head, ink, sign * 31, 0, 0, 14, 6).rotation.z = Math.PI / 2;
-    drum(head, orange, sign * 34, 0, 0, 12.5, 6).rotation.z = Math.PI / 2;
-    drum(head, brass, sign * 37, 0, 0, 10, 2).rotation.z = Math.PI / 2;
-    drum(head, 0xe65f0d, sign * 38, 0, 0, 8, 1).rotation.z = Math.PI / 2;
-    oval(eyes, mint, sign * 11, 0, 0, 5, 11, 2);
-    oval(head, 0xfff8d1, sign * 20, 16, 16, 4, 2, 3);
-    oval(bot, porcelain, sign * 23, 20, 6, 16, 29, 19).rotation.z = sign * 0.19;
-    drum(bot, honey, sign * 22, 26, 4, 6.4, 11).rotation.z = Math.PI / 2;
-    oval(bot, honey, sign * 13, 12, 14, 21, 21, 32);
-    oval(bot, porcelain, sign * 13, 12, 23, 21, 24, 18);
-    oval(bot, 0xdea772, sign * 13, 12, 30, 16, 18, 5);
-  }
-  tube(eyes, mint, [new Vector3(-4, -6, 0.2), new Vector3(0, -8, 0.2), new Vector3(4, -6, 0.2)], 0.95);
-  return { bot, neck, eyes };
-}
-
 // Both coordinate systems share a camera, but CSS uses downward-positive Y.
 // Project live HTML and accessible controls from the actual attachment point,
 // including the moving lid. Only the screen content and targets live in HTML.
@@ -552,7 +514,9 @@ export function installDevices(scene: Object3D, room: HTMLElement) {
   const laptop = portable(scene, art);
   const drawDisplay = laptopDisplay(laptop.screen, room);
   const lamp = articulatedLamp(scene, art);
-  const bit = companion(scene, art);
+  // Sample clean enamel above the visor, free of ink, seams or facial features.
+  const sketch = room.querySelector<HTMLImageElement>('.margins')!;
+  const bit = companion(scene, paint(sketch, 261, 720, 70, 20, '#ffe6c2'));
   const screen = attach(room, '.projects', 184, 106);
   const hinge = attach(room, '.hinge', 100, 26);
   const lampControl = attach(room, '.lamp', 116, 108);
@@ -562,7 +526,9 @@ export function installDevices(scene: Object3D, room: HTMLElement) {
   const power = room.querySelector('.power')!;
   const fold = room.querySelector<HTMLElement>('.laptop')!;
   const robot = room.querySelector('.robot')!;
-  const touch = group(bit.bot, 0, 42, 21);
+  const touch = group(bit.bot, 0, 41, 4);
+  // Face the viewer even though Bit sits at three quarters.
+  touch.rotation.y = -0.44;
   const lidTab = group(laptop.pivot, 0, 71, -6);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let t = fold.classList.contains('folded') ? 1 : 0;
@@ -614,8 +580,7 @@ export function installDevices(scene: Object3D, room: HTMLElement) {
     gazeX = approach(gazeX, x);
     gazeY = approach(gazeY, y);
     hello = approach(hello, greeting);
-    bit.neck.rotation.set(-0.13 + gazeY * 0.17 - hello * 0.09, 0.15 + gazeX * 0.32, -hello * 0.19);
-    bit.eyes.scale.y = 1 - 0.95 * Math.sin(hello * Math.PI);
+    bit.pose(gazeX, gazeY, hello);
     const animating = t !== target || gazeX !== x || gazeY !== y || hello !== greeting;
     last = animating ? now : 0;
     const shadows = oldPose !== pose || before !== t || lightChanged || headMoved;
