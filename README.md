@@ -28,8 +28,11 @@ To check focus with mouse, keyboard, touch and forced colors, run the following 
 ```sh
 playwright-cli --session=studio-focus open http://127.0.0.1:4321/ --browser=chrome
 playwright-cli --session=studio-focus run-code --filename=scripts/check-focus.js
+playwright-cli --session=studio-focus run-code --filename=scripts/check-phone.js
 playwright-cli --session=studio-focus close
 ```
+
+On touch screens, swipe horizontally across the desk to look around. Tap the lamp to switch it, or begin a drag vertically on the shade to adjust its aim.
 
 ## Maintain content
 

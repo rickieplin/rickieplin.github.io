@@ -276,6 +276,14 @@
   width: calc(203 * var(--unit));
   height: calc(136 * var(--unit));
 }
+@media (pointer: coarse) {
+  .room .power::after { inset: -12px; }
+  .room.spatial .hinge[aria-expanded=true]::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 -75%;
+  }
+}
 
 /* The laptop's text lives on the 3D glass, behind its transparent controls. */
 @media (forced-colors: none) {

@@ -97,26 +97,44 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   world.addEventListener('pointerleave', resetGaze);
   world.addEventListener('focusin', resetGaze);
 
-  let drag: {id: number; x: number; active: boolean} | undefined;
+  let drag: {id: number; x: number; y: number; active: boolean; lamp: boolean} | undefined;
   let suppressClick = false;
   world.addEventListener('dragstart', event => event.preventDefault());
   room.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || reading) return;
-    if ((event.target as Element).closest('.views, .tools, #guide, .lamp')) return;
+    const target = event.target as Element;
+    if (target.closest('.views, .tools, #guide')) return;
     suppressClick = false;
-    drag = {id: event.pointerId, x: event.clientX, active: false};
+    const lamp = !!target.closest('.lamp');
+    if (lamp && event.pointerType !== 'touch') return;
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, active: false, lamp};
     // Capture to the original element so taps still activate links.
-    (event.target as Element).setPointerCapture(event.pointerId);
+    target.setPointerCapture(event.pointerId);
   });
   room.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
     const delta = event.clientX - drag.x;
-    if (!drag.active && Math.abs(delta) < 5) return;
+    const touch = event.pointerType === 'touch';
+    // Decide once, before the shade's own move handler runs. A vertical
+    // start leaves the whole gesture to the lamp or native page movement.
+    if (!drag.active) {
+      const vertical = Math.abs(event.clientY - drag.y);
+      if (touch && Math.max(Math.abs(delta), vertical) < 10) {
+        if (drag.lamp) event.stopPropagation();
+        return;
+      }
+      if (touch && vertical > Math.abs(delta)) {
+        drag = undefined;
+        return;
+      }
+      if (Math.abs(delta) < 5) return;
+    }
+    if (drag.lamp) event.stopPropagation();
     drag.active = true;
     world.classList.add('turning');
     drag.x = event.clientX;
-    turn(bearing - delta * 1.07 / focal);
-  });
+    turn(bearing - delta * (touch ? .9 : 1.07) / focal);
+  }, true);
   function release(event: PointerEvent) {
     if (drag?.id !== event.pointerId) return;
     suppressClick = drag.active;
@@ -127,7 +145,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   room.addEventListener('pointercancel', release);
   room.addEventListener('lostpointercapture', release);
   room.addEventListener('click', event => {
-    if (event.detail && suppressClick && !(event.target as Element).closest('.views, .tools, #guide, .lamp')) {
+    if (event.detail && suppressClick && !(event.target as Element).closest('.views, .tools, #guide')) {
       event.stopImmediatePropagation();
       event.preventDefault();
     }

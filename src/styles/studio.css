@@ -89,7 +89,10 @@
     white-space: nowrap;
     pointer-events: none;
   }
-  &:hover span, &:focus-visible span { opacity: 1; }
+  &:active span, &:focus-visible span { opacity: 1; }
+  @media (hover: hover) {
+    &:hover span { opacity: 1; }
+  }
   &:active span { translate: 0 2px; }
 }
 .notebook { inset: 76% 2% 6% 73%; }
@@ -118,6 +121,11 @@
   button:hover { background: #315269; }
 }
 .drag-tip {
+  span:last-child { display: none; }
+  @media (pointer: coarse) {
+    span:first-child { display: none; }
+    span:last-child { display: inline; }
+  }
   position: absolute;
   pointer-events: none;
   bottom: 1.25rem;
@@ -270,9 +278,15 @@ body.playing .room { pointer-events: none; }
   p { font-size: max(.8rem, 3.2cqi); letter-spacing:.035em; font-weight: 600; margin-top:.45em; }
   nav { font-size: max(.91rem,3.65cqi); }
   nav a { border-radius: .45em; }
-  nav a:is(:hover,:focus-visible) {
+  nav a:focus-visible {
     color: #ffe29f;
     svg { filter: drop-shadow(0 0 .28em #ffbc60); }
+  }
+  @media (hover: hover) {
+    nav a:hover {
+      color: #ffe29f;
+      svg { filter: drop-shadow(0 0 .28em #ffbc60); }
+    }
   }
   footer {
     color:#ffeac6;
@@ -295,6 +309,46 @@ body.playing .room { pointer-events: none; }
 .room .drag-tip {
   padding: .32em 1.2em;
   font: 400 clamp(1rem,1.4vw,1.35rem)/1.15 'Caveat',cursive;
+}
+
+/* The glass is projected at about 85% of its CSS size. Reserve a full
+   fingertip row for the lower actions instead of scaling them with the art. */
+@media (max-width: 48rem), (pointer: coarse) {
+  .room .monitor {
+    grid-template-rows: minmax(0, 1fr) max(56px, 32%) max(53px, 18%);
+    header { padding: 0; }
+    h1 { font-size: min(10.5cqi, 4rem); }
+    p { margin-top: .12em; font-size: max(.8rem, 3.2cqi); }
+    nav { padding-inline: 1%; font-size: max(.9rem, 3.75cqi); }
+    nav a {
+      display: grid;
+      align-content: center;
+      height: 100%;
+      padding: 0;
+      white-space: nowrap;
+      &:active { background: #38284499; color: #ffe29f; }
+    }
+    nav svg { width: min(7.6cqi, 2.8rem); margin-bottom: .18em; }
+    footer {
+      font-size: max(.95rem, 3.4cqi);
+      padding-inline: 2%;
+      gap: 0;
+      :is(a, button) {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: .3em;
+        padding: 0 .65em;
+        &:active { color: #ffcd77; }
+      }
+      time { padding-inline: .25em; }
+    }
+  }
+  .views button { width: 46px; height: 46px; }
+  .views { bottom: max(1rem, 4dvh, env(safe-area-inset-bottom)); }
+  .drag-tip { bottom: calc(max(1rem, 4dvh, env(safe-area-inset-bottom)) + 3.8rem); }
+  #guide > button:first-child { min-width: 44px; min-height: 44px; }
+  #guide :is(a, [data-play]) { min-height: 44px; }
 }
 
 /* A projected button is a target for input, not the shape of the object.

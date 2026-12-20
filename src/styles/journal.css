@@ -52,6 +52,7 @@
     flex: 0 0 100%;
     min-width: 0;
     scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
   > article {
     overflow: auto;
@@ -507,12 +508,23 @@
     font-size: 1.08rem;
   }
 }
+@media (max-height: 540px) and (min-aspect-ratio: 6/5) {
+  .journal:has(.index-tab) .plate { margin-bottom: 48px; }
+  .journal:has(.index-tab) .painted { width: min(84cqw, 70cqh); }
+}
+@media (pointer: coarse) {
+  .journal .ribbons a { min-height: 44px; }
+  .journal .page-controls { gap: .3em; }
+  .journal :is(.shut-book, .page-controls button):active { background: #ffe29e; border-radius: 50%; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .journal .ribbons a {
     transition: translate 0.2s ease;
   }
-  .journal .ribbons a:hover {
-    translate: 0 -7px;
+  @media (hover: hover) {
+    .journal .ribbons a:hover {
+      translate: 0 -7px;
+    }
   }
   .ready .journal {
     animation: unfold 0.32s ease-out;
