@@ -1,13 +1,14 @@
 :root {
-  --paper: #fffef8;
-  --ink: #1d332c;
-  --accent: #22624d;
-  --muted: #54605b;
-  --line: #d2d9cf;
-  --sheet: #fffef9;
-  --chrome: #edf0e8;
-  --pixel: var(--sans);
-  --raised: inset 0 0 0 1px #294b4033;
+  --pixel: 'Pixelify Sans', monospace;
+  --raised: inset 2px 2px white, inset -2px -2px #55575c, inset 3px 3px #eaeaea, inset -3px -3px #999;
+  --chrome: #d7d6d2;
+  --bar: linear-gradient(90deg,#123678,#16788e);
+  --sheet: #fffcf0;
+}
+body {
+  --ink: #112236;
+  --accent: #145587;
+  --serif: var(--pixel);
 }
 #reader {
   position: fixed;
@@ -16,7 +17,7 @@
   height: 89dvh;
   margin: auto;
   background: var(--sheet);
-  border-radius: .9rem;
+  border: 5px solid var(--chrome);
   box-shadow: 0 1rem 4rem #0f201946;
   overflow: auto;
   overscroll-behavior: contain;
@@ -36,10 +37,10 @@
   .about-layout { gap: 2rem; }
   .about-slip, .paper-card:not(.desk-card), .related-grid a {
     transform: none;
-    background: #f2f4eb;
+    background: #edf4ee;
     box-shadow: none;
     border: 1px solid var(--line);
-    border-radius: .8rem;
+    border-radius: 0;
     margin-top: 0;
   }
   .paper-card:not(.desk-card):hover, .related-grid a:hover { border-color: var(--accent); }
@@ -64,10 +65,10 @@
   font-size: .95rem;
   font-weight: 600;
   nav { display: flex; flex-wrap: wrap; justify-content: center; }
-  a { padding: .6rem clamp(.5rem,1.1vw,1.2rem); display: flex; align-items: center; gap: .5em; border-radius: 2rem; }
-  a:hover { background: #dfe5d8; }
-  a[aria-current] { color: white; background: #294b40; }
-  .close { font-size: 1.15rem; padding: .55rem; background: #fffefa; }
+  a { padding: .6rem clamp(.5rem,1.1vw,1.2rem); display: flex; align-items: center; gap: .5em; border-radius: 0; }
+  a:hover { background: #eee; }
+  a[aria-current] { color: white; background: #163e76; }
+  .close { font-size: 1.15rem; padding: .55rem; box-shadow: var(--raised); }
 }
 :where(#rail) {
   width: min(36rem, 91vw);
@@ -97,3 +98,12 @@
   .ready #rail[open] { animation: load-sheet .22s .6s backwards; }
   @keyframes load-sheet { from { opacity: 0; transform: translateY(6px); } }
 }
+
+.window-header, #rail form { font-family: var(--pixel); font-weight: 700; }
+.window-header { background: var(--bar); color: white; }
+.window-header a:hover, .window-header a[aria-current] { background: #fffdf0; color: var(--ink); }
+.window-header .close { background: var(--chrome); color: var(--ink); }
+.site-shell :is(h1,h2,h3) { font-weight: 700; letter-spacing: -.025em; }
+.site-shell :is(.detail-heading,.page-intro) h1, .site-shell .desk-intro h1 { font-size: clamp(2rem,4vw,3.4rem); }
+.site-shell h2, .site-shell .card-copy h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+.site-shell h3, .site-shell .about-slip li { font-size: 1.32rem; }

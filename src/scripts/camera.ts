@@ -18,12 +18,12 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   function draw() {
     // Rotate around the viewer's eye, not the middle of the photograph.
     // Move slightly forward on turns to keep the far corner inside the frame.
-    const edge = angle > 0 ? .512 : .488;
+    const edge = .5;
     const inset = edge * width * Math.abs(Math.sin(angle)) - focal * (1 - Math.cos(angle));
     const forward = Math.max(0, inset) + focus * focal * (1 - 1 / zoom);
-    world.style.transform = `translate(-48.81%, -50%) perspective(${focal}px)
+    world.style.transform = `translate(-50%, -50%) perspective(${focal}px)
       translateZ(${focal + forward}px) rotateY(${angle}rad) translateZ(${-focal}px)
-      translateY(${-height * .02775 * focus}px)`;
+      translateY(${height * .094 * focus}px)`;
   }
 
   function tick(time: number) {
@@ -48,7 +48,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     width = world.offsetWidth;
     height = world.offsetHeight;
     focal = width * .78;
-    zoom = Math.max(room.clientWidth * 3.38, room.clientHeight * 6.16) / width;
+    zoom = Math.max(room.clientWidth * 2.45, room.clientHeight * 4.34) / width;
     draw();
   }
   function turn(next: number) {
@@ -100,7 +100,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     const rect = target.getBoundingClientRect();
     if (rect.left >= 0 && rect.right <= room.clientWidth) return;
     const object = target.closest<HTMLElement>('.spot, .monitor');
-    if (object) turn(Math.atan((object.offsetLeft + object.offsetWidth / 2 - width * .4881) / focal));
+    if (object) turn(Math.atan((object.offsetLeft + object.offsetWidth / 2 - width * .5) / focal));
   });
   for (const button of room.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
     button.onclick = () => {

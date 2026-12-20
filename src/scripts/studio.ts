@@ -5,6 +5,11 @@ const room = document.querySelector<HTMLElement>('#room')!;
 const world = room.querySelector<HTMLElement>('.world')!;
 const reader = document.querySelector<HTMLElement>('#reader')!;
 const guide = document.querySelector<HTMLElement>('#guide')!;
+const clock = world.querySelector('time')!;
+const format = new Intl.DateTimeFormat('en-US', {hour: 'numeric', minute: '2-digit'});
+function tick() { clock.textContent = format.format(new Date()); }
+tick();
+setInterval(tick, 10000);
 const guides = room.querySelectorAll<HTMLButtonElement>('[aria-controls=guide]');
 let guideTrigger: HTMLElement;
 const lamps = room.querySelectorAll<HTMLButtonElement>('.lamp, .light');

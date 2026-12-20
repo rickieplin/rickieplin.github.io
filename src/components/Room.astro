@@ -8,16 +8,53 @@ const Landmark = studio ? 'main' : 'div';
   <div class="world">
     <div class="side garden" aria-hidden="true"></div>
     <div class="side gallery" aria-hidden="true"><div></div></div>
-    <img class="scene" src="/images/studio.webp" alt="" width="1983" height="793" fetchpriority="high" draggable="false" />
+    <img class="scene" src="/images/studio.webp" alt="" width="1672" height="941" fetchpriority="high" draggable="false" />
     <div class="monitor">
-      <h1>{profile.name}</h1>
-      <p>Software developer &amp; writer</p>
-      <nav aria-label="Computer desktop">
-        <a href="/about/"><Icon name="user" />About Me</a>
-        <a href="/work/"><Icon name="folder" />Work</a>
-        <a href="/notes/"><Icon name="notebook" />Notes</a>
-        <a href="/about/#contact-heading"><Icon name="envelope" />Contact</a>
-      </nav>
+        <header>
+          <h1>{profile.name}</h1>
+          <p>Software Developer</p>
+        </header>
+        <nav aria-label="Desktop">
+          <a href="/about/">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#ffedca" d="M4 2h24v22H4zM2 25h28v5H2z"/>
+              <path fill="#36939a" d="M7 5h18v13H7z"/>
+              <path stroke="white" d="M12 8v3m8-3v3m-7 2h1v1h4v-1h1"/>
+              <path d="M19 21h6m-6 6h7M6 27h3"/>
+            </svg>About Me
+          </a>
+          <a href="/work/">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#ffa944" d="M2 28V5h11l3 3h11v20z"/>
+              <path fill="#fffcea" d="M8 3h16v20H8z"/>
+              <path stroke="#7185a2" d="M11 6h10M11 9h10"/>
+              <path fill="#ffdc66" d="M2 28l5-15h24l-5 15z"/>
+              <path stroke="#fff6b1" d="M5 25l3-10h20"/>
+            </svg>Work
+          </a>
+          <a href="/notes/">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#ffeec4" d="M4 3h24v26H4z"/>
+              <path fill="#64d7bc" d="M2 2h26v2H10v5h18v2H2z"/>
+              <path fill="#ff8870" d="M30 11H5v2h18v5H5v2h25z"/>
+              <path fill="#9daeff" d="M2 20h26v2H10v5h18v2H2z"/>
+              <path stroke="white" d="M5 4v5m22 4v5M5 22v5"/>
+            </svg>Notes
+          </a>
+          <a href="/about/#contact-heading">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#fff2cf" d="M1 6h30v21H1z"/>
+              <path fill="#ff8572" d="M1 6h30L16 20z"/>
+              <path fill="#fffcec" d="M3 6h26L16 16z"/>
+              <path d="M2 26l10-9m8 0 10 9"/>
+            </svg>Contact
+          </a>
+        </nav>
+        <footer>
+          <button hidden data-play><span aria-hidden="true">▶</span> Play</button>
+          <a href="/desk/">Paper desk</a>
+          <time>Local time</time>
+        </footer>
     </div>
     <a class="spot laptop" href="/work/"><span>Projects</span></a>
     <a class="spot notebook" href="/work/doxmind/"><span>doXmind</span></a>
@@ -34,7 +71,7 @@ const Landmark = studio ? 'main' : 'div';
       <button class="spot train" hidden data-play><span>Play Harbour Line</span></button>
       <button class="spot ship" hidden data-play><span>Route cargo</span></button>
       <a class="spot books" href="/notes/"><span>Read notes</span></a>
-      <a class="spot camera" href="/about/"><span>About me</span></a>
+      <a class="spot lighthouse" href="/about/"><span>About me</span></a>
     </div>
   </div>
   <div class="tools" hidden>
