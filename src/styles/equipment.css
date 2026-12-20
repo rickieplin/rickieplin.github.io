@@ -39,28 +39,16 @@
 }
 .room .power {
   position: absolute;
-  inset: 62.3% 30.2% 33.5% 66.3%;
+  inset: 62.8% 30.63% 32.8% 67%;
   pointer-events: auto;
-  border-radius: 22%;
+  border-radius: 50%;
   border: 2px solid #482528;
-  background: linear-gradient(#ffa52a,#ed5713);
-  box-shadow: inset 0 2px #ffda6e, 0 3px #883b20;
-  font: bold clamp(12px,1.25vw,30px) sans-serif;
-  color: #482528;
-  &::before {
-    content: '';
-    position: absolute;
-    right: 130%;
-    top: 34%;
-    width: 27%;
-    aspect-ratio: 1.5;
-    border: 2px solid #593221;
-    border-radius: 4px;
-    background: #97ffb7;
-    box-shadow: 0 0 9px #a2ffbf;
-  }
-  &[aria-pressed=false] { translate: 0 2px; box-shadow: inset 1px 2px #863818; }
-  &[aria-pressed=false]::before { background: #382329; box-shadow: none; }
+  color: #ffda89;
+  background: radial-gradient(#75b92d,#174503);
+  box-shadow: inset 1px 1px 4px #262415, 0 1px 2px #ffeb90;
+  font: bold clamp(10px,1vw,22px) sans-serif;
+  padding: 0;
+  &[aria-pressed=false] { background: #462622; }
 }
 .terminal .monitor[inert] {
   background: linear-gradient(151deg,#253949 30%,#162433 30%,#0c1420 85%,#17222c 85%);
@@ -149,10 +137,9 @@
   inset: 71% 86% 10% 4.5%;
   padding: 0;
   translate: calc(var(--shift,0px) * 2.6);
-  svg { width: 100%; height: 100%; overflow: visible; }
+  > svg { width: 100%; height: 100%; overflow: visible; }
+  svg svg { overflow: hidden; }
   .head { transform-origin: 75px 95px; }
-  .hand { transform-origin: 117px 113px; }
-  &[aria-expanded=true] .hand { rotate: -110deg; }
   &[aria-expanded=true] .head { rotate: 10deg; }
 }
 .room .train {
@@ -171,15 +158,15 @@
 /* The lamp head can swing in front of the wall drawings. */
 .fixture { z-index: 1; }
 .terminal, .laptop, .room .robot { z-index: 2; }
-.laptop.folded { pointer-events: none; }
-.folded .hinge { pointer-events: auto; }
+.laptop { pointer-events: none; }
+.laptop:not(.folded) .projects, .laptop .hinge { pointer-events: auto; }
 .room .power::after { content: ''; position: absolute; inset: -25%; }
 @media (prefers-reduced-motion: no-preference) {
   .lid { transition: transform .55s ease-in-out; }
-  .hand, .head, .eyes { transition: rotate .25s, translate .15s; }
-  .robot[aria-expanded=true] .hand { animation: wave .42s alternate 3; }
+  .head, .eyes { transition: rotate .25s, translate .15s; }
+  .robot[aria-expanded=true] .eyes { animation: blink .34s; transform-origin: 87px 60px; }
 }
-@keyframes wave { from { rotate: -94deg; } to { rotate: -145deg; } }
+@keyframes blink { 50% { scale: 1 .12; } }
 @media (prefers-reduced-motion: reduce) {
   .world::before, .scene, .fixture, .laptop, .robot, .horizon, .terminal, .glow, .room .train i { transition: none; }
 }
@@ -220,7 +207,7 @@
     transform-origin: top;
     transform: rotateX(-90deg);
   }
-  .lid { transform: rotateX(7deg); }
+  .lid { transform: rotateX(-1deg); }
   .folded .lid { transform: rotateX(-89deg); }
   .folded .hinge { bottom: -10%; transform: translateZ(calc(17 * var(--unit))); }
   .robot {
@@ -242,4 +229,27 @@
     transform: translateZ(calc(583 * var(--unit))) rotateY(-10deg) rotateX(90deg);
     span { transform: rotateX(-90deg); }
   }
+}
+
+/* Separate crops of the painted enamel sheet leave the switches, eyes and
+   content live. The display opening stays in the camera's original frame. */
+.terminal > img { clip-path: inset(68.5% 0 0); }
+.terminal .case {
+  position: absolute;
+  inset: 12.8% 25.55% auto;
+  height: 58.7%;
+  background: url('/images/enamel.webp') 1.55% 10.1% / 205.6% 264.56%;
+}
+.terminal .monitor { border-radius: .65vw; box-shadow: 0 0 0 .38vw #221820, 0 0 0 .49vw #93512b; }
+.shade .bulb { opacity: 0; }
+.night .shade .bulb { opacity: .98; }
+.night .case { filter: brightness(.84); }
+.room .robot .eyes { filter: drop-shadow(0 0 5px #1bf2aa); }
+.laptop .projects {
+  border: 0;
+  box-shadow: none;
+  background: url('/images/enamel.webp') 98.6% 89.6% / 201% 264%;
+  padding: 9% 7% 11%;
+  a { background: linear-gradient(#11253942,#112539bd),url('/images/studio.webp') 53% 22% / 600% auto; color: #fff8df; text-shadow: 1px 2px 2px #112334; }
+  .next { background: #152e3e; }
 }

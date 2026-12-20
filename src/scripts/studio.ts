@@ -23,7 +23,7 @@ function showGuide(open: boolean) {
   guide.hidden = !open;
   for (const trigger of guides) trigger.setAttribute('aria-expanded', String(open));
 }
-for (const control of room.querySelectorAll<HTMLElement>('[hidden]:not(#guide, .selection a)')) control.hidden = false;
+for (const control of room.querySelectorAll<HTMLElement>('[hidden]:not(#guide, .selection a, .timber)')) control.hidden = false;
 const wake = initEquipment(world);
 for (const trigger of guides) trigger.onclick = () => {
   guideTrigger = trigger;

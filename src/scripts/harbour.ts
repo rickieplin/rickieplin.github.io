@@ -1,5 +1,5 @@
 import {
-  AmbientLight, Float32BufferAttribute, BoxGeometry, CanvasTexture, CylinderGeometry, DirectionalLight,
+  DoubleSide, CatmullRomCurve3, TubeGeometry, Vector3, MeshBasicMaterial, AmbientLight, Float32BufferAttribute, BoxGeometry, CanvasTexture, CylinderGeometry, DirectionalLight,
   EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh,
   MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, PointLight, Scene, SRGBColorSpace,
   TorusGeometry, WebGLRenderer, type BufferGeometry, type Object3D,
@@ -22,9 +22,13 @@ function box(parent: Object3D, color: number, x: number, y: number, z: number, w
 }
 function surface(parent: Object3D, x:number, y:number, z:number, w:number, h:number, draw:(c: CanvasRenderingContext2D)=>void) {
   const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 512;
-  draw(canvas.getContext('2d')!);
+  // Preserve the artwork's design coordinates without allocating a full
+  // 1024-wide texture for every narrow spine, bevel and shelf edge.
+  canvas.width = w < 50 ? 64 : w < 300 ? 384 : 1024;
+  canvas.height = h < 30 ? 48 : h < 200 ? 256 : 512;
+  const context=canvas.getContext('2d')!;
+  context.scale(canvas.width / 1024,canvas.height / 512);
+  draw(context);
   const map = new CanvasTexture(canvas);
   map.colorSpace = SRGBColorSpace;
   map.anisotropy = 4;
@@ -34,36 +38,56 @@ function surface(parent: Object3D, x:number, y:number, z:number, w:number, h:num
   parent.add(face);
   return face;
 }
-function grain(c: CanvasRenderingContext2D) {
-  let seed = 93;
-  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  for (let i=0;i<8;i++) {
-    c.fillStyle = ['#ae522a','#ad4c24','#c66630','#b3592c'][i%4];
-    c.fillRect(0,i*64,1024,64);
-    c.fillStyle = '#602f23';
-    c.fillRect(0,i*64,1024,2);
-    c.fillStyle = '#ffa951';
-    c.fillRect(0,i*64+2,1024,1);
-  }
-  for(let i=0;i<4600;i++) {
-    const x=random()*1024,y=random()*512;
-    c.strokeStyle=random()>.48?'#54222b39':'#ffcb753d';
-    c.beginPath(); c.moveTo(x,y);
-    c.quadraticCurveTo(x+30,y+random()*5-2,x+random()*94,y);
-    c.stroke();
-  }
+// Curved enamel and painted wood use details from the original illustration.
+function glaze(mesh:Mesh, art:HTMLImageElement,x:number,y:number,w:number,h:number) {
+  const patch = document.createElement('canvas');
+  patch.width=w; patch.height=h;
+  patch.getContext('2d')!.drawImage(art,x,y,w,h,0,0,w,h);
+  const map=new CanvasTexture(patch);
+  map.colorSpace=SRGBColorSpace;
+  map.anisotropy=4;
+  mesh.material=new MeshStandardMaterial({map,roughness:.46});
+}
+function cable(parent:Object3D,points:Vector3[],radius:number,color:number) {
+  solid(parent,new TubeGeometry(new CatmullRomCurve3(points),points.length*2,radius,8,false),color,0,0,0,false);
+}
+function contact(scene:Scene,x:number,z:number,w:number,h:number) {
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=128;
+  const c=canvas.getContext('2d')!;
+  const shade=c.createRadialGradient(64,64,15,64,64,64);
+  shade.addColorStop(0,'#200e14f0');shade.addColorStop(.58,'#2e0c17a0');shade.addColorStop(1,'#36101a00');
+  c.fillStyle=shade;c.fillRect(0,0,128,128);
+  const shadow=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({
+    map:new CanvasTexture(canvas),transparent:true,depthWrite:false,
+  }));
+  shadow.rotation.x=-Math.PI/2;
+  shadow.position.set(x,-173.7,z);
+  scene.add(shadow);
 }
 
-function ship(scene: Scene) {
+function ship(scene: Scene, art: HTMLImageElement) {
   const model = new Group();
   scene.add(model);
   model.position.set(497,-175,116);
   model.rotation.y = -.16;
   box(model,0x743622,0,7,0,216,14,88,4);
   for(const x of [-72,72]) box(model,brass,x,23,0,14,22,16);
-  const hull = new CylinderGeometry(142,103,49,20);
+  const hull = new CylinderGeometry(142,103,49,32,1,false,Math.PI);
   hull.scale(1,1,.27);
-  solid(model,hull,0xa12a1c,0,56,0);
+  glaze(solid(model,hull,0xa12a1c,0,56,0),art,1302,600,194,20);
+  for(const y of [38,67]) {
+    const stripe=new CylinderGeometry(y===38?111:132,y===38?109:129,3,20);
+    stripe.scale(1,1,.28);
+    solid(model,stripe,y===38?ink:0xe14c1f,0,y,0,false);
+  }
+  for(let j=0;j<8;j++) box(model,ink,82+j%4*10,106+Math.floor(j/4)*11,19,6,5,2);
+  for(let j=0;j<4;j++) {
+    box(model,cream,-113,140+j*8,0,39-j*5,2,2);
+    box(model,cream,101,146+j*7,0,26-j*4,2,2);
+  }
+  cable(model,[new Vector3(-113,156,0),new Vector3(-92,112,0),new Vector3(-81,90,0)],.7,ink);
+  cable(model,[new Vector3(-113,152,0),new Vector3(-136,90,0)],.7,ink);
   box(model,cream,0,81,0,263,4,33);
   for(let i=0;i<6;i++) for(let j=0;j<(i===2?1:2);j++) {
     const x = -88+i*30,y=94+j*23;
@@ -82,22 +106,46 @@ function ship(scene: Scene) {
   for(let i=-10;i<=10;i++) box(model,cream,i*11,79,30,1,13,1);
 }
 
-function desktop(scene: Scene) {
+function desktop(scene: Scene, art: HTMLImageElement, timber: HTMLImageElement) {
+  contact(scene,350,393,188,161);
+  contact(scene,497,120,367,189);
+  contact(scene,178,600,106,140);
+  contact(scene,-21,603,501,211);
+  contact(scene,-315,509,311,214);
+  contact(scene,-360,638,121,58);
+  contact(scene,-505,408,201,114);
+  contact(scene,338,575,350,292);
+  contact(scene,-626,518,151,127);
   box(scene,0x773921,0,-202,390,1672,54,780,7);
-  surface(scene,0,-174,390,1672,780,grain).rotation.x = -Math.PI/2;
+  surface(scene,0,-174,390,1672,780,c=>c.drawImage(timber,0,630,1254,622,0,0,1024,512)).rotation.x = -Math.PI/2;
+  surface(scene,0,-200,780.5,1670,48,c=>c.drawImage(timber,0,1180,1254,70,0,0,1024,512));
   // Each key casts its own short shadow on the sloping light side.
   const keyboard = new Group();
   scene.add(keyboard);
   keyboard.position.set(-22,-174,602);
-  box(keyboard,cream,0,9,0,301,18,125,5);
+  box(keyboard,ink,0,3,0,299,6,124,3);
+  box(keyboard,cream,0,11,0,301,16,125,4);
+  surface(keyboard,0,11,62.6,294,12,c=>c.drawImage(art,522,837,515,16,0,0,1024,512));
+  const coil = Array.from({length:201},(_,i)=>new Vector3(4+i*.56,26+10*Math.cos(i*.48),-88+10*Math.sin(i*.48)));
+  cable(keyboard,[new Vector3(0,10,-60),new Vector3(-4,15,-85),...coil,
+    new Vector3(140,9,-101),new Vector3(194,5,-90),new Vector3(203,9,-45)],2.8,0xffbb70);
   box(keyboard,ink,0,18,0,284,2,109);
   for(let row=0;row<5;row++) for(let i=0;i<13;i++) {
     if(row===4 && i>3 && i<9) continue;
     const space = row===4 && i===3;
     const accent = space || (i===12 && row>1) || (i===0 && row===0);
-    box(keyboard,accent?0xf67317:0xffe8be,space?-10:(i-6)*21,24,(row-2)*21,space?123:18,10,17,2);
+    const x=space?-10:(i-6)*21, z=(row-2)*21;
+    box(keyboard,accent?0xc04713:0xb88054,x,23,z,space?123:18,9,18,1);
+    box(keyboard,accent?0xff8319:0xffe6b9,x,29,z,space?121:16,5,15,1.6);
+    if(!space) box(keyboard,0x926347,x-4,31.6,z-3,2+i%3,.3,1.4);
   }
-  box(scene,cream,181,-158,598,50,32,80,15);
+  box(scene,0xb95723,181,-168,598,50,11,77,5);
+  box(scene,cream,181,-155,598,51,30,80,11);
+  box(scene,0xf89a3e,181,-166,600,50,5,80,2);
+  box(scene,0xfacc93,181,-140,586,2,1,23);
+  for(let i=0;i<3;i++) box(scene,0xfff6d3,193+i*1.5,-141-i,596+i*5,3,1,5,1);
+  box(scene,0xb57749,181,-140,586,1,1,30);
+  cable(scene,[new Vector3(181,-149,559),new Vector3(176,-158,515),new Vector3(164,-170,475),new Vector3(83,-171,317)],2.3,cream);
   box(scene,brass,181,-142,578,6,5,14,2);
   const book = new Group();
   scene.add(book);
@@ -106,31 +154,34 @@ function desktop(scene: Scene) {
   box(book,0x6a301e,0,4,0,215,8,172,3);
   for(const side of [-1,1]) {
     box(book,cream,52*side,11,0,103,10,166,3);
+    for(const y of [9,12]) box(book,0xbe743a,52*side,y,83,101,.7,1);
     surface(book,52*side,16.2,0,102,164,c=>{
-      c.fillStyle='#ffe1aa';c.fillRect(0,0,1024,512);
-      c.scale(1,.34);c.fillStyle='#61413a'; c.font='italic 110px serif';
-      c.fillText(side<0?'Field notes':'doXmind',75,175);
-      c.lineWidth=10;c.strokeStyle='#62483a';
-      for(let j=0;j<7;j++) c.fillRect(85,900+j*73,770-(j%3)*82,9);
-      for(let j=0;j<3;j++) c.strokeRect(85+j*304,350+(j%2)*270,220,137);
-      c.beginPath();c.moveTo(305,420);c.lineTo(492,620);c.lineTo(720,420);c.stroke();
+      c.drawImage(art,side<0?1237:1435,726,side<0?159:147,side<0?132:83,0,0,1024,512);
     }).rotation.x=-Math.PI/2;
   }
-  box(book,0xe94a20,69,22,40,7,7,108,3).rotation.y=-.65;
+  const pencil=new Group();
+  book.add(pencil);
+  pencil.position.set(54,23,-8);
+  pencil.rotation.y=-.85;
+  box(pencil,0xed5320,0,0,0,7,7,93,2);
+  box(pencil,0xefa339,0,0,43,8,8,8,2);
+  box(pencil,ink,0,0,49,7,7,6,2);
+  solid(pencil,new CylinderGeometry(0,4,13,8),0xf3bd73,0,0,-53).rotation.x=-Math.PI/2;
+  box(book,0xa83519,-1,6,98,5,2,42);
   const mug = new Group();
   mug.position.set(343,-174,393);
   scene.add(mug);
-  solid(mug,new CylinderGeometry(40,36,86,32),0x1c3555,0,43,0);
+  solid(mug,new CylinderGeometry(40,36,86,48),0x1c3555,0,43,0);
+  const decal=new CylinderGeometry(40.4,36.4,82,48,1,true,-1.48,2.3);
+  glaze(solid(mug,decal,cream,0,43,0,false),art,1152,638,91,82);
+  solid(mug,new TorusGeometry(39,2.5,8,48),brass,0,88,0,false).rotation.x=Math.PI/2;
   solid(mug,new CylinderGeometry(39,39,2,32),cream,0,87,0);
   solid(mug,new CylinderGeometry(35,35,2,32),0x48201b,0,88,0);
   solid(mug,new TorusGeometry(24,6,10,32),0x283c54,39,47,0,false);
-  for(let i=-2;i<=2;i++) box(mug,brass,i*10,29+Math.cos(i)*4,Math.sqrt(38**2-(10*i)**2),8,3,3);
-  box(mug,cream,0,50,39,6,24,3);
-  box(mug,0xe04b19,0,64,39,10,6,3);
-  ship(scene);
+  ship(scene,art);
 }
 
-function studioDetails(scene: Scene) {
+function studioDetails(scene: Scene, art: HTMLImageElement) {
   // Portable receiver, telescoping aerial, and a handful of drawing tools.
   const radio = new Group();
   scene.add(radio);
@@ -139,13 +190,25 @@ function studioDetails(scene: Scene) {
   box(radio,0xe45c23,0,74,0,233,143,89,15);
   box(radio,0xf4bf72,0,74,44,219,129,11,6);
   box(radio,ink,0,119,51,193,24,3);
+  for(const x of [-98,98]) for(const y of [21,129]) {
+    solid(radio,new CylinderGeometry(3,3,3,12),brass,x,y,51).rotation.x=Math.PI/2;
+    box(radio,ink,x,y,53,4,1,1);
+  }
+  surface(radio,0,74,50,214,123,c=>{
+    c.fillStyle='#f4bd7a';c.fillRect(0,0,1024,512);
+    c.globalAlpha=.25;c.drawImage(art,135,660,71,34,0,0,1024,512);
+  });
   box(radio,0x549b96,0,119,53,187,17,2);
   for(let i=0;i<27;i++) box(radio,cream,7*i-91,122,55,1,i%3?6:12,2);
   box(radio,0xff5a17,-22,119,56,4,19,2);
-  for(let i=0;i<10;i++) box(radio,0x472b29,-34,24+i*8,51,123,4,3);
+  for(let i=0;i<10;i++) {
+    box(radio,0x472b29,-34,24+i*8,51,123,4,3);
+    box(radio,0xffda91,-34,22+i*8,51,123,1,3);
+  }
   for(const x of [51,85]) {
     solid(radio,new CylinderGeometry(14,14,12,18),ink,x,48,57).rotation.x=Math.PI/2;
-    box(radio,cream,x,53,64,2,10,2);
+    solid(radio,new CylinderGeometry(11,11,3,22),brass,x,48,64).rotation.x=Math.PI/2;
+    box(radio,cream,x,53,66,2,10,2);
   }
   for(const x of [-75,75]) box(radio,ink,x,155,0,9,39,12);
   box(radio,ink,0,174,0,159,11,15,4);
@@ -154,6 +217,7 @@ function studioDetails(scene: Scene) {
   scene.add(pot);
   pot.position.set(-626,-174,518);
   solid(pot,new CylinderGeometry(43,37,99,24),0x28737c,0,50,0);
+  glaze(solid(pot,new CylinderGeometry(44,38,98,32,1,true,-.6,2.35),cream,0,50,0,false),art,126,647,91,109);
   solid(pot,new CylinderGeometry(41,41,1,24),ink,0,100,0);
   for(let j=0;j<9;j++) {
     const pen=box(pot,[brass,cream,0xda3927,ink][j%4],j*8-32,126,Math.sin(j*3)*22,7,82+(j%4)*17,7);
@@ -170,53 +234,93 @@ function studioDetails(scene: Scene) {
   }
 }
 
-function roomShell(scene: Scene) {
+function roomShell(scene: Scene, timber: HTMLImageElement, art: HTMLImageElement) {
   box(scene,0x512e20,0,485,472,1672,32,951).castShadow = false;
-  // Irregular streaks in the stained side boards catch the last warm light.
-  for(const side of [-1,1]) {
-    const boards=surface(scene,side*831,0,475,1040,960,c=>{
-      grain(c);
-      c.fillStyle='#12383eba';c.fillRect(0,0,1024,512);
-      for(let j=0;j<14;j++){
-        c.fillStyle=j%2?'#17464aab':'#0e3037a8';
-        c.fillRect(j*74,0,73,512);
-        c.fillStyle='#15242c'; c.fillRect(j*74,0,3,512);
-        c.fillStyle='#eaa05655';c.fillRect(j*74+3,0,1,512);
-      }
-      for(let j=0;j<1350;j++){
-        c.fillStyle=j%3?'#ffb55d1f':'#0d1a294d';
-        c.fillRect(j*193%1024,j*j*41%513,1+j%3,3+j%29);
-      }
-    });
-    boards.rotation.y=-side*Math.PI/2;
-  }
-
-  for(let i=-11;i<=11;i++) box(scene,i%2?0x215154:0x20474a,i*74,-104,0,73,149,18);
+  // Use the same painted siding across the back wall and the inside corners.
+  surface(scene,0,-105,10,1672,148,c=> {
+    for(let i=0;i<3;i++) c.drawImage(art,386,532,680,112,i*342,0,342,512);
+  });
   box(scene,0x75361d,0,-33,12,1672,18,45);
   for(const side of [-1,1]) {
-    for(let i=0;i<14;i++) box(scene,i%2?0x225453:0x193f43,side*842,30,i*74,20,1010,73);
-    for(const y of [-26,417]) box(scene,0x6a311c,side*820,y,481,40,33,1040);
-    box(scene,0x74351e,side*815,176,275,36,281,236);
-    box(scene,cream,side*794,176,275,9,258,212);
-    const poster=surface(scene,side*788,176,275,188,230,c=>{
-      const sky=c.createLinearGradient(0,0,0,512);
-      sky.addColorStop(0,'#185082');sky.addColorStop(.65,'#ffa365');sky.addColorStop(1,'#175270');
-      c.fillStyle=sky;c.fillRect(0,0,1024,512);
-      c.fillStyle='#ffdd84';c.beginPath();c.ellipse(652,224,132,55,0,0,Math.PI*2);c.fill();
-      c.fillStyle='#142d48';c.beginPath();c.moveTo(0,366);c.lineTo(302,225);c.lineTo(660,362);c.lineTo(1024,280);c.lineTo(1024,512);c.lineTo(0,512);c.fill();
-      c.fillStyle='#ffe8bc';c.font='bold 88px monospace';c.fillText(side>0?'HARBOUR LINE':'NORTH SHORE',162,455);
+    const boards=surface(scene,side*831,137,405,820,666,c=>{
+      c.drawImage(timber,side>0?630:0,0,623,624,0,0,1024,512);
     });
-    poster.rotation.y=-side*Math.PI/2;
+    boards.rotation.y=-side*Math.PI/2;
+    boards.material.emissiveMap = boards.material.map;
+    boards.material.emissive.setHex(0x998985);
+    for(let i=0;i<14;i++) box(scene,i%2?0x225453:0x193f43,side*842,30,i*74,20,1010,73);
+    for(const y of [-143,457]) box(scene,0x6a311c,side*820,y,481,40,23,1040);
+    box(scene,0x74351e,side*819,144,13,30,663,23);
   }
   // Right-hand shelves wrap around the corner, perpendicular to the window.
   for(const y of [-125,23]) box(scene,0x8e4324,743,y,266,175,16,518);
   for(let i=0;i<12;i++){
     const h=94+(i*29)%40;
     const spine=box(scene,[0x2b555c,0x85311b,0xb66b28,0x263455][i%4],735,-116+h/2,57+i*31,105,h,29,2);
-    for(const dy of [-27,24]) box(scene,brass,681,spine.position.y+dy,spine.position.z,2,3,28);
+    for(const dy of [-34,34]) box(scene,brass,681,spine.position.y+dy,spine.position.z,2,2,28);
+    const binding=surface(scene,681.5,spine.position.y,spine.position.z,28,h-2,c=>{
+      c.fillStyle=['#1d5660','#962b1b','#bd6724','#34314d'][i%4];
+      c.fillRect(0,0,1024,512);
+      c.globalAlpha=.23;
+      c.drawImage(timber,142,840,73,257,0,0,1024,512);
+      c.globalAlpha=1;
+      const edge=c.createLinearGradient(0,0,1024,0);
+      edge.addColorStop(0,'#1c141d');edge.addColorStop(.12,'#fff19877');edge.addColorStop(.37,'#ffbd4422');edge.addColorStop(1,'#160912aa');
+      c.fillStyle=edge;c.fillRect(0,0,1024,512);
+      c.fillStyle='#ffc776';
+      for(const y of [20,29,134,357,464,478]) c.fillRect(20,y,984,5);
+      c.fillRect(159,166,701,154);c.fillStyle='#45221b';
+      for(let j=0;j<5;j++) c.fillRect(252,190+23*j,390+(j*47)%156,7);
+    });
+    binding.rotation.y=-Math.PI/2;
+    if(i===11) {
+      surface(scene,735,spine.position.y,spine.position.z+15,102,h-3,c=>{
+        c.fillStyle='#1c3446'; c.fillRect(0,0,1024,512);
+        c.globalAlpha=.22;c.drawImage(timber,645,2,74,569,0,0,1024,512);
+        c.globalAlpha=1;c.strokeStyle='#bc8845';c.lineWidth=6;
+        c.strokeRect(48,26,928,460);c.strokeRect(68,36,888,440);
+        c.drawImage(timber,66,150,165,100,157,100,710,216);
+        c.font='bold 78px serif';c.fillStyle='#f7c96a';c.fillText('COAST',356,405);
+      });
+    }
+  }
+  for(const y of [-125,23]) {
+    surface(scene,655,y,266,512,15,c=>c.drawImage(timber,0,1172,1254,78,0,0,1024,512)).rotation.y=-Math.PI/2;
+    surface(scene,743,y,525.5,173,15,c=>c.drawImage(timber,244,962,532,77,0,0,1024,512));
+  }
+  // A little trailing plant on the shelf, clear of the train print.
+  const plant = new Group();
+  scene.add(plant);
+  plant.position.set(758,32,116);
+  solid(plant,new CylinderGeometry(42,32,62,24),cream,0,31,0);
+  solid(plant,new CylinderGeometry(44,44,8,24),0x253446,0,60,0);
+  glaze(solid(plant,new CylinderGeometry(42.5,32.5,60,32,1,true,-2.15,2.15),cream,0,31,0,false),art,1570,490,78,43);
+  // Curved leaves have a swept tip and a central folded vein.
+  const blade = new PlaneGeometry(1,1,6,12);
+  const positions = blade.attributes.position;
+  for(let n=0;n<positions.count;n++) {
+    const u=positions.getX(n)*2, t=positions.getY(n)+.5;
+    const width=Math.sin(t*Math.PI)**.65;
+    positions.setXYZ(n,u*width*14,t*54,Math.sin(t*Math.PI)*16+Math.abs(u)*width*5);
+  }
+  blade.computeVertexNormals();
+  const leafArt=document.createElement('canvas');
+  leafArt.width=64;leafArt.height=128;
+  leafArt.getContext('2d')!.drawImage(timber,1158,20,44,56,0,0,64,128);
+  const leafMap=new CanvasTexture(leafArt);
+  leafMap.colorSpace=SRGBColorSpace;
+  const foliage=[0xaac88b,0xd6e888,0x76a569,0xffef91].map(color =>
+    new MeshStandardMaterial({map:leafMap,side:DoubleSide,color}));
+  for(let i=0;i<30;i++) {
+    const t=i*2.4, reach=8+i*1.09;
+    const leaf = new Mesh(blade,foliage[i%4]);
+    leaf.position.set(Math.cos(t)*reach,79-i*.4,Math.sin(t)*reach);
+    leaf.rotation.order='YXZ';
+    leaf.rotation.set(.3+i*.043,Math.PI/2-t,Math.sin(t)*.4);
+    plant.add(leaf);
   }
   // A deep enamel case behind the live HTML display.
-  box(scene,0x824127,0,62,211,605,394,94,25);
+  box(scene,0x824127,0,62,211,629,418,94,25);
   box(scene,0xf6bd76,0,62,240,604,392,35,16);
   box(scene,0x99492b,0,-141,190,160,64,68,5);
   box(scene,0xbd7640,0,-168,220,332,12,163,5);
@@ -268,9 +372,11 @@ export function createHarbour(room: HTMLElement) {
   scene.add(rim);
   const light = new PointLight(0xffbd61,0,815);
   scene.add(light);
-  roomShell(scene);
-  desktop(scene);
-  studioDetails(scene);
+  const art = room.querySelector<HTMLImageElement>('.scene')!;
+  const timber = room.querySelector<HTMLImageElement>('.timber')!;
+  roomShell(scene,timber,art);
+  desktop(scene,art,timber);
+  studioDetails(scene,art);
   batchScenery(scene);
   const camera = new PerspectiveCamera(40,1,4,5000);
   const canvas = renderer.domElement;

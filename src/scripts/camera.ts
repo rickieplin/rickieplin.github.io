@@ -154,7 +154,8 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   new ResizeObserver(measure).observe(room);
   room.addEventListener('lighting', animate);
   // A failed import or unavailable WebGL must leave the illustrated room usable.
-  import('./harbour').then(({createHarbour}) => {
+  const artwork = [...room.querySelectorAll<HTMLImageElement>('.scene, .timber')];
+  Promise.all([import('./harbour'), ...artwork.map(image => image.decode())]).then(([{createHarbour}]) => {
     render = createHarbour(room);
     room.classList.add('spatial');
     const canvas = room.querySelector('canvas')!;
