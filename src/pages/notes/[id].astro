@@ -1,32 +1,28 @@
 ---
-import Icon from '../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-export async function getStaticPaths() {
-  const notes = await getCollection('notes');
-  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+import Journal from '../../components/Journal.astro';
+import Spread from '../../components/Spread.astro';
+import Icon from '../../components/Icon.astro';
+export async function getStaticPaths(){
+  return (await getCollection('notes')).map(note=>({params:{id:note.id},props:{note}}));
 }
-const { note } = Astro.props;
-const { Content } = await render(note);
-const relatedNotes = (await getCollection('notes')).filter((entry) => entry.id !== note.id).sort((a, b) => a.data.order - b.data.order);
-const readingMinutes = Math.max(1, Math.ceil((note.body || '').split(/\s+/).length / 200));
+const {note}=Astro.props;
+const {Content}=await render(note);
+const info=note.data;
+const related=(await getCollection('notes')).filter(entry=>entry.id!==note.id).sort((a,b)=>a.data.order-b.data.order);
+const minutes=Math.max(1, Math.ceil((note.body || '').split(/\s+/).length / 200));
 ---
-<BaseLayout title={note.data.title} description={note.data.summary} image={note.data.image}>
-  <main id="main" class="note-detail reading-page">
-    <a class="back-link" href="/notes/"><Icon name="arrow-left" /> All notes</a>
-    <header class="detail-heading">
-      <span class="eyebrow">A note by Rickie Lin <span class="meta-separator">/</span> {readingMinutes} min read</span>
-      <h1>{note.data.title}</h1>
-      <p class="detail-summary">{note.data.summary}</p>
-      <p class="topic-list">{note.data.topics.join(' / ')}</p>
-    </header>
-    <figure class="note-hero"><img src={note.data.image} alt={note.data.imageAlt} width={note.data.imageWidth} height={note.data.imageHeight} decoding="async" /></figure>
-    <article class="prose"><Content /></article>
-    <aside class="related-content" aria-labelledby="related-heading">
-      <h2 id="related-heading">Another thought.</h2>
-      <div class="related-grid">
-        {relatedNotes.map((entry) => <a href={`/notes/${entry.id}/`}><span class="eyebrow">Note</span><h3>{entry.data.title}</h3><p>{entry.data.summary}</p><span class="text-link">Read note <Icon name="arrow-right" /></span></a>)}
-      </div>
-    </aside>
-  </main>
-</BaseLayout>
+<Journal title={info.title} description={info.summary} back="/notes/">
+  <Spread art={info.illustration} caption={`Rickie Lin · ${minutes} min read`}>
+    <h1>{info.title}</h1>
+    <p>{info.summary}</p>
+    <p class="annotation">{info.topics.join(' · ')}</p>
+  </Spread>
+  <article data-manuscript data-scenes={'pen,light,'+info.illustration+',studio,toronto'}><Content /></article>
+  <Spread art="mail" caption="Until next time">
+    <h2>More to read</h2>
+    <div class="ink-links">
+      {related.map(entry=><a href={`/notes/${entry.id}/`}>{entry.data.title} <Icon name="arrow-right" /></a>)}
+    </div>
+  </Spread>
+</Journal>

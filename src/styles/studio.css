@@ -255,3 +255,44 @@ body.playing .room { pointer-events: none; }
   .drag-tip { display: none; }
   .views { bottom: .35rem; }
 }
+
+/* The system lives inside the glass, with the last train reflected in its wallpaper. */
+.room .monitor {
+  font-family: var(--sans);
+  color: #fff8df;
+  background:
+    linear-gradient(transparent 30%, #14213a55 56%, #172038b8 84%),
+    url('/images/margins.webp') center top / 100% 204% no-repeat;
+  text-shadow: 0 2px 4px #151c30, 0 1px 1px #172138;
+  &::after {
+    background: linear-gradient(117deg, #ccdfff0d 32%, transparent 32% 36%, #cedfff08 36% 41%, transparent 41%);
+    box-shadow: inset 0 0 1.2rem #13142280;
+  }
+  h1 { font: 400 12.4cqi/.97 'Caveat', cursive; text-shadow: 0 .04em .06em #132548; }
+  p { font-size: max(.8rem, 3.2cqi); letter-spacing:.035em; font-weight: 600; margin-top:.45em; }
+  nav { font-size: max(.91rem,3.65cqi); }
+  nav a { border-radius: .45em; }
+  nav a:is(:hover,:focus-visible) { outline: 1px solid #ffe6a1; background:#3731489c; }
+  footer {
+    color:#ffeac6;
+    border-top:1px solid #ffd29975;
+    background:#192337cb;
+    font-size:max(.8rem,3.05cqi);
+    font-weight:600;
+    time,button { box-shadow:none; background:none; }
+    button { padding: .16em 0; }
+    button:hover { text-decoration: underline; }
+    span { color:#ffc17d; }
+    :focus-visible { outline-color:#ffda99; }
+  }
+}
+.room .views, .room .drag-tip, .room #guide {
+  background: #142239db;
+  border-radius: .5rem;
+  border: 1px solid #f9ce9159;
+  color: #fff1ce;
+}
+.room .drag-tip {
+  padding: .32em 1.2em;
+  font: 400 clamp(1rem,1.4vw,1.35rem)/1.15 'Caveat',cursive;
+}

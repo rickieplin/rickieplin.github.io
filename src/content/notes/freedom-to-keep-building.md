@@ -1,4 +1,5 @@
 ---
+illustration: train
 title: "The Freedom to Keep Building"
 summary: "A useful alternative gives us more than another model. It gives us somewhere to go."
 topics: ["Technology", "AI", "Open ecosystems"]

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+interface Props { title: string; description: string; back?: string; noindex?: boolean; }
+const { title, description, back, noindex } = Astro.props;
+const tabs = [['About Me','/about/'], ['Work','/work/'], ['Notes','/notes/']];
+---
+<BaseLayout noindex={noindex} title={title} description={description}>
+  <main id="main" class="journal" aria-label={title}>
+    <nav class="ribbons" aria-label="Bookmarks">
+      {tabs.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <a href="/" class="shut-book" aria-label="Close window and return to desktop" title="Close and return to room"><Icon name="x" /></a>
+    <nav class="page-controls" aria-label="Turn pages" hidden>
+      <button data-step="-1" aria-label="Previous page"><Icon name="arrow-left" /></button>
+      <span class="page-number" role="status" aria-live="polite" aria-atomic="true"></span>
+      <button data-step="1" aria-label="Next page"><Icon name="arrow-right" /></button>
+    </nav>
+    <div class="spreads" tabindex="0" aria-label={title + ' pages'} role="region">
+      <slot />
+    </div>
+    {back && <a class="index-tab" href={back}><Icon name="arrow-left" /> Contents</a>}
+  </main>
+</BaseLayout>

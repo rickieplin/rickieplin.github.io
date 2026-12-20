@@ -9,6 +9,9 @@ const Landmark = studio ? 'main' : 'div';
 ---
 <Landmark class="room" role={studio ? undefined : "main"} id="room" tabindex="-1" inert={!studio}>
   <img class="enamel" hidden aria-hidden="true" src="/images/enamel.webp" alt="" />
+  <img class="margins" hidden aria-hidden="true" src="/images/margins.webp" alt="" />
+  <img class="bay" hidden aria-hidden="true" src="/images/last-train.webp" alt="" fetchpriority="high" />
+  <img class="workshop" hidden aria-hidden="true" src="/images/workshop.webp" alt="" />
   <img class="timber" hidden aria-hidden="true" src="/images/timber.webp" alt="" />
   <div class="world backdrop" aria-hidden="true">
     <div class="side garden" aria-hidden="true"></div>
@@ -18,6 +21,7 @@ const Landmark = studio ? 'main' : 'div';
   </div>
   <div class="world interactive">
     <Lamp />
+    <button class="spot bell" hidden aria-label="Nudge wind chime"><span>Nudge wind chime</span></button>
     <div class="terminal">
       <img src="/images/terminal.svg" alt="" draggable="false" />
       <div class="case" aria-hidden="true"></div>

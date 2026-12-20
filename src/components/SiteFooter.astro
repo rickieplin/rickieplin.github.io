@@ -1,10 +1,8 @@
 ---
 import { profile } from '../data/profile';
 import Icon from './Icon.astro';
-interface Props { home?: boolean; }
-const { home = false } = Astro.props;
 ---
-<footer class:list={['site-footer', { 'desk-footer': home }]}>
-  <p class="footer-themes"><span>Technology</span><span>Growth</span><span>Collaboration</span></p>
-  <a class="contact-link" href={`mailto:${profile.email}`}>Get in touch <Icon name="arrow-right" /></a>
+<footer class="desk-controls">
+  <a href={`mailto:${profile.email}`}>Get in touch <Icon name="envelope" /></a>
+  <button type="button" data-desk-controls data-reset-desk hidden>Reset arrangement</button>
 </footer>

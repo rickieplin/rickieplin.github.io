@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { Box3, Object3D, PerspectiveCamera, Scene, Vector2, Vector3 } from 'three';
 import { peripherals } from '../src/scripts/harbour.ts';
 import { lampDragPoint, portable } from '../src/scripts/devices.ts';
+import { projectToWindow } from '../src/scripts/interior.ts';
 
 // The key well must always win the depth test against the pale case.
 // Sample the actual mesh tops before the static geometry is merged.
@@ -58,9 +59,18 @@ const camera = new PerspectiveCamera(40, 16 / 9, 18, 3000);
 const grip = new Object3D();
 grip.position.set(-410, 81, 428);
 for (const angle of [-0.48, -0.24, 0, 0.24, 0.48]) {
-  camera.position.set(980 * Math.sin(angle), 0, 1304.16 - 115 * Math.abs(Math.sin(angle)));
-  camera.rotation.y = -angle * 0.28;
+  camera.position.set(650 * Math.sin(angle), 0, 1304.16 - 55 * Math.abs(Math.sin(angle)));
+  camera.rotation.y = -angle * 0.48;
   camera.updateMatrixWorld();
+  const train = new Vector3(1157, 80, -940);
+  const hit = new Object3D();
+  projectToWindow(camera.position, train, hit);
+  assert.ok(hit.position.z > 0, 'window target behind the interactive plane');
+  for (const dx of [-120, 0, 120]) {
+    const art = train.clone().add(new Vector3(dx, 0, 0)).project(camera);
+    const target = hit.localToWorld(new Vector3(dx, 0, 0)).project(camera);
+    assert.ok(Math.hypot(art.x - target.x, art.y - target.y) < 1e-6, 'train no longer under pointer');
+  }
   const origin = grip.position.clone().project(camera);
   const end = new Vector2(origin.x - 0.043, origin.y + 0.122);
   const a = lampDragPoint(camera, grip, origin);
@@ -69,4 +79,4 @@ for (const angle of [-0.48, -0.24, 0, 0.24, 0.48]) {
   const result = moved.project(camera);
   assert.ok(Math.hypot(result.x - end.x, result.y - end.y) < 1e-6, 'lamp movement diverged from pointer');
 }
-console.log('Passed: keyboard tray, 60 keycaps, legends, feet, 33 hinge positions and 5 lamp angles.');
+console.log('Passed: keyboard tray, 60 keycaps, legends, feet, 33 hinge positions, lamp and train at 5 angles.');

@@ -1,4 +1,5 @@
 ---
+illustration: airplane
 title: "Where Does Your Data Go After You Hit Send?"
 summary: "Sending a file is effortless. Understanding what we have handed over takes a little more attention."
 topics: ["Technology", "Privacy", "Trust"]

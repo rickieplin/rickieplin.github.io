@@ -1,12 +1,12 @@
 ---
 import Icon from './Icon.astro';
-const { title } = Astro.props;
-const links = [['About','/about/'], ['Work','/work/'], ['Notes','/notes/'], ['Paper desk','/desk/']];
 ---
-<header class="window-header">
-  <a class="back-room" href="/" aria-label="Close window and return to desktop"><Icon name="arrow-left" />Room</a>
-  <nav aria-label="Computer">
-    {links.map(([label,href]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+<header class="desk-intro">
+  <h1>Things I build.<br />Questions I follow.</h1>
+  <nav aria-label="Journal">
+    <a href="/about/">About Me</a>
+    <a href="/work/">Work</a>
+    <a href="/notes/">Notes</a>
   </nav>
-  <a class="close" href="/" aria-label={'Close ' + title}><Icon name="x" /></a>
+  <a class="board-close" href="/" aria-label="Close window and return to desktop"><Icon name="x" /></a>
 </header>

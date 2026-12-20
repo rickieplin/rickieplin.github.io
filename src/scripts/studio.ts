@@ -1,5 +1,6 @@
 import { initEquipment } from './equipment';
 import { createCamera } from './camera';
+import { initJournal } from './journal';
 import { initDesk } from './desk';
 
 const room = document.querySelector<HTMLElement>('#room')!;
@@ -74,6 +75,8 @@ function mount(url: URL) {
   const desk = reader.querySelector<HTMLElement>('[data-desk]');
   if (desk) initDesk(desk, lifecycle.signal);
   reader.scrollTop = 0;
+  const book = reader.querySelector<HTMLElement>('.journal');
+  if (book) return initJournal(book, url, lifecycle.signal);
   if (url.hash) document.getElementById(url.hash.slice(1))?.scrollIntoView({block: 'start'});
 }
 function display(reading: boolean) {
@@ -135,7 +138,7 @@ window.addEventListener('popstate', () => {
   void navigate(new URL(location.href), false);
 });
 window.addEventListener('keydown', event => {
-  if (game.open || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (document.querySelector('dialog[open]') || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'Escape') {
     if (!reader.inert) void navigate(new URL('/', location.href));
     else if (!guide.hidden) showGuide(false);

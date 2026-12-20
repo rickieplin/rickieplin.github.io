@@ -1,0 +1,16 @@
+---
+interface Props { art: string; caption?: string; }
+const { art, caption } = Astro.props;
+---
+<section class="spread">
+  <figure class="plate">
+    <div class="painted" data-art={art}></div>
+    <slot name="insert" />
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+  <div class="leaf">
+    <div class="words">
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,4 +1,6 @@
 ---
+relatedNote: where-your-data-goes
+illustration: pen
 title: "doXmind"
 summary: "A local Markdown editor exploring how comfortable block editing can coexist with lasting ownership of your files."
 role: "Contributor · desktop runtime and editor"

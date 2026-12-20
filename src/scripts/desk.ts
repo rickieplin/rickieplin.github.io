@@ -15,12 +15,13 @@ export function initDesk(desk: HTMLElement, signal: AbortSignal) {
   function bounds(card: HTMLElement) {
     const container = desk.getBoundingClientRect();
     const rect = card.getBoundingClientRect();
+    const footer = controls?.getBoundingClientRect().top ?? container.bottom;
     const origin = positions.get(card) || { x: 0, y: 0 };
     return {
       minX: container.left - rect.left + origin.x + 6,
       maxX: container.right - rect.right + origin.x - 6,
       minY: container.top - rect.top + origin.y + 6,
-      maxY: container.bottom - rect.bottom + origin.y - 42,
+      maxY: footer - rect.bottom + origin.y - 6,
     };
   }
 

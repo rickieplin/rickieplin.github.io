@@ -2,13 +2,13 @@
   --pixel: 'Pixelify Sans', monospace;
   --raised: inset 2px 2px white, inset -2px -2px #55575c, inset 3px 3px #eaeaea, inset -3px -3px #999;
   --chrome: #d7d6d2;
-  --bar: linear-gradient(90deg,#123678,#16788e);
+  --bar: linear-gradient(90deg,#172646d4,#37213f9c), url("/images/last-train.webp") center 48% / cover;
   --sheet: #fffcf0;
 }
 body {
   --ink: #112236;
   --accent: #145587;
-  --serif: var(--pixel);
+  --serif: var(--sans);
 }
 #reader {
   position: fixed;
@@ -16,9 +16,7 @@ body {
   width: 92vw;
   height: 89dvh;
   margin: auto;
-  background: var(--sheet);
-  border: 5px solid var(--chrome);
-  box-shadow: 0 1rem 4rem #0f201946;
+  background: transparent;
   overflow: auto;
   overscroll-behavior: contain;
   scroll-padding-top: 5rem;
@@ -26,50 +24,6 @@ body {
   scrollbar-width: thin;
 }
 #reader[inert] { visibility: hidden; opacity: 0; pointer-events: none; }
-.site-shell {
-  --gutter: clamp(1.1rem,5vw,5rem);
-  padding: 0 var(--gutter);
-  max-width: none;
-  overflow-wrap: anywhere;
-  :is(.about-page,.index-page,.reading-page) { max-width: 66rem; }
-  :is(.detail-heading,.page-intro) h1 { font-size: clamp(2.5rem,5.1vw,4.5rem); }
-  .page-intro { margin-bottom: 2.5rem; }
-  .about-layout { gap: 2rem; }
-  .about-slip, .paper-card:not(.desk-card), .related-grid a {
-    transform: none;
-    background: #edf4ee;
-    box-shadow: none;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    margin-top: 0;
-  }
-  .paper-card:not(.desk-card):hover, .related-grid a:hover { border-color: var(--accent); }
-  .prose { color: var(--ink); line-height: 1.75; }
-  .button-primary { background: var(--accent); border-radius: 3rem; }
-  .desk-intro h1 span { white-space: normal; }
-  .email-link { font-size: 1rem; }
-  .site-footer { flex-wrap: wrap; }
-  .desk-aside { display: none; }
-}
-.window-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: .6rem 1.25rem;
-  margin-inline: calc(-1 * var(--gutter));
-  background: var(--chrome);
-  border-bottom: 1px solid var(--line);
-  font-size: .95rem;
-  font-weight: 600;
-  nav { display: flex; flex-wrap: wrap; justify-content: center; }
-  a { padding: .6rem clamp(.5rem,1.1vw,1.2rem); display: flex; align-items: center; gap: .5em; border-radius: 0; }
-  a:hover { background: #eee; }
-  a[aria-current] { color: white; background: #163e76; }
-  .close { font-size: 1.15rem; padding: .55rem; box-shadow: var(--raised); }
-}
 :where(#rail) {
   width: min(36rem, 91vw);
   max-height: 86dvh;
@@ -83,27 +37,13 @@ body {
   button { border: 0; background: white; border-radius: .45rem; box-shadow: var(--raised); }
   form button { width: 2.2rem; height: 2.2rem; font-size: 1.4rem; }
 }
-@media (max-width: 42rem) {
-  #reader { width: 96vw; height: 93dvh; }
-  .window-header { padding: .45rem .4rem; font-size: .83rem; }
-  .window-header a { padding-inline: .45rem; }
-  .window-header .back-room { display: none; }
-  .site-shell .about-slip { padding: 1rem; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .ready #reader { transition: opacity .16s, visibility .16s, scale .2s; }
   .ready #reader[inert] { scale: .97; }
   .ready.reading #reader { transition-delay: .58s; }
-  .ready.reading .site-shell { animation: load-sheet .22s ease-out; }
   .ready #rail[open] { animation: load-sheet .22s .6s backwards; }
   @keyframes load-sheet { from { opacity: 0; transform: translateY(6px); } }
 }
-
-.window-header, #rail form { font-family: var(--pixel); font-weight: 700; }
-.window-header { background: var(--bar); color: white; }
-.window-header a:hover, .window-header a[aria-current] { background: #fffdf0; color: var(--ink); }
-.window-header .close { background: var(--chrome); color: var(--ink); }
-.site-shell :is(h1,h2,h3) { font-weight: 700; letter-spacing: -.025em; }
-.site-shell :is(.detail-heading,.page-intro) h1, .site-shell .desk-intro h1 { font-size: clamp(2rem,4vw,3.4rem); }
-.site-shell h2, .site-shell .card-copy h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
-.site-shell h3, .site-shell .about-slip li { font-size: 1.32rem; }
+#rail { border: 5px solid #733b2d; box-shadow:0 16px 34px #0d112b92; }
+#rail form { background:var(--bar); color:white; font: 1.85rem 'Caveat',cursive; }
+#rail form button { color:var(--ink); background:#fff6d7; box-shadow:none; border-radius:50%; }

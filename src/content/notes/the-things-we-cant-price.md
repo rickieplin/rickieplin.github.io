@@ -1,4 +1,5 @@
 ---
+illustration: station
 title: "The Things We Can't Put a Price On"
 summary: "The reasons to stay have numbers. The reasons to leave are harder to put beside them."
 topics: ["Growth", "Work", "Everyday life"]

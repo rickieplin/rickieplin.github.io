@@ -7,21 +7,18 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource/caveat/400.css';
 import '../styles/global.css';
 import '../styles/windows.css';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/journal.css';
+import '../styles/board.css';
 
 interface Props {
   title?: string;
   description?: string;
-  home?: boolean;
   studio?: boolean;
-  image?: string;
   noindex?: boolean;
 }
 const {
   title,
   description = 'Exploring technology, growth, and collaboration in the age of AI. Projects and notes by Rickie Lin.',
-  home = false,
   studio = false,
   noindex = false,
 } = Astro.props;
@@ -60,11 +57,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="skip-link" href={studio ? '#room' : '#main'}>Skip to content</a>
     <Room studio={studio} />
     <div id="reader" inert={studio} tabindex="-1">
-      {!studio && <div class="site-shell">
-        <SiteHeader title={title} />
-        <slot />
-        <SiteFooter home={home} />
-      </div>}
+      <slot />
     </div>
     <Rail />
     <script>

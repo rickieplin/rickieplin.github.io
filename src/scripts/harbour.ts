@@ -1,8 +1,11 @@
+import { ivy, windChime } from './breeze.ts';
+import { interior } from './interior.ts';
+import { illustration } from './ink.ts';
 import { installDevices, lampDragPoint, printKeys } from './devices.ts';
 import {
-  DoubleSide, CatmullRomCurve3, TubeGeometry, Vector3, MeshBasicMaterial, AmbientLight, Float32BufferAttribute, BoxGeometry, CanvasTexture, CylinderGeometry, DirectionalLight,
+  DoubleSide, CatmullRomCurve3, TubeGeometry, Vector3, MeshBasicMaterial, HemisphereLight, PCFShadowMap, Float32BufferAttribute, BoxGeometry, CanvasTexture, CylinderGeometry, DirectionalLight,
   EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh,
-  MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, PointLight, Scene, SRGBColorSpace,
+  MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, Scene, SRGBColorSpace,
   TorusGeometry, Vector2, WebGLRenderer, type BufferGeometry, type Object3D,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -60,7 +63,7 @@ function contact(scene:Scene,x:number,z:number,w:number,h:number) {
   shade.addColorStop(0,'#200e14f0');shade.addColorStop(.58,'#2e0c17a0');shade.addColorStop(1,'#36101a00');
   c.fillStyle=shade;c.fillRect(0,0,128,128);
   const shadow=new Mesh(new PlaneGeometry(w,h),new MeshBasicMaterial({
-    map:new CanvasTexture(canvas),transparent:true,depthWrite:false,
+    map:new CanvasTexture(canvas),color:0x281424,transparent:true,depthWrite:false,opacity:.87,
   }));
   shadow.rotation.x=-Math.PI/2;
   shadow.position.set(x,-173.7,z);
@@ -151,8 +154,11 @@ export function peripherals(scene:Scene) {
   return {keyboard,tops};
 }
 
-function desktop(scene: Scene, art: HTMLImageElement, timber: HTMLImageElement) {
-  contact(scene,350,393,188,161);
+function desktop(scene: Scene, art: HTMLImageElement, workshop: HTMLImageElement) {
+  contact(scene,0,203,409,206);
+  contact(scene,-677,334,282,180);
+  contact(scene,-303,704,211,104);
+  contact(scene,350,393,168,145);
   contact(scene,497,120,367,189);
   contact(scene,178,600,106,140);
   contact(scene,-21,603,501,211);
@@ -163,8 +169,8 @@ function desktop(scene: Scene, art: HTMLImageElement, timber: HTMLImageElement) 
   contact(scene,338,575,350,292);
   contact(scene,-626,518,151,127);
   box(scene,0x773921,0,-202,390,1672,54,780,7);
-  surface(scene,0,-174,390,1672,780,c=>c.drawImage(timber,0,630,1254,622,0,0,1024,512)).rotation.x = -Math.PI/2;
-  surface(scene,0,-200,780.5,1670,48,c=>c.drawImage(timber,0,1180,1254,70,0,0,1024,512));
+  surface(scene,0,-174,390,1672,780,c=>c.drawImage(workshop,630,2,618,620,0,0,1024,512)).rotation.x = -Math.PI/2;
+  surface(scene,0,-200,780.5,1670,48,c=>c.drawImage(workshop,630,518,618,79,0,0,1024,512));
   const {keyboard,tops} = peripherals(scene);
   surface(keyboard,0,11,62.6,294,12,c=>c.drawImage(art,522,837,515,16,0,0,1024,512));
   printKeys(keyboard,tops,13,'#643824');
@@ -255,24 +261,7 @@ function studioDetails(scene: Scene, art: HTMLImageElement) {
   }
 }
 
-function roomShell(scene: Scene, timber: HTMLImageElement, art: HTMLImageElement) {
-  box(scene,0x512e20,0,485,472,1672,32,951).castShadow = false;
-  // Use the same painted siding across the back wall and the inside corners.
-  surface(scene,0,-105,10,1672,148,c=> {
-    for(let i=0;i<3;i++) c.drawImage(art,386,532,680,112,i*342,0,342,512);
-  });
-  box(scene,0x75361d,0,-33,12,1672,18,45);
-  for(const side of [-1,1]) {
-    const boards=surface(scene,side*831,137,405,820,666,c=>{
-      c.drawImage(timber,side>0?630:0,0,623,624,0,0,1024,512);
-    });
-    boards.rotation.y=-side*Math.PI/2;
-    boards.material.emissiveMap = boards.material.map;
-    boards.material.emissive.setHex(0x998985);
-    for(let i=0;i<14;i++) box(scene,i%2?0x225453:0x193f43,side*842,30,i*74,20,1010,73);
-    for(const y of [-143,457]) box(scene,0x6a311c,side*820,y,481,40,23,1040);
-    box(scene,0x74351e,side*819,144,13,30,663,23);
-  }
+function shelves(scene: Scene, timber: HTMLImageElement, art: HTMLImageElement) {
   // Right-hand shelves wrap around the corner, perpendicular to the window.
   for(const y of [-125,23]) box(scene,0x8e4324,743,y,266,175,16,518);
   for(let i=0;i<12;i++){
@@ -312,7 +301,7 @@ function roomShell(scene: Scene, timber: HTMLImageElement, art: HTMLImageElement
   // A little trailing plant on the shelf, clear of the train print.
   const plant = new Group();
   scene.add(plant);
-  plant.position.set(758,32,116);
+  plant.position.set(743,32,306);
   solid(plant,new CylinderGeometry(42,32,62,24),cream,0,31,0);
   solid(plant,new CylinderGeometry(44,44,8,24),0x253446,0,60,0);
   glaze(solid(plant,new CylinderGeometry(42.5,32.5,60,32,1,true,-2.15,2.15),cream,0,31,0,false),art,1570,490,78,43);
@@ -338,6 +327,7 @@ function roomShell(scene: Scene, timber: HTMLImageElement, art: HTMLImageElement
     leaf.position.set(Math.cos(t)*reach,79-i*.4,Math.sin(t)*reach);
     leaf.rotation.order='YXZ';
     leaf.rotation.set(.3+i*.043,Math.PI/2-t,Math.sin(t)*.4);
+    leaf.castShadow=leaf.receiveShadow=true;
     plant.add(leaf);
   }
 }
@@ -370,37 +360,48 @@ function batchScenery(scene: Scene) {
 
 export function createHarbour(room: HTMLElement) {
   const renderer = new WebGLRenderer({alpha:true,antialias:true});
+  // Let the room's illustrated fallback take over if the GPU rejects a program.
+  renderer.debug.onShaderError = () => { throw new Error('Unable to render the studio'); };
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   const scene = new Scene();
-  scene.add(new AmbientLight(0xffefed,1.38));
-  const sun = new DirectionalLight(0xffdaaa,2.36);
-  sun.position.set(-530,840,360);
+  renderer.shadowMap.type=PCFShadowMap;
+  scene.add(new HemisphereLight(0xc1d7ff,0xe9a088,1.62));
+  const bounce = new DirectionalLight(0xffead9,1.35);
+  bounce.position.set(-.35,.38,1);
+  scene.add(bounce);
+  const sun = new DirectionalLight(0xffba71,7.8);
+  // Grazing afternoon light enters through the glazed wall at z=0.
+  sun.target.position.set(0,40,310);
+  sun.position.set(1190,759,-1160);
   sun.castShadow=true;
-  Object.assign(sun.shadow.camera,{left:-970,right:970,top:890,bottom:-890,near:10,far:2300});
+  Object.assign(sun.shadow.camera,{left:-1130,right:1130,top:944,bottom:-944,near:100,far:3200});
+  sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.mapSize.set(2048,2048);
-  sun.shadow.bias=-.00025;
-  sun.shadow.normalBias=.48;
-  scene.add(sun);
-  const rim = new PointLight(0xffaf5b,195000,935);
-  rim.position.set(533,285,479);
-  scene.add(rim);
+  sun.shadow.bias=-.00016;
+  sun.shadow.normalBias=.58;
+  sun.shadow.radius=2.5;
+  scene.add(sun,sun.target);
 
   const art = room.querySelector<HTMLImageElement>('.scene')!;
   const timber = room.querySelector<HTMLImageElement>('.timber')!;
-  roomShell(scene,timber,art);
-  desktop(scene,art,timber);
+  const set = interior(scene,room);
+  shelves(scene,timber,art);
+  desktop(scene,art,room.querySelector<HTMLImageElement>('.workshop')!);
   studioDetails(scene,art);
   batchScenery(scene);
-  const {updateDevices,grip}=installDevices(scene,room);
-  const camera = new PerspectiveCamera(40,1,18,3000);
+  ivy(scene,timber);
+  const chime=windChime(scene,room);
+  const {updateDevices,grip,screenHeight,monitorScale}=installDevices(scene,room);
+  const camera = new PerspectiveCamera(40,1,18,4000);
+  const paint = illustration(renderer,camera,set.sun);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden','true');
   room.querySelector('.interactive')!.before(canvas);
   let w=0,h=0;
-  function draw(focal:number, yaw:number, slide:number, advance:number, rise:number) {
+  function draw(focal:number, yaw:number, slide:number, advance:number, rise:number, distant:boolean) {
     if(w!==room.clientWidth || h!==room.clientHeight) {
       w=room.clientWidth;h=room.clientHeight;
       renderer.setSize(w,h);
@@ -410,10 +411,11 @@ export function createHarbour(room: HTMLElement) {
     camera.position.set(slide,rise,1304.16-advance);
     camera.rotation.y=-yaw;
     camera.updateProjectionMatrix();
+    set.align(camera.position,focal/1304.16);
     const state=updateDevices(focal/1304.16);
-    if(state.shadows) renderer.shadowMap.needsUpdate=true;
-    renderer.render(scene,camera);
-    return state.animating;
+    const swinging=chime(focal/1304.16);
+    if(state.shadows||swinging) renderer.shadowMap.needsUpdate=true;
+    return paint(scene,distant) || state.animating || swinging;
   }
   function lampPoint(event: PointerEvent) {
     const rect=canvas.getBoundingClientRect();
@@ -421,5 +423,5 @@ export function createHarbour(room: HTMLElement) {
     const y=1-2*(event.clientY-rect.top)/rect.height;
     return lampDragPoint(camera,grip,new Vector2(x,y));
   }
-  return {draw,lampPoint};
+  return {draw,lampPoint,screenHeight,monitorScale};
 }

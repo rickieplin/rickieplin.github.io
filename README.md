@@ -21,7 +21,7 @@ mise exec -- npm test
 mise exec -- npm run preview -- --port 4321
 ```
 
-`npm test` checks the built static routes, metadata, image alternatives, local links/assets, compatibility redirects, and private-source reference leaks. Interactive and visual verification receipts are in `design-qa.md` and `docs/verification.md`.
+`npm test` checks the built static routes, metadata, image alternatives, local links/assets, compatibility redirects, private-source reference leaks, journal navigation, the five postcards, rail puzzle and camera geometry. Interactive and visual verification receipts are in `design-qa.md` and `docs/verification.md`.
 
 ## Maintain content
 
@@ -37,7 +37,9 @@ Keep claims tied to demonstrated source history. Do not add private repository U
 
 Drag horizontally to turn through the coastal studio. The browser loads Three.js as a separate local asset. A WebGL camera and CSS perspective share one coordinate system (1672 × 941 at the back wall, eye at z = 1304.16). The monitor, laptop, desk lamp and Bit are solid models. HTML controls follow the moving parts for keyboard access and direct links. The laptop draws its current project onto the glass, so nearer objects can cover it. The illustrated room remains usable without WebGL or after context loss. GitHub Pages only needs the built static files in `dist/`.
 
-Arrow keys and the on-screen controls adjust the angle. The monitor button faces the desk again. Pick a document to zoom into the monitor. Close or press Escape to return to the same view. The train opens a three-route rail puzzle. Look toward the water to focus on the view. Tap the lamp to switch it or drag its shade to aim it (arrow keys when focused). Lamp state lasts for the tab session. Use the monitor power button for sleep, the orange laptop hinge to fold it, the closed lid to reopen it and the selector to browse projects. Opening a project wakes the main screen. Tap Bit for introductions. Without JavaScript the same icons link directly to their destinations. The paper desk at `/desk/` supports optional card dragging, a reset control and ordinary links. On touch screens, content follows a normal reading flow. Keyboard navigation and reduced-motion preferences are supported. Every primary page is usable without JavaScript.
+Arrow keys and the on-screen controls adjust the angle. The monitor button faces the desk again. Pick a document to zoom into the monitor. Close or press Escape to return to the same view. The train opens a three-route rail puzzle. Look toward the water to focus on the view. Tap the lamp to switch it or drag its shade to aim it (arrow keys when focused). Lamp state lasts for the tab session. Use the monitor power button for sleep, the orange laptop hinge to fold it, the closed lid to reopen it and the selector to browse projects. Opening a project wakes the main screen. Tap Bit for introductions. Without JavaScript the same icons link directly to their destinations. On the paper desk at `/desk/`, drag a red pin to move a postcard, use the reset control to restore positions, or follow the card to its chapter.
+
+About, Work and Notes are bookmarks in one illustrated journal. Use the arrows to turn a leaf, swipe on touch devices, or follow a contents entry. Contact opens the last About spread. The project cover and final page both open the original screenshot. Escape closes the enlargement before closing the journal. Prose is rendered in the static HTML and grouped into spreads using measured paragraph heights. Extra-long paragraphs remain scrollable. Each entry selects its cover using the `illustration` field. The project’s `relatedNote` points to a note slug. Keyboard navigation and reduced-motion preferences are supported. Every primary page is usable without JavaScript.
 
 ## Deployment
 

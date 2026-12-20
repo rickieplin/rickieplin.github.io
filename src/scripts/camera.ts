@@ -21,13 +21,13 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     // Both renderers use the same eye and focal length. The monitor face sits
     // one fifth of the way from the back wall to the viewer.
     const unit = width / 1672;
-    const yaw = render ? angle * .28 : angle;
-    const slide = render ? 980 * Math.sin(angle) : 0;
-    const lean = render ? 115 * Math.abs(Math.sin(angle))
+    const yaw = render ? angle * .48 : angle;
+    const slide = render ? 650 * Math.sin(angle) : 0;
+    const lean = render ? 55 * Math.abs(Math.sin(angle))
       : 836 * Math.abs(Math.sin(angle)) - 1304.16 * (1 - Math.cos(angle));
     const scale = render ? .8 : 1;
-    const advance = lean + focus * scale * 1304.16 * (1 - 1 / zoom);
-    const rise = height * .094 * scale * focus;
+    const advance = lean + focus * scale * 1304.16 * (1 - (render?.monitorScale ?? 1) / zoom);
+    const rise = (render ? render.screenHeight * unit : height * .094) * focus;
     const distant = !reading && focus < .1 && (angle > .28 || lookingOut);
     const view = `translate(-50%, -50%) perspective(${focal}px)
       translateZ(${focal}px) rotateY(${yaw}rad)
@@ -36,7 +36,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
       layer.style.transform = view;
       layer.classList.toggle('distant', distant);
     }
-    return render?.draw(focal,yaw,slide,advance,rise / unit);
+    return render?.draw(focal,yaw,slide,advance,rise / unit,distant);
   }
 
   function tick(time: number) {
@@ -154,7 +154,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   new ResizeObserver(measure).observe(room);
   room.addEventListener('equipment', animate);
   // A failed import or unavailable WebGL must leave the illustrated room usable.
-  const artwork = [...room.querySelectorAll<HTMLImageElement>('.scene, .timber, .enamel')];
+  const artwork = [...room.querySelectorAll<HTMLImageElement>('.scene, .timber, .enamel, .bay, .workshop, .margins')];
   Promise.all([import('./harbour'), ...artwork.map(image => image.decode())]).then(([{createHarbour}]) => {
     render = createHarbour(room);
     room.classList.add('spatial');

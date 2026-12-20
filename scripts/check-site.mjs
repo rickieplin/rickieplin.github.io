@@ -20,8 +20,21 @@ for (const file of files.filter(file => file.endsWith('.html'))) {
 for (const route of expected) {
   if (route !== "/") check(pages.get(route)?.includes('aria-label="Close window and return to desktop"'), `${route}: missing desktop window control`);
   const html = pages.get(route) ?? '';
+  if (route !== '/' && route !== '/desk/') {
+    check(html.includes('class="journal"') && html.includes('class="spreads"') && html.includes('data-art='), `${route}: missing illustrated journal`);
+    check(html.includes('data-step="-1"') && html.includes('data-step="1"'), `${route}: missing page turns`);
+    if (route === '/about/') check(html.match(/class="spread"/g)?.length === 4 && html.includes('id="contact-heading"'), 'About and contact belong in the same book');
+    if (route === '/work/' || route === '/notes/') check(html.includes('data-preview='), `${route}: missing illustrated contents`);
+    if (route.split('/').length > 3) {
+      check(html.includes('data-manuscript') && html.includes('class="index-tab"'), `${route}: missing manuscript or contents link`);
+      if (route.startsWith('/work/')) check(html.includes('aria-label="Enlarge screenshot"'), `${route}: missing project close-up`);
+    }
+  }
   check(html.includes('id="room"') && html.includes('id="reader"'), `${route}: missing persistent room or monitor reader`);
   if (route !== '/') check(/id="reader"[^>]*>[\s\S]*<main id="main"[\s\S]*<h1\b/.test(html), `${route}: missing standalone reader content`);
+  if (route === '/desk/') {
+    check(html.match(/data-desk-card=/g)?.length === 5 && html.includes('data-reset-desk'), 'Paper desk: expected five movable postcards and a reset');
+  }
   check(Boolean(html), `Missing route ${route}`);
   check(/<h1\b/.test(html), `${route}: missing h1`);
   check(/<main\b/.test(html), `${route}: missing main landmark`);

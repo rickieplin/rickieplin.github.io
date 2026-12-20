@@ -1,0 +1,25 @@
+---
+import type {CollectionEntry} from 'astro:content';
+import Spread from './Spread.astro';
+import Icon from './Icon.astro';
+interface Props {
+  heading:string; caption:string; path:string;
+  entries: (CollectionEntry<'projects'> | CollectionEntry<'notes'>)[];
+}
+const { heading, caption, path, entries }=Astro.props;
+---
+<Spread art={entries[0].data.illustration} caption={caption}>
+  <h1>{heading}</h1>
+  <ol class="contents">
+    {entries.map((entry,i)=>
+      <li>
+        <a href={path + entry.id + '/'} data-preview={entry.data.illustration}>
+          <span class="ordinal" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+          <strong>{entry.data.title}</strong>
+          <Icon name="arrow-right" />
+          <span class="blurb">{entry.data.summary}</span>
+        </a>
+      </li>
+    )}
+  </ol>
+</Spread>

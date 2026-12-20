@@ -13,7 +13,7 @@ import {
   MeshStandardMaterial,
   Plane,
   PlaneGeometry,
-  PointLight,
+  SpotLight,
   Raycaster,
   SphereGeometry,
   SRGBColorSpace,
@@ -109,7 +109,7 @@ function drum(
 function tube(parent: Object3D, color: number | Material, points: Vector3[], r: number) {
   return part(parent, new TubeGeometry(new CatmullRomCurve3(points), 32, r, 8), color, 0, 0, 0);
 }
-function paint(source: HTMLImageElement, x: number, y: number, w: number, h: number, base: string) {
+export function paint(source: HTMLImageElement, x: number, y: number, w: number, h: number, base: string) {
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
@@ -129,7 +129,7 @@ function paintedFront(mesh: Mesh, w: number, h: number, map: Texture) {
   const geometry = mesh.geometry;
   const { position, uv, normal } = geometry.attributes;
   const color = mesh.material as MeshStandardMaterial;
-  const enamel = new MeshStandardMaterial({ map, roughness: 0.55, emissiveMap: map, emissive: 0x9f927e });
+  const enamel = new MeshStandardMaterial({ map, roughness: 0.78 });
   mesh.material = [color, enamel];
   geometry.clearGroups();
   // Batch the two finishes into two draw calls even at rounded corners.
@@ -179,7 +179,12 @@ export function printKeys(parent: Object3D, positions: Vector3[], size: number, 
 }
 
 function monitor(parent: Object3D, art: HTMLImageElement) {
-  const body = group(parent, 0, 54, 253.832);
+  // Scale outward from the foot, with the glass fixed at the camera's focus plane.
+  const size = 0.85;
+  const body = group(parent, 0, -174 + 228 * size, 260.832 - 7 * size);
+  body.scale.setScalar(size);
+  const display = group(body, 0, 16.9, 7);
+  display.scale.setScalar(0.8);
   // Heavy foot, swivelling pillar, tapered rear enclosure and vented side cheeks.
   block(body, ink, 0, -225, -60, 319, 6, 151, 3);
   block(body, honey, 0, -218, -60, 320, 11, 152, 5);
@@ -211,6 +216,7 @@ function monitor(parent: Object3D, art: HTMLImageElement) {
   block(sign, glyph, 0, 4, 0, 1.6, 6, 1);
   return {
     body,
+    display,
     socket,
     setPower(on: boolean) {
       led.color.setHex(on ? 0x67921c : 0x472728);
@@ -309,7 +315,7 @@ export function portable(parent: Object3D, art?: HTMLImageElement) {
 function laptopDisplay(anchor: Object3D, room: HTMLElement) {
   const projects = room.querySelector('.projects')!;
   const next = projects.querySelector('.next')!;
-  const view = room.querySelector<HTMLImageElement>('.scene')!;
+  const view = room.querySelector<HTMLImageElement>('.bay')!;
   const lcd = document.createElement('canvas');
   lcd.width = 920;
   lcd.height = 530;
@@ -333,12 +339,12 @@ function laptopDisplay(anchor: Object3D, room: HTMLElement) {
     last = title;
     c.fillStyle = '#152e3e';
     c.fillRect(0, 0, 920, 530);
-    c.drawImage(view, 712, 143, 238, 125, 0, 0, 920, 355);
+    c.drawImage(view, 10, 137, 1100, 442, 0, 0, 920, 355);
     c.fillStyle = sky;
     c.fillRect(0, 0, 920, 355);
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.font = '700 122px "Pixelify Sans", monospace';
+    c.font = '700 117px "DM Sans Variable", sans-serif';
     c.lineJoin = 'round';
     c.strokeStyle = '#122b42';
     c.lineWidth = 18;
@@ -347,7 +353,7 @@ function laptopDisplay(anchor: Object3D, room: HTMLElement) {
     c.fillText(title, 460, 190, 845);
     c.fillStyle = '#ffd78c';
     c.fillRect(0, 352, 920, 7);
-    c.font = '700 87px "Pixelify Sans", monospace';
+    c.font = '700 86px "DM Sans Variable", sans-serif';
     c.fillText(next.textContent!, 460, 444, 820);
     map.needsUpdate = true;
   };
@@ -398,7 +404,7 @@ function articulatedLamp(parent: Object3D, art: HTMLImageElement) {
   // Cross section of the spun metal reflector, open at the bottom.
   const shade = group(head, 0, 0, 17);
   shade.rotation.z = 0.42;
-  shade.rotation.x = -0.1;
+  shade.rotation.x = -0.28;
   const rim = new LatheGeometry(
     [
       [63, -51],
@@ -428,8 +434,6 @@ function articulatedLamp(parent: Object3D, art: HTMLImageElement) {
   const shell = new MeshStandardMaterial({
     map: paintMap,
     roughness: 0.43,
-    emissiveMap: paintMap,
-    emissive: 0x824529,
   });
   part(shade, rim, shell, 0, 0, 0);
   const liner = new MeshStandardMaterial({ side: DoubleSide, color: 0xffbf55 });
@@ -453,9 +457,16 @@ function articulatedLamp(parent: Object3D, art: HTMLImageElement) {
     ],
     2,
   );
-  const light = new PointLight(0xffb344, 0, 590);
-  shade.add(light);
-  light.position.y = -84;
+  const light = new SpotLight(0xffb562, 0, 540, 0.97, 0.68);
+  shade.add(light, light.target);
+  light.position.y = -62;
+  light.target.position.set(0,-250,64);
+  light.castShadow = true;
+  light.shadow.mapSize.set(512, 512);
+  light.shadow.camera.near = 15;
+  light.shadow.normalBias = 0.45;
+  light.shadow.bias = -0.00035;
+  light.shadow.radius = 3;
   const aimPoint = group(shade, 0, -13, 0);
   const direct = (arm: Group, a: Vector3, b: Vector3) => {
     arm.position.copy(a);
@@ -470,7 +481,7 @@ function articulatedLamp(parent: Object3D, art: HTMLImageElement) {
       head.position.set((x - 836) * armScale, (470.5 - y) * armScale, 410);
       direct(lower, shoulder.position, joint.position);
       direct(upper, joint.position, head.position);
-      light.intensity = on ? 53500 : 0;
+      light.intensity = on ? 188000 : 0;
       liner.emissive.setHex(on ? 0xe88628 : 0);
 
       liner.color.setHex(on ? 0xdc8138 : 0x9e5932);
@@ -522,7 +533,7 @@ function companion(parent: Object3D, art: HTMLImageElement) {
 // Project live HTML and accessible controls from the actual attachment point,
 // including the moving lid. Only the screen content and targets live in HTML.
 const flipY = new Matrix4().makeScale(1, -1, 1);
-function attach(room: HTMLElement, selector: string, w: number, h: number) {
+export function attach(room: HTMLElement, selector: string, w: number, h: number) {
   const control = room.querySelector<HTMLElement>(selector)!;
   control.style.setProperty('--control-width', String(w));
   control.style.setProperty('--control-height', String(h));
@@ -547,6 +558,7 @@ export function installDevices(scene: Object3D, room: HTMLElement) {
   const lampControl = attach(room, '.lamp', 116, 108);
   const robotControl = attach(room, '.robot', 82, 90);
   const powerControl = attach(room, '.power', 36, 36);
+  const desktop = attach(room, '.monitor', 670, 373);
   const power = room.querySelector('.power')!;
   const fold = room.querySelector<HTMLElement>('.laptop')!;
   const robot = room.querySelector('.robot')!;
@@ -582,6 +594,8 @@ export function installDevices(scene: Object3D, room: HTMLElement) {
       powerControl(main.socket, unit);
       robotControl(touch, unit);
     }
+    if(resized) desktop(main.display,unit);
+    const lightChanged = lit !== on;
     lit = on;
     main.setPower(power.getAttribute('aria-pressed') === 'true');
     drawDisplay();
@@ -596,6 +610,7 @@ export function installDevices(scene: Object3D, room: HTMLElement) {
     const x = instant ? 0 : Number(robot.getAttribute('data-x') || 0);
     const y = instant ? 0 : Number(robot.getAttribute('data-y') || 0);
     const greeting = Number(robot.getAttribute('aria-expanded') === 'true');
+    const headMoved = gazeX !== x || gazeY !== y || hello !== greeting;
     gazeX = approach(gazeX, x);
     gazeY = approach(gazeY, y);
     hello = approach(hello, greeting);
@@ -603,10 +618,14 @@ export function installDevices(scene: Object3D, room: HTMLElement) {
     bit.eyes.scale.y = 1 - 0.95 * Math.sin(hello * Math.PI);
     const animating = t !== target || gazeX !== x || gazeY !== y || hello !== greeting;
     last = animating ? now : 0;
-    const shadows = oldPose !== pose || before !== t;
+    const shadows = oldPose !== pose || before !== t || lightChanged || headMoved;
     oldPose = pose;
     prevSize = unit;
     return { shadows, animating };
   }
-  return { updateDevices, grip: lamp.aimPoint };
+  return {
+    updateDevices, grip: lamp.aimPoint,
+    monitorScale: main.body.scale.x,
+    screenHeight: main.display.getWorldPosition(new Vector3()).y
+  };
 }

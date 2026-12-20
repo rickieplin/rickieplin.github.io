@@ -1,4 +1,6 @@
 ---
+relatedNote: freedom-to-keep-building
+illustration: studio
 title: "OpenYak"
 summary: "A desktop workspace for working with AI agents, keeping conversations, files, and activity in view."
 role: "Contributor · architecture and interaction"
