@@ -121,7 +121,7 @@
   .room { translate: -50% -32.3%; }
 }
 @media (max-width: 75rem) and (max-height: 41rem) {
-  .room { width: max(100%, 69rem); translate: -50% -32.3%; }
+  .room { width: max(100%, min(280vw, 69rem)); translate: -50% -32.3%; }
 }
 @media (max-aspect-ratio: 7/10), (max-width: 40rem) and (orientation: portrait) {
   .room { width: min(280vw, 190svh); translate: -50% -45%; }
@@ -142,4 +142,10 @@
     width: min(284vw, 365svh);
     translate: -50% -32.3%;
   }
+}
+
+/* Start and Paper desk already provide both shortcuts on compact screens. */
+.studio:has(.zoom[aria-pressed=true]) .explore { display: none; }
+@media (max-height: 28rem), (min-aspect-ratio: 5/2) {
+  .explore { display: none; }
 }
