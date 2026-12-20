@@ -1,8 +1,9 @@
+import { installDevices, lampDragPoint, printKeys } from './devices.ts';
 import {
   DoubleSide, CatmullRomCurve3, TubeGeometry, Vector3, MeshBasicMaterial, AmbientLight, Float32BufferAttribute, BoxGeometry, CanvasTexture, CylinderGeometry, DirectionalLight,
   EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh,
   MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, PointLight, Scene, SRGBColorSpace,
-  TorusGeometry, WebGLRenderer, type BufferGeometry, type Object3D,
+  TorusGeometry, Vector2, WebGLRenderer, type BufferGeometry, type Object3D,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -106,47 +107,67 @@ function ship(scene: Scene, art: HTMLImageElement) {
   for(let i=-10;i<=10;i++) box(model,cream,i*11,79,30,1,13,1);
 }
 
+export function peripherals(scene:Scene) {
+  // The switch plate sits proud of the case. The keys sink into it.
+  const keyboard = new Group();
+  scene.add(keyboard);
+  keyboard.position.set(-22,-174+62*Math.sin(.13),602);
+  keyboard.rotation.x=.13;
+  for(const x of [-142,98]) box(scene,ink,x,-166,557,25,16,30,3);
+  box(keyboard,ink,0,3,0,299,6,124,3);
+  box(keyboard,cream,0,11,0,301,16,125,4);
+
+  const coil = Array.from({length:201},(_,i)=>new Vector3(4+i*.56,11.5+8*Math.cos(i*.48),-105+8*Math.sin(i*.48)));
+  const cord=new Group();
+  scene.add(cord);
+  cord.position.set(-22,-174,602);
+  cable(cord,[new Vector3(0,26,-58),new Vector3(-4,12,-86),...coil,
+    new Vector3(146,6,-114),new Vector3(183,5,-188),new Vector3(144,7,-287),new Vector3(104,10,-318)],2.8,0xffbb70);
+  box(keyboard,ink,0,19.4,0,284,2.4,109,1);
+  const tops:Vector3[]=[];
+  for(let row=0;row<5;row++) for(let i=0;i<13;i++) {
+    if(row===4 && i>3 && i<9) continue;
+    const space = row===4 && i===3;
+    const accent = space || (i===12 && row>1) || (i===0 && row===0);
+    const x=space?-10.5:(i-6)*21 + [0,-3,1,4,0][row], z=(row-2)*21;
+    const cap = new RoundedBoxGeometry(space?123:18.2,9,16.5,2,1.55);
+    const p=cap.attributes.position;
+    for(let j=0;j<p.count;j++){
+      const v=(p.getY(j)+5.5)/11;
+      p.setX(j,p.getX(j)*(1-v*(space?.024:.15)));
+      p.setZ(j,p.getZ(j)*(1-v*.16));
+    }
+    cap.computeVertexNormals();
+    const y=24.9+(4-row)*.57;
+    solid(keyboard,cap,accent?0xf87a22:0xffe0a9,x,y,z,false);
+    tops.push(new Vector3(x,y+4.5,z));
+  }
+  box(scene,0xad471c,181,-169,598,48,10,76,5);
+  const mouse=box(scene,cream,181,-155,598,51,30,80,14);
+  mouse.material.roughness=.45;
+  box(scene,0x71422e,181,-140,585,1.6,1.4,24,.5);
+  cable(scene,[new Vector3(181,-149,559),new Vector3(176,-158,515),new Vector3(164,-170,475),new Vector3(83,-166,283)],2.3,cream);
+  box(scene,brass,181,-141,578,6,6,14,2);
+  return {keyboard,tops};
+}
+
 function desktop(scene: Scene, art: HTMLImageElement, timber: HTMLImageElement) {
   contact(scene,350,393,188,161);
   contact(scene,497,120,367,189);
   contact(scene,178,600,106,140);
   contact(scene,-21,603,501,211);
-  contact(scene,-315,509,311,214);
-  contact(scene,-360,638,121,58);
-  contact(scene,-505,408,201,114);
+  contact(scene,-360,519,316,231);
+  contact(scene,-223,638,130,94);
+  contact(scene,-216,653,68,47);
+  contact(scene,-518,402,169,143);
   contact(scene,338,575,350,292);
   contact(scene,-626,518,151,127);
   box(scene,0x773921,0,-202,390,1672,54,780,7);
   surface(scene,0,-174,390,1672,780,c=>c.drawImage(timber,0,630,1254,622,0,0,1024,512)).rotation.x = -Math.PI/2;
   surface(scene,0,-200,780.5,1670,48,c=>c.drawImage(timber,0,1180,1254,70,0,0,1024,512));
-  // Each key casts its own short shadow on the sloping light side.
-  const keyboard = new Group();
-  scene.add(keyboard);
-  keyboard.position.set(-22,-174,602);
-  box(keyboard,ink,0,3,0,299,6,124,3);
-  box(keyboard,cream,0,11,0,301,16,125,4);
+  const {keyboard,tops} = peripherals(scene);
   surface(keyboard,0,11,62.6,294,12,c=>c.drawImage(art,522,837,515,16,0,0,1024,512));
-  const coil = Array.from({length:201},(_,i)=>new Vector3(4+i*.56,26+10*Math.cos(i*.48),-88+10*Math.sin(i*.48)));
-  cable(keyboard,[new Vector3(0,10,-60),new Vector3(-4,15,-85),...coil,
-    new Vector3(140,9,-101),new Vector3(194,5,-90),new Vector3(203,9,-45)],2.8,0xffbb70);
-  box(keyboard,ink,0,18,0,284,2,109);
-  for(let row=0;row<5;row++) for(let i=0;i<13;i++) {
-    if(row===4 && i>3 && i<9) continue;
-    const space = row===4 && i===3;
-    const accent = space || (i===12 && row>1) || (i===0 && row===0);
-    const x=space?-10:(i-6)*21, z=(row-2)*21;
-    box(keyboard,accent?0xc04713:0xb88054,x,23,z,space?123:18,9,18,1);
-    box(keyboard,accent?0xff8319:0xffe6b9,x,29,z,space?121:16,5,15,1.6);
-    if(!space) box(keyboard,0x926347,x-4,31.6,z-3,2+i%3,.3,1.4);
-  }
-  box(scene,0xb95723,181,-168,598,50,11,77,5);
-  box(scene,cream,181,-155,598,51,30,80,11);
-  box(scene,0xf89a3e,181,-166,600,50,5,80,2);
-  box(scene,0xfacc93,181,-140,586,2,1,23);
-  for(let i=0;i<3;i++) box(scene,0xfff6d3,193+i*1.5,-141-i,596+i*5,3,1,5,1);
-  box(scene,0xb57749,181,-140,586,1,1,30);
-  cable(scene,[new Vector3(181,-149,559),new Vector3(176,-158,515),new Vector3(164,-170,475),new Vector3(83,-171,317)],2.3,cream);
-  box(scene,brass,181,-142,578,6,5,14,2);
+  printKeys(keyboard,tops,13,'#643824');
   const book = new Group();
   scene.add(book);
   book.position.set(340,-174,583);
@@ -226,7 +247,7 @@ function studioDetails(scene: Scene, art: HTMLImageElement) {
   for(let j=0;j<3;j++){
     const disk=new Group();
     scene.add(disk);
-    disk.position.set(-179-j*28,-170+j*5,672-j*6);
+    disk.position.set(-276-j*24,-172+j*4.6,708-j*4);
     disk.rotation.y=.4-j*.33;
     box(disk,[0x144354,0xdb5725,ink][j],0,0,0,69,4,68);
     box(disk,cream,0,2,9,55,1,33);
@@ -319,14 +340,9 @@ function roomShell(scene: Scene, timber: HTMLImageElement, art: HTMLImageElement
     leaf.rotation.set(.3+i*.043,Math.PI/2-t,Math.sin(t)*.4);
     plant.add(leaf);
   }
-  // A deep enamel case behind the live HTML display.
-  box(scene,0x824127,0,62,211,629,418,94,25);
-  box(scene,0xf6bd76,0,62,240,604,392,35,16);
-  box(scene,0x99492b,0,-141,190,160,64,68,5);
-  box(scene,0xbd7640,0,-168,220,332,12,163,5);
 }
 
-// Only the camera and lights move. Bake solid faces and ink into two draws,
+// Batch static scenery before mounting the articulated devices,
 // leaving illustrated surfaces with their own textures.
 function batchScenery(scene: Scene) {
   scene.updateMatrixWorld();
@@ -334,7 +350,7 @@ function batchScenery(scene: Scene) {
   const strokes: BufferGeometry[] = [];
   const baked: Object3D[] = [];
   scene.traverse(node => {
-    if (node instanceof LineSegments && node.material === outline && (node.parent as Mesh).castShadow) {
+    if (node instanceof LineSegments && node.material === outline && (node.parent as Mesh).castShadow && !(node.parent as Mesh<BufferGeometry,MeshStandardMaterial>).material.map) {
       strokes.push(node.geometry.applyMatrix4(node.matrixWorld));
     } else if (node instanceof Mesh && !node.material.map && node.castShadow) {
       const geometry = node.geometry.index ? node.geometry.toNonIndexed() : node.geometry;
@@ -365,25 +381,26 @@ export function createHarbour(room: HTMLElement) {
   sun.castShadow=true;
   Object.assign(sun.shadow.camera,{left:-970,right:970,top:890,bottom:-890,near:10,far:2300});
   sun.shadow.mapSize.set(2048,2048);
-  sun.shadow.bias=-.0003;
+  sun.shadow.bias=-.00025;
+  sun.shadow.normalBias=.48;
   scene.add(sun);
   const rim = new PointLight(0xffaf5b,195000,935);
   rim.position.set(533,285,479);
   scene.add(rim);
-  const light = new PointLight(0xffbd61,0,815);
-  scene.add(light);
+
   const art = room.querySelector<HTMLImageElement>('.scene')!;
   const timber = room.querySelector<HTMLImageElement>('.timber')!;
   roomShell(scene,timber,art);
   desktop(scene,art,timber);
   studioDetails(scene,art);
   batchScenery(scene);
-  const camera = new PerspectiveCamera(40,1,4,5000);
+  const {updateDevices,grip}=installDevices(scene,room);
+  const camera = new PerspectiveCamera(40,1,18,3000);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden','true');
   room.querySelector('.interactive')!.before(canvas);
   let w=0,h=0;
-  return (focal:number, yaw:number, slide:number, advance:number, rise:number) => {
+  function draw(focal:number, yaw:number, slide:number, advance:number, rise:number) {
     if(w!==room.clientWidth || h!==room.clientHeight) {
       w=room.clientWidth;h=room.clientHeight;
       renderer.setSize(w,h);
@@ -393,8 +410,16 @@ export function createHarbour(room: HTMLElement) {
     camera.position.set(slide,rise,1304.16-advance);
     camera.rotation.y=-yaw;
     camera.updateProjectionMatrix();
-    light.position.set(Number(room.dataset.lampX || -412),61,402);
-    light.intensity=document.documentElement.classList.contains('night')?0:82000;
+    const state=updateDevices(focal/1304.16);
+    if(state.shadows) renderer.shadowMap.needsUpdate=true;
     renderer.render(scene,camera);
-  };
+    return state.animating;
+  }
+  function lampPoint(event: PointerEvent) {
+    const rect=canvas.getBoundingClientRect();
+    const x=2*(event.clientX-rect.left)/rect.width-1;
+    const y=1-2*(event.clientY-rect.top)/rect.height;
+    return lampDragPoint(camera,grip,new Vector2(x,y));
+  }
+  return {draw,lampPoint};
 }

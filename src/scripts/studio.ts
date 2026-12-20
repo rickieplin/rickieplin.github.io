@@ -20,11 +20,12 @@ let lastFocus: HTMLElement | null = null;
 const camera = createCamera(room, world, () => showGuide(false));
 
 function showGuide(open: boolean) {
+  if (guide.hidden === open) room.dispatchEvent(new Event('equipment'));
   guide.hidden = !open;
   for (const trigger of guides) trigger.setAttribute('aria-expanded', String(open));
 }
-for (const control of room.querySelectorAll<HTMLElement>('[hidden]:not(#guide, .selection a, .timber)')) control.hidden = false;
-const wake = initEquipment(world);
+for (const control of room.querySelectorAll<HTMLElement>('[hidden]:not(#guide, .selection a, img)')) control.hidden = false;
+const wake = initEquipment(world, camera.lampPoint);
 for (const trigger of guides) trigger.onclick = () => {
   guideTrigger = trigger;
   showGuide(guide.hidden);
@@ -38,7 +39,7 @@ window.addEventListener('pageshow', syncLamp);
 for (const lamp of lamps) lamp.onclick = () => {
   const night = document.documentElement.classList.toggle('night');
   syncLamp();
-  room.dispatchEvent(new Event("lighting"));
+  room.dispatchEvent(new Event('equipment'));
   try { sessionStorage.setItem('desk-light', night ? 'off' : 'on'); } catch { /* optional */ }
 };
 

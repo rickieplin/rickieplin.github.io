@@ -21,8 +21,8 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     // Both renderers use the same eye and focal length. The monitor face sits
     // one fifth of the way from the back wall to the viewer.
     const unit = width / 1672;
-    const yaw = render ? angle * .7 : angle;
-    const slide = render ? 450 * Math.sin(angle) : 0;
+    const yaw = render ? angle * .28 : angle;
+    const slide = render ? 980 * Math.sin(angle) : 0;
     const lean = render ? 115 * Math.abs(Math.sin(angle))
       : 836 * Math.abs(Math.sin(angle)) - 1304.16 * (1 - Math.cos(angle));
     const scale = render ? .8 : 1;
@@ -30,13 +30,13 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     const rise = height * .094 * scale * focus;
     const distant = !reading && focus < .1 && (angle > .28 || lookingOut);
     const view = `translate(-50%, -50%) perspective(${focal}px)
-      translateZ(${focal + advance * unit}px) rotateY(${yaw}rad)
-      translate3d(${-slide * unit}px,${rise}px,${-focal}px)`;
+      translateZ(${focal}px) rotateY(${yaw}rad)
+      translate3d(${-slide * unit}px,${rise}px,${advance * unit - focal}px)`;
     for(const layer of [world, backdrop]) {
       layer.style.transform = view;
       layer.classList.toggle('distant', distant);
     }
-    render?.(focal,yaw,slide,advance,rise / unit);
+    return render?.draw(focal,yaw,slide,advance,rise / unit);
   }
 
   function tick(time: number) {
@@ -49,9 +49,9 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     focus += (distance - focus) * speed;
     if (Math.abs(target - angle) < .0001) angle = target;
     if (Math.abs(distance - focus) < .001) focus = distance;
-    draw();
+    const moving = draw();
     frame = 0;
-    if (angle !== target || focus !== distance) frame = requestAnimationFrame(tick);
+    if (moving || angle !== target || focus !== distance) frame = requestAnimationFrame(tick);
     else previous = 0;
   }
   function animate() {
@@ -139,8 +139,8 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     if (drag || reading || focus > 0 || !(target instanceof HTMLElement) || !target.matches(':focus-visible')) return;
     const rect = target.getBoundingClientRect();
     if (rect.left >= 0 && rect.right <= room.clientWidth) return;
-    const object = target.closest<HTMLElement>('.spot, .monitor, .laptop, .robot, .lamp, .power');
-    if (object) turn(Math.atan((object.offsetLeft + object.offsetWidth / 2 - width * .5) / focal));
+    const distance = (rect.left + rect.right - room.clientWidth) / 2;
+    turn(bearing + Math.atan(distance / focal) * .83);
   });
   for (const button of room.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
     button.onclick = () => {
@@ -152,9 +152,9 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   focus = Number(reading);
   measure();
   new ResizeObserver(measure).observe(room);
-  room.addEventListener('lighting', animate);
+  room.addEventListener('equipment', animate);
   // A failed import or unavailable WebGL must leave the illustrated room usable.
-  const artwork = [...room.querySelectorAll<HTMLImageElement>('.scene, .timber')];
+  const artwork = [...room.querySelectorAll<HTMLImageElement>('.scene, .timber, .enamel')];
   Promise.all([import('./harbour'), ...artwork.map(image => image.decode())]).then(([{createHarbour}]) => {
     render = createHarbour(room);
     room.classList.add('spatial');
@@ -165,7 +165,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
       canvas.remove();
       draw();
     });
-    draw();
+    if (draw()) animate();
   }).catch(() => {
     render = undefined;
     room.classList.remove('spatial');
@@ -173,6 +173,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     draw();
   });
   return {
+    lampPoint: (event: PointerEvent) => render?.lampPoint(event),
     center: () => turn(0),
     step: (direction: number) => turn(bearing + direction * .055),
     focus: (active: boolean) => {
