@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941">
+ <defs>
+  <linearGradient id="ivory" x2=".4" y2="1">
+   <stop stop-color="#fff6c8"/><stop offset=".36" stop-color="#ffdf9e"/><stop offset=".85" stop-color="#edb678"/><stop offset="1" stop-color="#cd8453"/>
+  </linearGradient>
+  <linearGradient id="foot">
+   <stop stop-color="#81462f"/><stop offset=".08" stop-color="#ffc781"/><stop offset=".56" stop-color="#dda06a"/><stop offset=".9" stop-color="#8a4935"/><stop offset="1" stop-color="#d98b50"/>
+  </linearGradient>
+  <pattern id="grille" width="9" height="16" patternUnits="userSpaceOnUse">
+   <path stroke="#ffdf9d" stroke-width="5" d="M5 2v14"/><path stroke="#3d2925" stroke-width="5" d="M4 0v14"/>
+  </pattern>
+  <pattern id="speck" width="69" height="44" patternUnits="userSpaceOnUse">
+   <path stroke="#653d2d" opacity=".36" d="M6 3l2 1m33 24h3M18 36h1M52 12l-2 2"/><path stroke="#fff9ba" d="M12 6l1 1m24 10h1M21 41h4"/>
+  </pattern>
+ </defs>
+ <ellipse cx="832" cy="681" rx="325" ry="25" fill="#35152a" opacity=".54"/>
+ <g stroke="#321f23" stroke-linejoin="round" stroke-width="4">
+  <path fill="url(#foot)" d="M620 676l25-25h362l39 26v13l-10 5H627l-7-5z"/>
+  <path fill="url(#ivory)" d="M621 676l42-28h339l43 28z"/>
+  <path fill="url(#foot)" d="M739 610h192l14 53q-103 12-217 0z"/>
+  <rect x="454" y="144" width="764" height="499" rx="38" fill="#7a4233"/>
+  <rect x="461" y="149" width="750" height="483" rx="31" fill="url(#ivory)"/>
+  <rect x="461" y="149" width="750" height="483" rx="31" fill="url(#speck)" stroke="none"/>
+  <path fill="none" stroke="#fffbd6" d="M466 588V181q0-27 27-27h686q25 0 26 26M484 628h455"/>
+  <rect x="484" y="179" width="704" height="407" rx="17" fill="#ffdfa2" stroke="#ffe4a3"/>
+  <rect x="484" y="177" width="704" height="406" rx="16" fill="#86533b"/>
+  <rect x="494" y="189" width="684" height="386" rx="8" fill="#151d26"/>
+  <path fill="#de5122" d="M495 615l12-19 13 19zm19 0 10-16 12 16z" stroke-width="2"/>
+  <rect x="548" y="597" width="144" height="16" fill="url(#grille)" stroke="none"/>
+  <rect x="961" y="597" width="99" height="16" fill="url(#grille)" stroke="none"/>
+  <path stroke="#653e2a" stroke-width="2" d="M465 590h742M762 632h144"/>
+  <path stroke="#fff0b3" stroke-width="2" d="M466 592h738M489 178h628"/>
+  <rect x="799" y="157" width="74" height="11" rx="5" fill="#405053" stroke-width="2"/>
+  <circle cx="836" cy="162" r="4" fill="#98dbde" stroke-width="2"/>
+ </g>
+</svg>

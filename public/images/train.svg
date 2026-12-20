@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 32">
+ <defs>
+  <pattern id="coach" patternUnits="userSpaceOnUse" width="74" height="32">
+   <rect x="5" y="24" width="64" height="7" rx="3" fill="#171d32"/>
+   <rect x="1" y="5" width="72" height="22" rx="4" fill="#c34122" stroke="#3a2333" stroke-width="2"/>
+   <path stroke="#fdb763" stroke-width="10" d="M2 14h70"/>
+   <path stroke="#252d43" stroke-width="8" stroke-dasharray="8 3" d="M6 14h64"/>
+   <path stroke="#ffdb80" stroke-width="5" stroke-dasharray="6 5" d="M7 14h64"/>
+   <path stroke="#ffc55c" stroke-width="2" d="M3 22h68"/>
+   <rect x="46" y="8" width="11" height="18" fill="#932725" stroke="#4d2830"/>
+   <rect x="48" y="10" width="7" height="8" fill="#273045"/>
+   <path stroke="#34324a" stroke-width="4" d="M5 4h64"/>
+   <path stroke="#a6bcc9" stroke-width="2" d="M8 3h60"/>
+  </pattern>
+ </defs>
+ <path fill="url(#coach)" d="M0 0h222v32H0z"/>
+ <path fill="#222e47" d="M1 10h10v8H1z"/>
+ <circle cx="3" cy="22" r="2" fill="#ffffba"/>
+</svg>

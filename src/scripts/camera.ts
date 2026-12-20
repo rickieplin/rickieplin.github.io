@@ -21,6 +21,8 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     const edge = .5;
     const inset = edge * width * Math.abs(Math.sin(angle)) - focal * (1 - Math.cos(angle));
     const forward = Math.max(0, inset) + focus * focal * (1 - 1 / zoom);
+    world.style.setProperty('--shift', motion.matches ? '0px' : (-Math.sin(angle) * width * .035) + 'px');
+    world.classList.toggle('distant', !reading && focus < .1 && (angle > .28 || lookingOut));
     world.style.transform = `translate(-50%, -50%) perspective(${focal}px)
       translateZ(${focal + forward}px) rotateY(${angle}rad) translateZ(${-focal}px)
       translateY(${height * .094 * focus}px)`;
@@ -48,22 +50,47 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     width = world.offsetWidth;
     height = world.offsetHeight;
     focal = width * .78;
+    world.style.setProperty('--lens', width * .72 + 'px');
     zoom = Math.max(room.clientWidth * 2.45, room.clientHeight * 4.34) / width;
     draw();
   }
   function turn(next: number) {
+    resetGaze();
     bearing = Math.max(-limit, Math.min(limit, next));
     hint.hidden = true;
     onDrag();
     animate();
   }
 
+  // Hold gaze briefly before refocusing so passing over the glass has no effect.
+  let lookingOut = false;
+  let dwell = 0;
+  function resetGaze() {
+    clearTimeout(dwell);
+    dwell = 0;
+    lookingOut = false;
+    animate();
+  }
+  world.addEventListener('pointermove', event => {
+    const windowArea = (event.target as Element).closest('.lighthouse, .train, .scene');
+    const rect = world.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    if (!windowArea || event.buttons || x < .24 || x > .96 || y < .1 || y > .51) {
+      if (dwell) resetGaze();
+    } else if (!dwell) {
+      dwell = window.setTimeout(() => { lookingOut = true; animate(); }, 260);
+    }
+  });
+  world.addEventListener('pointerleave', resetGaze);
+  world.addEventListener('focusin', resetGaze);
+
   let drag: {id: number; x: number; active: boolean} | undefined;
   let suppressClick = false;
   world.addEventListener('dragstart', event => event.preventDefault());
   room.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || reading) return;
-    if ((event.target as Element).closest('.views, .tools, #guide')) return;
+    if ((event.target as Element).closest('.views, .tools, #guide, .lamp')) return;
     suppressClick = false;
     drag = {id: event.pointerId, x: event.clientX, active: false};
     // Capture to the original element so taps still activate links.
@@ -88,7 +115,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
   room.addEventListener('pointercancel', release);
   room.addEventListener('lostpointercapture', release);
   room.addEventListener('click', event => {
-    if (event.detail && suppressClick && !(event.target as Element).closest('.views, .tools, #guide')) {
+    if (event.detail && suppressClick && !(event.target as Element).closest('.views, .tools, #guide, .lamp')) {
       event.stopImmediatePropagation();
       event.preventDefault();
     }
@@ -100,7 +127,7 @@ export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () =
     if (drag || reading || focus > 0 || !(target instanceof HTMLElement) || !target.matches(':focus-visible')) return;
     const rect = target.getBoundingClientRect();
     if (rect.left >= 0 && rect.right <= room.clientWidth) return;
-    const object = target.closest<HTMLElement>('.spot, .monitor');
+    const object = target.closest<HTMLElement>('.spot, .monitor, .laptop, .robot, .lamp, .power');
     if (object) turn(Math.atan((object.offsetLeft + object.offsetWidth / 2 - width * .5) / focal));
   });
   for (const button of room.querySelectorAll<HTMLButtonElement>('[data-turn]')) {

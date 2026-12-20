@@ -1,3 +1,4 @@
+import { initEquipment } from './equipment';
 import { createCamera } from './camera';
 import { initDesk } from './desk';
 
@@ -22,7 +23,8 @@ function showGuide(open: boolean) {
   guide.hidden = !open;
   for (const trigger of guides) trigger.setAttribute('aria-expanded', String(open));
 }
-for (const control of room.querySelectorAll<HTMLElement>('[hidden]:not(#guide)')) control.hidden = false;
+for (const control of room.querySelectorAll<HTMLElement>('[hidden]:not(#guide, .selection a)')) control.hidden = false;
+const wake = initEquipment(world);
 for (const trigger of guides) trigger.onclick = () => {
   guideTrigger = trigger;
   showGuide(guide.hidden);
@@ -43,6 +45,7 @@ for (const play of room.querySelectorAll<HTMLButtonElement>('[data-play]')) {
   play.onclick = () => {
     showGuide(false);
     document.body.classList.add('playing');
+    wake();
     game.showModal();
     camera.focus(true);
   };
@@ -72,6 +75,7 @@ function mount(url: URL) {
   if (url.hash) document.getElementById(url.hash.slice(1))?.scrollIntoView({block: 'start'});
 }
 function display(reading: boolean) {
+  if (reading) wake();
   reader.inert = !reading;
   room.inert = reading;
   document.body.classList.toggle('reading', reading);

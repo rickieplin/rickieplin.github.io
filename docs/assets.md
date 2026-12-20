@@ -13,5 +13,5 @@ Image generation prompts and private editorial source mapping are kept outside t
 
 ## Studio homepage
 
-- `studio.webp` is a WebP conversion of an AI-generated illustration of a fictional coastal railway cabin. The second edition keeps the harbour, lamp, notebook and train, with an updated laptop, flat monitor and desk robot. It does not depict Rickie’s actual workspace.
+- `studio.webp` is a WebP conversion of an AI-generated illustration of a fictional coastal railway cabin. The background contains the harbour, wall and desk. The monitor, folding laptop, articulated lamp, robot and train are separate original vector and CSS drawings. It does not depict Rickie’s actual workspace.
 - `dusk.svg` and the desktop icons are original vector drawings. The camera controls use Phosphor. Pixelify Sans is bundled locally via Fontsource (OFL).

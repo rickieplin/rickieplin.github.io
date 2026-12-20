@@ -1,0 +1,45 @@
+<div class="laptop">
+  <div class="keys" aria-hidden="true">
+    {Array.from({length: 40}, () => <i></i>)}
+  </div>
+  <div class="lid">
+    <div class="projects">
+      <div class="selection" aria-live="polite">
+        <a href="/work/openyak/">↗ OpenYak</a>
+        <a href="/work/doxmind/" hidden>↗ doXmind</a>
+      </div>
+      <button hidden class="next" aria-label="Switch project">◀ 1 / 2 ▶</button>
+    </div>
+    <div class="cover"></div>
+  </div>
+  <button class="hinge" hidden aria-label="Fold laptop" aria-expanded="true" title="Fold laptop"></button>
+</div>
+<button class="robot" hidden aria-label="Meet the robot" aria-expanded="false" aria-controls="guide">
+  <svg viewBox="0 0 160 180" aria-hidden="true" stroke="#2a1b22" stroke-width="4" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="shell" x2=".3" y2="1">
+        <stop stop-color="#ffffd1"/><stop offset=".6" stop-color="#ffd38b"/><stop offset=".62" stop-color="#c57944"/><stop offset="1" stop-color="#824331"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="77" cy="164" rx="72" ry="12" fill="#30192a" opacity=".66"/>
+    <g fill="url(#shell)">
+      <rect x="30" y="138" width="38" height="28" rx="13"/>
+      <rect x="79" y="138" width="38" height="28" rx="13"/>
+      <rect x="39" y="89" width="70" height="62" rx="26"/>
+      <rect x="17" y="105" width="22" height="37" rx="11" transform="rotate(18 28 115)"/>
+      <g class="hand"><rect x="109" y="105" width="22" height="37" rx="11" transform="rotate(-24 120 115)"/></g>
+      <circle cx="73" cy="123" r="10" fill="#ff6327"/>
+      <g class="head">
+        <path d="M75 34V10"/><circle cx="75" cy="11" r="8" fill="#ff5a21"/>
+        <rect x="7" y="49" width="134" height="40" rx="16" fill="#ea4c10"/>
+        <rect x="16" y="26" width="116" height="81" rx="33"/>
+        <rect x="28" y="39" width="93" height="57" rx="23" fill="#132934"/>
+        <path fill="#4b6373" stroke="none" d="M34 67Q34 42 57 44h40z"/>
+        <g class="eyes" stroke="#8effef" stroke-width="10" stroke-linecap="round">
+          <path d="M56 60v12m37-12v12"/>
+          <path stroke-width="4" fill="none" d="M68 77q6 7 13 0"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</button>

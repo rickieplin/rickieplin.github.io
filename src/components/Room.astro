@@ -1,4 +1,7 @@
 ---
+import Lamp from './Lamp.astro';
+import Equipment from './Equipment.astro';
+import '../styles/equipment.css';
 import Icon from './Icon.astro';
 import { profile } from '../data/profile';
 const { studio } = Astro.props;
@@ -9,7 +12,12 @@ const Landmark = studio ? 'main' : 'div';
     <div class="side garden" aria-hidden="true"></div>
     <div class="side gallery" aria-hidden="true"><div></div></div>
     <img class="scene" src="/images/studio.webp" alt="" width="1672" height="941" fetchpriority="high" draggable="false" />
-    <div class="monitor">
+    <div class="horizon" aria-hidden="true"></div>
+    <Lamp />
+    <div class="terminal">
+      <img src="/images/terminal.svg" alt="" draggable="false" />
+      <button class="power" hidden aria-label="Monitor power" aria-pressed="true" title="Monitor power">⏻</button>
+      <div class="monitor">
         <header>
           <h1>{profile.name}</h1>
           <p>Software Developer</p>
@@ -56,11 +64,10 @@ const Landmark = studio ? 'main' : 'div';
           <time>Local time</time>
         </footer>
     </div>
-    <a class="spot laptop" href="/work/"><span>Projects</span></a>
+    </div>
+    <Equipment />
     <a class="spot notebook" href="/work/doxmind/"><span>doXmind</span></a>
     <a class="spot coffee" href="/notes/the-things-we-cant-price/"><span>Coffee break</span></a>
-    <button class="spot lamp" hidden aria-label="Desk lamp" aria-pressed="true"><span>Desk lamp</span></button>
-    <button class="spot robot" hidden aria-label="Meet the robot" aria-expanded="false" aria-controls="guide"><span>Say hello</span></button>
     <div class="wall-items">
       <a class="spot cards" href="/desk/"><span>Paper desk</span></a>
       <a class="spot plan" href="/work/openyak/"><span>OpenYak</span></a>
@@ -68,7 +75,7 @@ const Landmark = studio ? 'main' : 'div';
       <a class="spot landscape" href="/notes/freedom-to-keep-building/"><span>Open tools</span></a>
     </div>
     <div class="shelf-items">
-      <button class="spot train" hidden data-play><span>Play Harbour Line</span></button>
+      <button class="spot train" hidden data-play><i aria-hidden="true"></i><span>Play Harbour Line</span></button>
       <button class="spot ship" hidden data-play><span>Route cargo</span></button>
       <a class="spot books" href="/notes/"><span>Read notes</span></a>
       <a class="spot lighthouse" href="/about/"><span>About me</span></a>

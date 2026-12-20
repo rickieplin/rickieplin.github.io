@@ -1,0 +1,171 @@
+/* The window openings share the painting's coordinate system. Keep the
+   mullions and the whole working surface outside the focus mask. */
+.horizon, .fixture, .terminal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.horizon {
+  background: url('/images/studio.webp') center / 100% 100%;
+  clip-path: polygon(
+    24% 24%, 28% 23%, 28% 12%, 31% 12%, 33% 16%, 34% 11%, 39% 11%, 39% 51%,
+    41% 51%, 41% 11%, 59% 11%, 59% 51%,
+    68% 51%, 68% 11%, 71% 11%, 72% 17%, 77% 17%, 78% 11%,
+    94% 11%, 94% 24%, 92% 31%, 92% 38%, 96% 38%, 96% 42%, 88% 48%, 88% 51%, 24% 51%);
+  filter: blur(1.25px);
+  transition: opacity .45s;
+}
+.world.distant .horizon { opacity: 0; }
+.world.distant:not(:has(.terminal :focus-visible, .terminal :hover)) .terminal { filter: blur(.85px); }
+.terminal {
+  translate: var(--shift,0px);
+  transition: filter .35s;
+  img { width: 100%; height: 100%; }
+  .monitor { pointer-events: auto; }
+}
+.room .power {
+  position: absolute;
+  inset: 62.3% 30.2% 33.5% 66.3%;
+  pointer-events: auto;
+  border-radius: 22%;
+  border: 2px solid #482528;
+  background: linear-gradient(#ffa52a,#ed5713);
+  box-shadow: inset 0 2px #ffda6e, 0 3px #883b20;
+  font: bold clamp(12px,1.25vw,30px) sans-serif;
+  color: #482528;
+  &::before {
+    content: '';
+    position: absolute;
+    right: 130%;
+    top: 34%;
+    width: 27%;
+    aspect-ratio: 1.5;
+    border: 2px solid #593221;
+    border-radius: 4px;
+    background: #97ffb7;
+    box-shadow: 0 0 9px #a2ffbf;
+  }
+  &[aria-pressed=false] { translate: 0 2px; box-shadow: inset 1px 2px #863818; }
+  &[aria-pressed=false]::before { background: #382329; box-shadow: none; }
+}
+.terminal .monitor[inert] {
+  background: linear-gradient(151deg,#253949 30%,#162433 30%,#0c1420 85%,#17222c 85%);
+  > * { visibility: hidden; }
+}
+.fixture {
+  translate: calc(var(--shift,0px) * .6);
+  svg { width: 100%; height: 100%; }
+}
+.room .lamp {
+  position: absolute;
+  left: 13.7%;
+  top: 38.15%;
+  width: 10%;
+  height: 15%;
+  translate: -40% -33%;
+  rotate: -24deg;
+  cursor: move;
+  touch-action: none;
+  pointer-events: auto;
+}
+.glow { transition: opacity .25s; }
+.night .glow { opacity: 0; }
+.laptop {
+  position: absolute;
+  inset: 54% 70.8% 23% 12.7%;
+  translate: calc(var(--shift,0px) * 1.7);
+  rotate: -6deg;
+  container-type: inline-size;
+  perspective: var(--lens, 850px);
+  perspective-origin: 50% 45%;
+  --plastic: linear-gradient(140deg,#ffe9a8,#edbb79 65%,#bf7344);
+}
+.keys, .projects, .cover {
+  position: absolute;
+  inset: 0;
+  background: var(--plastic);
+  border: 3px solid #38232a;
+  border-radius: 5cqi;
+  box-shadow: inset 1px 2px #fff5bc, inset -2px -4px #a15635;
+}
+.keys {
+  top: 100%;
+  bottom: -100%;
+  transform-origin: top;
+  transform: rotateX(76deg);
+  display: grid;
+  padding: 5% 6% 18%;
+  gap: 2%;
+  grid-template-columns: repeat(10,1fr);
+  box-shadow: 0 9cqi #824831,0 11cqi #341e21,0 14cqi 5cqi #391a22aa;
+  i { border-radius: 19%; background: #53322a; box-shadow: inset 1px 3px #ffe2aa,0 4px #2e2022; }
+  i:last-child { background: #ef6125; }
+}
+.lid {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: bottom;
+  transform: rotateX(-2deg);
+}
+.cover, .projects { backface-visibility: hidden; }
+.cover { transform: rotateX(180deg); }
+.projects {
+  display: grid;
+  grid-template-rows: 1fr 34%;
+  padding: 7% 6% 10%;
+  text-align: center;
+  font: bold 11cqi var(--pixel);
+  a { display: grid; height: 100%; align-items: center; background: #193848; color: #affad5; border: 3px solid #392527; }
+  .next { font-size: 8cqi; color: #ffe2a3; background: #255869; border: 2px solid #37252a; }
+}
+.room .hinge {
+  position: absolute;
+  left: 26%;
+  width: 48%;
+  bottom: -10%;
+  height: 23%;
+  background: linear-gradient(transparent 23%,#40262b 23% 30%,#ff9e36 30%,#d64814 60%,#40262b 60% 68%,transparent 68%);
+  &::after { content: '•••'; color: #51271e; }
+}
+.folded .lid { transform: rotateX(-104deg); }
+.folded .hinge { bottom: -43%; }
+.room .robot {
+  position: absolute;
+  inset: 71% 86% 10% 4.5%;
+  padding: 0;
+  translate: calc(var(--shift,0px) * 2.6);
+  svg { width: 100%; height: 100%; overflow: visible; }
+  .head { transform-origin: 75px 95px; }
+  .hand { transform-origin: 117px 113px; }
+  &[aria-expanded=true] .hand { rotate: -110deg; }
+  &[aria-expanded=true] .head { rotate: 10deg; }
+}
+.room .train {
+  inset: 35.8% 6% 59.7% 82%;
+  rotate: -7deg;
+  i {
+    position: absolute;
+    inset: 0;
+    background: url('/images/train.svg') center bottom / 100% auto no-repeat;
+    filter: blur(1.25px);
+    transition: filter .45s;
+  }
+  span { position: relative; }
+}
+.distant .train i, .train:focus-visible i { filter: none; }
+/* The lamp head can swing in front of the wall drawings. */
+.fixture { z-index: 1; }
+.terminal, .laptop, .room .robot { z-index: 2; }
+.laptop.folded { pointer-events: none; }
+.folded .hinge { pointer-events: auto; }
+.room .power::after { content: ''; position: absolute; inset: -25%; }
+@media (prefers-reduced-motion: no-preference) {
+  .lid { transition: transform .55s ease-in-out; }
+  .hand, .head, .eyes { transition: rotate .25s, translate .15s; }
+  .robot[aria-expanded=true] .hand { animation: wave .42s alternate 3; }
+}
+@keyframes wave { from { rotate: -94deg; } to { rotate: -145deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .horizon, .terminal, .glow, .room .train i { transition: none; }
+}

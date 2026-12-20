@@ -22,7 +22,6 @@
   transform: translate(-50%, -50%);
 }
 .scene { width: 100%; height: 100%; }
-.night .scene { filter: brightness(.55) saturate(.8) hue-rotate(10deg); }
 .monitor {
   position: absolute;
   inset: 20.78% 29.93% 39.57% 29.9%;
@@ -95,16 +94,12 @@
   &:hover span, &:focus-visible span { opacity: 1; }
   &:active span { translate: 0 2px; }
 }
-.laptop { inset: 55% 71% 23% 14%; }
-.robot { inset: 73% 80% 12% 12%; }
-.lamp { inset: 32% 78% 49% 11%; }
 .notebook { inset: 76% 2% 6% 73%; }
 .coffee { inset: 65% 24% 22% 68%; }
 .cards { inset: 23% 88% 60% 1%; }
 .plan { inset: 10% 82% 77% 13%; }
 .diagram { inset: 5% 88% 73% 1%; }
 .landscape { inset: 24% 82% 69% 13%; }
-.train { inset: 34% 5% 57% 80%; }
 .ship { inset: 54% 7% 27% 76%; }
 .books { inset: 55% 3% 26% 93%; }
 .lighthouse { inset: 24% 19% 65% 76%; }
@@ -187,7 +182,7 @@ body.playing .room { pointer-events: none; }
     span {
       width: 2.35rem;
       aspect-ratio: 1;
-      background: url('/images/studio.webp') 13.4% 80.8% / 1110% auto;
+      background: radial-gradient(ellipse 8% 18% at 33% 50%,cyan 80%,transparent), radial-gradient(ellipse 8% 18% at 67% 50%,cyan 80%,transparent), #183948; border: 4px solid wheat;
       border-radius: 50%;
     }
   }
@@ -243,7 +238,6 @@ body.playing .room { pointer-events: none; }
     box-shadow: inset 0 0 0 1.7vw #f8deb3, .65vw .75vw 1vw #704c2a55;
   }
 }
-.night .side { filter: brightness(.55); }
 @media (max-width: 48rem) {
   .views { left: 50%; translate: -50%; }
   .drag-tip { bottom: calc(5dvh + 3.6rem); }
