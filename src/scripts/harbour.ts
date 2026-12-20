@@ -1,7 +1,7 @@
 import { ivy, windChime } from './breeze.ts';
 import { interior } from './interior.ts';
 import { illustration } from './ink.ts';
-import { installDevices, lampDragPoint, printKeys } from './devices.ts';
+import { attach, installDevices, lampDragPoint, printKeys } from './devices.ts';
 import {
   DoubleSide, CatmullRomCurve3, TubeGeometry, Vector3, MeshBasicMaterial, HemisphereLight, PCFShadowMap, Float32BufferAttribute, BoxGeometry, CanvasTexture, CylinderGeometry, DirectionalLight,
   EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh,
@@ -108,6 +108,7 @@ function ship(scene: Scene, art: HTMLImageElement) {
   box(model,0xe64d24,111,169,0,18,9,2);
   box(model,cream,0,85,30,221,2,2);
   for(let i=-10;i<=10;i++) box(model,cream,i*11,79,30,1,13,1);
+  return model;
 }
 
 export function peripherals(scene:Scene) {
@@ -205,7 +206,14 @@ function desktop(scene: Scene, art: HTMLImageElement, workshop: HTMLImageElement
   solid(mug,new CylinderGeometry(39,39,2,32),cream,0,87,0);
   solid(mug,new CylinderGeometry(35,35,2,32),0x48201b,0,88,0);
   solid(mug,new TorusGeometry(24,6,10,32),0x283c54,39,47,0,false);
-  ship(scene,art);
+  // Anchor the two overlapping targets above their bases, on the mug and
+  // the container deck. The ship turns away from us while the cup faces us.
+  const cup = new Group(), cargo = new Group();
+  cup.position.set(9,43,6);
+  cargo.position.set(0,103,5);
+  mug.add(cup);
+  ship(scene,art).add(cargo);
+  return { cup, cargo };
 }
 
 function studioDetails(scene: Scene, art: HTMLImageElement) {
@@ -389,7 +397,9 @@ export function createHarbour(room: HTMLElement) {
   const timber = room.querySelector<HTMLImageElement>('.timber')!;
   const set = interior(scene,room);
   shelves(scene,timber,art);
-  desktop(scene,art,room.querySelector<HTMLImageElement>('.workshop')!);
+  const { cup, cargo } = desktop(scene,art,room.querySelector<HTMLImageElement>('.workshop')!);
+  const coffeeTarget = attach(room, '.coffee', 104, 94);
+  const shipTarget = attach(room, '.ship', 268, 134);
   studioDetails(scene,art);
   batchScenery(scene);
   ivy(scene,timber);
@@ -405,6 +415,8 @@ export function createHarbour(room: HTMLElement) {
     if(w!==room.clientWidth || h!==room.clientHeight) {
       w=room.clientWidth;h=room.clientHeight;
       renderer.setSize(w,h);
+      coffeeTarget(cup, focal / 1304.16);
+      shipTarget(cargo, focal / 1304.16);
     }
     camera.aspect=w/h;
     camera.fov=360/Math.PI*Math.atan(h/(2*focal));

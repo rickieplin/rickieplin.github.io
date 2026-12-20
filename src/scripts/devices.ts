@@ -468,7 +468,8 @@ function articulatedLamp(parent: Object3D, art: HTMLImageElement) {
   light.shadow.normalBias = 0.45;
   light.shadow.bias = -0.00035;
   light.shadow.radius = 3;
-  const aimPoint = group(shade, 0, -13, 0);
+  // Center the grip on the flared shade, leaving the print above it reachable.
+  const aimPoint = group(shade, 0, -26, 0);
   const direct = (arm: Group, a: Vector3, b: Vector3) => {
     arm.position.copy(a);
     arm.rotation.z = Math.atan2(a.x - b.x, b.y - a.y);
@@ -519,7 +520,7 @@ export function installDevices(scene: Object3D, room: HTMLElement) {
   const bit = companion(scene, paint(sketch, 261, 720, 70, 20, '#ffe6c2'));
   const screen = attach(room, '.projects', 184, 106);
   const hinge = attach(room, '.hinge', 100, 26);
-  const lampControl = attach(room, '.lamp', 116, 108);
+  const lampControl = attach(room, '.lamp', 122, 96);
   const robotControl = attach(room, '.robot', 82, 90);
   const powerControl = attach(room, '.power', 36, 36);
   const desktop = attach(room, '.monitor', 670, 373);

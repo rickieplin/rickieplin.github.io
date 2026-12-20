@@ -11,6 +11,30 @@ async page => {
     await page.locator(path === '/' ? 'body.ready .room.spatial' : 'body.ready').waitFor({ state: 'attached' });
   };
   await open('/');
+  // Check real hit testing, including the lamp over a print and the cup
+  // in front of the ship. The same scene is projected at different angles.
+  for (const direction of [0, -1, 0, 1, 0]) {
+    await page.locator(`[data-turn="${direction}"]`).click();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+    for (const selector of ['.lamp', '.coffee', '.ship']) {
+      const target = page.locator(selector);
+      check(await target.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        const x = rect.x + rect.width / 2;
+        if (x < 0 || x >= innerWidth) return true;
+        return el.contains(document.elementFromPoint(x, rect.y + rect.height / 2));
+      }), selector + ' obstructed facing ' + direction);
+    }
+  }
+  check(await page.locator('.landscape').evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 4));
+  }), 'exposed wall print above lamp');
+  const lamp = page.locator('.lamp');
+  const light = await lamp.getAttribute('aria-pressed');
+  await lamp.click({ timeout: 3000 });
+  check(await lamp.getAttribute('aria-pressed') !== light, 'switch lamp');
+  await lamp.click({ timeout: 3000 });
   const bit = page.locator('.robot');
   await bit.click();
   check(await page.locator('#guide').isVisible(), 'click Bit');

@@ -187,18 +187,17 @@
   .backdrop, .train i { display: none; }
   .shelf-items { display: contents; }
 
-  .coffee, .ship {
-    transform-origin: var(--ox) var(--oy);
-    transform: translateZ(calc(var(--z) * var(--unit))) scale(calc(1 - var(--z) / 1304.16));
-  }
-  .ship { --z: 116; --ox: -111%; --oy: -4%; inset: 51% 8% 29% 73%; }
+  /* Keep the nearer silhouettes above the wall print and cargo ship for
+     hit testing even when the browser flattens the control wrappers. */
+  .lamp, .coffee { z-index: 1; }
+  .lamp { border-radius: 48% 48% 38% 38% / 67% 67% 28% 28%; }
+  .coffee { border-radius: 14% 32% 32% 14%; }
   .books {
     inset: 48% auto auto 79.9%;
     width: 22%;
     height: 15%;
     transform: translateZ(calc(226 * var(--unit))) rotateY(-90deg);
   }
-  .coffee { --z: 393; --ox: -300%; --oy: -100%; inset: 62% 18% 24% 75%; }
   .notebook {
     inset: 57.8% auto auto 63.9%;
     width: 12.8%;
@@ -240,7 +239,7 @@
     box-shadow: inset 0 0 .5rem #0007;
   }
   .fixture > svg { display: none; }
-  :is(.robot, .lamp, .power, .hinge, .projects, .monitor, .wall-items .spot, .train, .lighthouse, .bell) {
+  :is(.robot, .lamp, .power, .hinge, .projects, .monitor, .wall-items .spot, .train, .lighthouse, .bell, .coffee, .ship) {
     position: absolute;
     inset: 50% auto auto 50%;
     width: calc(var(--control-width) * var(--unit));
