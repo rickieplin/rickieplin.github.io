@@ -1,86 +1,99 @@
 :root {
-  --pixel: 'Pixelify Sans', monospace;
-  --raised: inset 2px 2px white, inset -2px -2px #55575c, inset 3px 3px #eaeaea, inset -3px -3px #999;
-  --chrome: #d7d6d2;
-  --bar: linear-gradient(90deg,#123678,#16788e);
-  --sheet: #fffcf0;
+  --paper: #fffef8;
+  --ink: #1d332c;
+  --accent: #22624d;
+  --muted: #54605b;
+  --line: #d2d9cf;
+  --sheet: #fffef9;
+  --chrome: #edf0e8;
+  --pixel: var(--sans);
+  --raised: inset 0 0 0 1px #294b4033;
 }
-body:is(.inner-page,.home-page) {
-  --ink: #112236;
-  --accent: #145587;
-  --serif: var(--pixel);
-  padding-block: min(4svh, 3rem);
-  background: #13283f;
-  &::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(#09192e38,#09192e38), url('/images/studio.webp') center / cover;
-  }
-  .site-shell {
-    position: relative;
-    width: min(94%, 64rem);
-    min-height: 92svh;
-    background: var(--sheet);
-    padding: 0 clamp(1rem, 4vw, 3.5rem);
-    border: 6px solid var(--chrome);
-    box-shadow: 0 0 0 1px #10172e, 8px 9px #10172e66;
-    overflow-wrap: anywhere;
-  }
-  &.home-page .site-shell { width: min(96%, 98rem); }
-  :is(h1,h2,h3) { font-weight: 700; letter-spacing: -.025em; }
-  h1, .detail-heading h1 { font-size: clamp(2rem, 4vw, 3.4rem); }
-  h2, .card-copy h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
-  h3, .about-slip li { font-size: 1.32rem; }
-  .page-intro { margin-bottom: 2rem; }
-  .detail-summary, .page-intro > p { font-size: 1.15rem; margin-top: 1rem; }
+#reader {
+  position: fixed;
+  inset: 0;
+  width: 92vw;
+  height: 89dvh;
+  margin: auto;
+  background: var(--sheet);
+  border-radius: .9rem;
+  box-shadow: 0 1rem 4rem #0f201946;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 5rem;
+  scrollbar-color: #a5b4aa transparent;
+  scrollbar-width: thin;
+}
+#reader[inert] { visibility: hidden; opacity: 0; pointer-events: none; }
+.site-shell {
+  --gutter: clamp(1.1rem,5vw,5rem);
+  padding: 0 var(--gutter);
+  max-width: none;
+  overflow-wrap: anywhere;
+  :is(.about-page,.index-page,.reading-page) { max-width: 66rem; }
+  :is(.detail-heading,.page-intro) h1 { font-size: clamp(2.5rem,5.1vw,4.5rem); }
+  .page-intro { margin-bottom: 2.5rem; }
   .about-layout { gap: 2rem; }
   .about-slip, .paper-card:not(.desk-card), .related-grid a {
     transform: none;
-    background: #edf4ee;
-    box-shadow: 3px 3px #bccac8;
-    border: 1px solid #779393;
-    border-radius: 0;
+    background: #f2f4eb;
+    box-shadow: none;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
     margin-top: 0;
   }
-  .paper-card:not(.desk-card):hover, .related-grid a:hover { box-shadow: 4px 4px #186477; }
+  .paper-card:not(.desk-card):hover, .related-grid a:hover { border-color: var(--accent); }
   .prose { color: var(--ink); line-height: 1.75; }
-  .button-primary { background: #15587a; border-radius: 0; }
+  .button-primary { background: var(--accent); border-radius: 3rem; }
   .desk-intro h1 span { white-space: normal; }
   .email-link { font-size: 1rem; }
   .site-footer { flex-wrap: wrap; }
+  .desk-aside { display: none; }
 }
 .window-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--chrome);
-  margin-inline: calc(-1 * clamp(1rem, 4vw, 3.5rem));
-  font: 700 1rem var(--pixel);
-  nav { display: flex; align-items: center; padding: .25rem; flex-wrap: wrap; }
-  nav a { padding: .5rem clamp(.35rem,1vw,1rem); }
-  nav a:first-child { box-shadow: var(--raised); margin-right: .25rem; }
-  nav :is(a[aria-current],a:hover) { color: white; background: #163e76; }
-  :focus-visible { outline: 2px dashed #d37516; outline-offset: -2px; }
-}
-.titlebar {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: .25rem .35rem .25rem .65rem;
-  background: var(--bar);
-  color: white;
-  font-size: 1.25rem;
-  strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  a { flex: 0 0 2rem; line-height: 2rem; text-align: center; box-shadow: var(--raised); color: var(--ink); background: var(--chrome); }
+  align-items: center;
+  padding: .6rem 1.25rem;
+  margin-inline: calc(-1 * var(--gutter));
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+  font-size: .95rem;
+  font-weight: 600;
+  nav { display: flex; flex-wrap: wrap; justify-content: center; }
+  a { padding: .6rem clamp(.5rem,1.1vw,1.2rem); display: flex; align-items: center; gap: .5em; border-radius: 2rem; }
+  a:hover { background: #dfe5d8; }
+  a[aria-current] { color: white; background: #294b40; }
+  .close { font-size: 1.15rem; padding: .55rem; background: #fffefa; }
 }
-html:has(.window-header) { scroll-padding-top: 7rem; }
-@media (max-width: 35rem) {
-  .window-header nav { font-size: .86rem; justify-content: space-between; }
-  .window-header nav a { padding-inline: .22rem; }
-  body:is(.inner-page,.home-page) .about-slip { padding: 1rem; }
+:where(#rail) {
+  width: min(36rem, 91vw);
+  max-height: 86dvh;
+  padding: 0;
+  color: var(--ink);
+  background: var(--sheet);
+  border: none;
+  border-radius: 1rem;
+  &::backdrop { background: #10282230; }
+  form { display: flex; justify-content: space-between; align-items: center; padding: .65rem 1rem; background: var(--chrome); }
+  button { border: 0; background: white; border-radius: .45rem; box-shadow: var(--raised); }
+  form button { width: 2.2rem; height: 2.2rem; font-size: 1.4rem; }
 }
-@media (max-height: 30rem) { .window-header { position: static; } }
-.night .scene, .night body:is(.inner-page,.home-page)::before {
-  filter: brightness(.48) saturate(.8) hue-rotate(14deg);
+@media (max-width: 42rem) {
+  #reader { width: 96vw; height: 93dvh; }
+  .window-header { padding: .45rem .4rem; font-size: .83rem; }
+  .window-header a { padding-inline: .45rem; }
+  .window-header .back-room { display: none; }
+  .site-shell .about-slip { padding: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ready #reader { transition: opacity .16s, visibility .16s, scale .2s; }
+  .ready #reader[inert] { scale: .97; }
+  .ready.reading #reader { transition-delay: .58s; }
+  .ready.reading .site-shell { animation: load-sheet .22s ease-out; }
+  .ready #rail[open] { animation: load-sheet .22s .6s backwards; }
+  @keyframes load-sheet { from { opacity: 0; transform: translateY(6px); } }
 }

@@ -1,6 +1,4 @@
-const desk = document.querySelector<HTMLElement>('[data-desk]');
-
-if (desk) {
+export function initDesk(desk: HTMLElement, signal: AbortSignal) {
   const cards = [...desk.querySelectorAll<HTMLElement>('[data-desk-card]')];
   const controls = desk.querySelector<HTMLElement>('[data-desk-controls]');
   const status = desk.querySelector<HTMLElement>('[data-desk-status]');
@@ -15,7 +13,7 @@ if (desk) {
   }
 
   function bounds(card: HTMLElement) {
-    const container = desk!.getBoundingClientRect();
+    const container = desk.getBoundingClientRect();
     const rect = card.getBoundingClientRect();
     const origin = positions.get(card) || { x: 0, y: 0 };
     return {
@@ -35,7 +33,7 @@ if (desk) {
   }
 
   function syncMode() {
-    desk!.classList.toggle('is-interactive', enabled.matches);
+    desk.classList.toggle('is-interactive', enabled.matches);
     if (controls) controls.hidden = !enabled.matches;
     cards.forEach((card) => {
       const handle = card.querySelector<HTMLButtonElement>('[data-drag-handle]');
@@ -116,7 +114,7 @@ if (desk) {
     reset();
     if (status) status.textContent = 'All cards returned to their original positions.';
   });
-  enabled.addEventListener('change', syncMode);
-  window.addEventListener('resize', reset, { passive: true });
+  enabled.addEventListener('change', syncMode, { signal });
+  window.addEventListener('resize', reset, { passive: true, signal });
   syncMode();
 }

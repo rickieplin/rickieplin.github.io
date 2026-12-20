@@ -1,5 +1,8 @@
 ---
-import '@fontsource/pixelify-sans/latin-700.css';
+import '@fontsource/libre-caslon-display/400.css';
+import Room from '../components/Room.astro';
+import Rail from '../components/Rail.astro';
+import '../styles/studio.css';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/caveat/400.css';
 import '../styles/global.css';
@@ -30,7 +33,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#123678" />
+    <meta name="theme-color" content="#e9e7dc" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -53,12 +56,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
     <slot name="head" />
   </head>
-  <body class:list={[studio ? 'studio-page' : home ? 'home-page' : 'inner-page']}>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class:list={[{ "site-shell": !studio }]}>
-      {!studio && <SiteHeader title={title} />}
-      <slot />
-      {!studio && <SiteFooter home={home} />}
+  <body class:list={[{reading: !studio}]}>
+    <a class="skip-link" href={studio ? '#room' : '#main'}>Skip to content</a>
+    <Room studio={studio} />
+    <div id="reader" inert={studio} tabindex="-1">
+      {!studio && <div class="site-shell">
+        <SiteHeader title={title} />
+        <slot />
+        <SiteFooter home={home} />
+      </div>}
     </div>
+    <Rail />
+    <script>
+      import '../scripts/studio';
+    </script>
   </body>
 </html>

@@ -1,0 +1,123 @@
+// Horizontal angle is measured in radians. An open document temporarily
+// moves the camera toward the monitor without losing the user's bearing.
+export function createCamera(room: HTMLElement, world: HTMLElement, onDrag: () => void) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hint = room.querySelector<HTMLElement>('.drag-tip')!;
+  const limit = .48;
+  let bearing = 0;
+  let angle = 0;
+  let focus = 0;
+  let reading = false;
+  let frame = 0;
+  let previous = 0;
+  let width = 0;
+  let height = 0;
+  let focal = 0;
+  let zoom = 1;
+
+  function draw() {
+    // Rotate around the viewer's eye, not the middle of the photograph.
+    // Move slightly forward on turns to keep the far corner inside the frame.
+    const edge = angle > 0 ? .512 : .488;
+    const inset = edge * width * Math.abs(Math.sin(angle)) - focal * (1 - Math.cos(angle));
+    const forward = Math.max(0, inset) + focus * focal * (1 - 1 / zoom);
+    world.style.transform = `translate(-48.81%, -50%) perspective(${focal}px)
+      translateZ(${focal + forward}px) rotateY(${angle}rad) translateZ(${-focal}px)
+      translateY(${-height * .02775 * focus}px)`;
+  }
+
+  function tick(time: number) {
+    const dt = Math.min(60, previous ? time - previous : 16);
+    previous = time;
+    const target = reading ? 0 : bearing;
+    const distance = Number(reading);
+    const speed = motion.matches ? 1 : 1 - Math.exp(-dt / (focus !== distance ? 110 : 55));
+    angle += (target - angle) * speed;
+    focus += (distance - focus) * speed;
+    if (Math.abs(target - angle) < .0001) angle = target;
+    if (Math.abs(distance - focus) < .001) focus = distance;
+    draw();
+    frame = 0;
+    if (angle !== target || focus !== distance) frame = requestAnimationFrame(tick);
+    else previous = 0;
+  }
+  function animate() {
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+  function measure() {
+    width = world.offsetWidth;
+    height = world.offsetHeight;
+    focal = width * .78;
+    zoom = Math.max(room.clientWidth * 3.38, room.clientHeight * 6.16) / width;
+    draw();
+  }
+  function turn(next: number) {
+    bearing = Math.max(-limit, Math.min(limit, next));
+    hint.hidden = true;
+    onDrag();
+    animate();
+  }
+
+  let drag: {id: number; x: number; active: boolean} | undefined;
+  let suppressClick = false;
+  world.addEventListener('dragstart', event => event.preventDefault());
+  world.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || reading) return;
+    suppressClick = false;
+    drag = {id: event.pointerId, x: event.clientX, active: false};
+    // Capture to the original element so taps still activate links.
+    (event.target as Element).setPointerCapture(event.pointerId);
+  });
+  world.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const delta = event.clientX - drag.x;
+    if (!drag.active && Math.abs(delta) < 5) return;
+    drag.active = true;
+    world.classList.add('turning');
+    drag.x = event.clientX;
+    turn(bearing - delta * 1.07 / focal);
+  });
+  function release(event: PointerEvent) {
+    if (drag?.id !== event.pointerId) return;
+    suppressClick = drag.active;
+    drag = undefined;
+    world.classList.remove('turning');
+  }
+  world.addEventListener('pointerup', release);
+  world.addEventListener('pointercancel', release);
+  world.addEventListener('lostpointercapture', release);
+  world.addEventListener('click', event => {
+    if (event.detail && suppressClick) {
+      event.stopImmediatePropagation();
+      event.preventDefault();
+    }
+  }, true);
+
+  // A keyboard user can reach the same objects without dragging.
+  world.addEventListener('focusin', event => {
+    const target = event.target;
+    if (drag || reading || focus > 0 || !(target instanceof HTMLElement) || !target.matches(':focus-visible')) return;
+    const rect = target.getBoundingClientRect();
+    if (rect.left >= 0 && rect.right <= room.clientWidth) return;
+    const object = target.closest<HTMLElement>('.spot, .monitor');
+    if (object) turn(Math.atan((object.offsetLeft + object.offsetWidth / 2 - width * .4881) / focal));
+  });
+  for (const button of room.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
+    button.onclick = () => {
+      const direction = Number(button.dataset.turn);
+      turn(direction ? bearing + direction * .11 : 0);
+    };
+  }
+  reading = room.inert;
+  focus = Number(reading);
+  measure();
+  new ResizeObserver(measure).observe(room);
+  return {
+    center: () => turn(0),
+    step: (direction: number) => turn(bearing + direction * .055),
+    focus: (active: boolean) => {
+      reading = active;
+      animate();
+    },
+  };
+}

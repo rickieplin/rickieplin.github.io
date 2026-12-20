@@ -20,6 +20,8 @@ for (const file of files.filter(file => file.endsWith('.html'))) {
 for (const route of expected) {
   if (route !== "/") check(pages.get(route)?.includes('aria-label="Close window and return to desktop"'), `${route}: missing desktop window control`);
   const html = pages.get(route) ?? '';
+  check(html.includes('id="room"') && html.includes('id="reader"'), `${route}: missing persistent room or monitor reader`);
+  if (route !== '/') check(/id="reader"[^>]*>[\s\S]*<main id="main"[\s\S]*<h1\b/.test(html), `${route}: missing standalone reader content`);
   check(Boolean(html), `Missing route ${route}`);
   check(/<h1\b/.test(html), `${route}: missing h1`);
   check(/<main\b/.test(html), `${route}: missing main landmark`);

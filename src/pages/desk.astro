@@ -28,7 +28,4 @@ const notes = (await getCollection('notes')).sort((a, b) => a.data.order - b.dat
     <p class="sr-only" aria-live="polite" data-desk-status></p>
     <p class="sr-only" id="desk-instructions">Use the arrow keys to move a card. Hold Shift to move farther. Press Home to return it to its original position.</p>
   </main>
-  <script>
-    import '../scripts/desk';
-  </script>
 </BaseLayout>

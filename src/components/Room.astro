@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+const { studio } = Astro.props;
+const Landmark = studio ? 'main' : 'div';
+---
+<Landmark class="room" role={studio ? undefined : "main"} id="room" tabindex="-1" inert={!studio}>
+  <div class="world">
+    <div class="side garden" aria-hidden="true"></div>
+    <div class="side gallery" aria-hidden="true"><div></div></div>
+    <img class="scene" src="/images/studio.webp" alt="" width="1983" height="793" fetchpriority="high" draggable="false" />
+    <div class="monitor">
+      <h1>{profile.name}</h1>
+      <p>Software developer &amp; writer</p>
+      <nav aria-label="Computer desktop">
+        <a href="/about/"><Icon name="user" />About Me</a>
+        <a href="/work/"><Icon name="folder" />Work</a>
+        <a href="/notes/"><Icon name="notebook" />Notes</a>
+        <a href="/about/#contact-heading"><Icon name="envelope" />Contact</a>
+      </nav>
+    </div>
+    <a class="spot laptop" href="/work/"><span>Projects</span></a>
+    <a class="spot notebook" href="/work/doxmind/"><span>doXmind</span></a>
+    <a class="spot coffee" href="/notes/the-things-we-cant-price/"><span>Coffee break</span></a>
+    <button class="spot lamp" hidden aria-label="Desk lamp" aria-pressed="true"><span>Desk lamp</span></button>
+    <button class="spot robot" hidden aria-label="Meet the robot" aria-expanded="false" aria-controls="guide"><span>Say hello</span></button>
+    <div class="wall-items">
+      <a class="spot cards" href="/desk/"><span>Paper desk</span></a>
+      <a class="spot plan" href="/work/openyak/"><span>OpenYak</span></a>
+      <a class="spot diagram" href="/notes/where-your-data-goes/"><span>Data &amp; privacy</span></a>
+      <a class="spot landscape" href="/notes/freedom-to-keep-building/"><span>Open tools</span></a>
+    </div>
+    <div class="shelf-items">
+      <button class="spot train" hidden data-play><span>Play Harbour Line</span></button>
+      <button class="spot ship" hidden data-play><span>Route cargo</span></button>
+      <a class="spot books" href="/notes/"><span>Read notes</span></a>
+      <a class="spot camera" href="/about/"><span>About me</span></a>
+    </div>
+  </div>
+  <div class="tools" hidden>
+    <button class="bit" aria-controls="guide" aria-expanded="false"><span></span>Meet Bit</button>
+    <button class="light" aria-label="Desk lamp" aria-pressed="true"><Icon name="sun" /></button>
+  </div>
+  <aside id="guide" hidden>
+    <button aria-label="Dismiss guide"><Icon name="x" /></button>
+    <strong>Hi, I’m Bit.</strong>
+    <p>I keep Rickie’s desk in order. Want to see what he’s building or take the train for a spin?</p>
+    <a href="/work/openyak/">Explore OpenYak</a>
+    <button data-play>Play Harbour Line</button>
+  </aside>
+  <div class="views" hidden>
+    <button data-turn="-1" aria-label="Turn left"><Icon name="arrow-left" /></button>
+    <button data-turn="0" aria-label="Face the computer"><Icon name="desktop" /></button>
+    <button data-turn="1" aria-label="Turn right"><Icon name="arrow-right" /></button>
+  </div>
+  <p class="drag-tip" hidden>Drag left or right to look around</p>
+</Landmark>

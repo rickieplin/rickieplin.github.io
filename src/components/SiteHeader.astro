@@ -1,15 +1,12 @@
 ---
-interface Props { title?: string }
+import Icon from './Icon.astro';
 const { title } = Astro.props;
-const links = [['Work','/work/'], ['Notes','/notes/'], ['About','/about/'], ['Paper desk','/desk/']];
+const links = [['About','/about/'], ['Work','/work/'], ['Notes','/notes/'], ['Paper desk','/desk/']];
 ---
 <header class="window-header">
-  <div class="titlebar">
-    <strong>{title}</strong>
-    <a href="/" aria-label="Close window and return to desktop">×</a>
-  </div>
-  <nav aria-label="Desktop">
-    <a href="/">▦ Start</a>
+  <a class="back-room" href="/" aria-label="Close window and return to desktop"><Icon name="arrow-left" />Room</a>
+  <nav aria-label="Computer">
     {links.map(([label,href]) => <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{label}</a>)}
   </nav>
+  <a class="close" href="/" aria-label={'Close ' + title}><Icon name="x" /></a>
 </header>

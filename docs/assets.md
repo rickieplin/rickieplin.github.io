@@ -13,5 +13,5 @@ Image generation prompts and private editorial source mapping are kept outside t
 
 ## Studio homepage
 
-- `studio.webp` is an original AI-generated fictional coastal signal cabin with a yak, container ship and notebook, converted to WebP. It does not depict Rickie’s actual workspace.
-- `dusk.svg` and the desktop icons are original vector drawings. Pixelify Sans is bundled locally via Fontsource (OFL).
+- `studio.webp` is an original AI-generated fictional Japanese study with a laptop, monitor, robot, inspiration wall and shelves, converted to WebP. It does not depict Rickie’s actual workspace.
+- The monitor uses the existing `freedom.webp` landscape. Controls use the bundled Phosphor icons.

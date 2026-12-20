@@ -35,7 +35,7 @@ mise exec -- npm run preview -- --port 4321
 
 Keep claims tied to demonstrated source history. Do not add private repository URLs or conversation links to public content. Generated photographs are decorative, never represented as Rickie's photography. Fonts are bundled locally; the site has no analytics, cookies, external form service, or runtime API dependency.
 
-The coastal studio has clickable objects, swipe navigation and a three-route rail puzzle. Lamp state lasts for the tab session. The studio homepage opens native windows for About, Work, Notes and Contact. Without JavaScript the same icons link directly to their destinations. The paper desk at `/desk/` supports optional card dragging, a reset control and ordinary links. On touch screens, content follows a normal reading flow. Keyboard navigation and reduced-motion preferences are supported. Every primary page is usable without JavaScript.
+Drag horizontally to turn through the Japanese study. Arrow keys and the on-screen controls adjust the angle. The monitor button faces the desk again. Pick a document to zoom into the monitor. Close or press Escape to return to the same view. The train opens a three-route rail puzzle. Lamp state lasts for the tab session. Without JavaScript the same icons link directly to their destinations. The paper desk at `/desk/` supports optional card dragging, a reset control and ordinary links. On touch screens, content follows a normal reading flow. Keyboard navigation and reduced-motion preferences are supported. Every primary page is usable without JavaScript.
 
 ## Deployment
 
